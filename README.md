@@ -9,6 +9,7 @@ Strona gabinetu psychoterapii Beaty Pająk z własnym panelem do edycji treści 
 - Działająca funkcja `mail()` albo podmiana w `kontakt.php` na SMTP (PHPMailer).
 
 ## Struktura
+
 | Ścieżka | Co to jest |
 |---|---|
 | `index.php` | strona (szablon), treści czyta z `data/content.json` |
@@ -50,6 +51,14 @@ Usuń `data/users.json`, utwórz nowy `data/setup.key` (punkt 3) i ustaw konto p
 Kod generuje pani Beata w swoim panelu na ZnanyLekarz i wkleja w panelu strony (zakładka „Umów wizytę”).
 Kalendarz ładuje się dopiero po kliknięciu „Pokaż wolne terminy” (zgoda na skrypty zewnętrzne, RODO).
 Bez kodu przycisk prowadzi na profil. Gdy skrypt się nie załaduje, zostaje przycisk „Umów przez ZnanyLekarz.pl”.
+
+## Podgląd na GitHub Pages
+GitHub Pages nie uruchamia PHP, dlatego w repo jest `index.html`: statyczny zrzut strony wygenerowany z `index.php`
+(formularz i panel tam nie działają). Na hostingu `.htaccess` ustawia `index.php` jako stronę startową i blokuje `index.html`.
+Po zmianach odśwież zrzut:
+```
+php -S 127.0.0.1:8790 &  curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/ | sed -E 's/\?v=[0-9]+//g' > index.html
+```
 
 ## Test lokalny
 ```
