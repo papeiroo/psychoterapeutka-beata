@@ -1,6 +1,40 @@
 (() => {
   "use strict";
 
+  /* Start zawsze od góry strony.
+     Telefon pamięta przewinięcie i końcówkę adresu (#kontakt) z poprzedniej wizyty.
+     Wyjątek: wejście z linku prowadzącego wprost do sekcji (np. z Google lub od znajomego). */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const nav0 = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  const navType = nav0 ? nav0.type : "navigate";
+  const toTop = () => {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  };
+  if (!location.hash || navType === "reload" || navType === "back_forward") {
+    toTop();
+    window.addEventListener("load", () => { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" }); });
+    window.addEventListener("pageshow", (e) => { if (e.persisted) toTop(); });
+  }
+
+  /* Kliknięcia w menu przewijają do sekcji, ale nie zostawiają #kotwicy w adresie */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+    const id = a.getAttribute("href").slice(1);
+    const target = id ? document.getElementById(id) : null;
+    if (!target && id !== "top") return;
+    e.preventDefault();
+    if (target && target.tagName === "DETAILS") target.open = true;
+    (target || document.body).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+    history.replaceState(null, "", location.pathname + location.search);
+    if (target && !target.matches("a, button, input, select, textarea, summary, [tabindex]")) {
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
+  });
+
   const header = document.querySelector(".header");
   const nav = document.getElementById("nav");
   const burger = document.getElementById("burger");
