@@ -35,7 +35,7 @@
   }
 
   /* Podświetlanie aktywnej pozycji menu */
-  const links = [...nav.querySelectorAll('a[href^="#"]:not(.btn)')];
+  const links = [...nav.querySelectorAll("a.nav__top")];
   const sections = links.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
   if ("IntersectionObserver" in window) {
     const spy = new IntersectionObserver((entries) => {
@@ -46,6 +46,35 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach((s) => spy.observe(s));
   }
+
+  /* Podmenu: rozwijanie przyciskiem (telefon i klawiatura), Esc zamyka */
+  nav.querySelectorAll(".sub-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".nav__item");
+      const open = !item.classList.contains("is-open");
+      nav.querySelectorAll(".nav__item.is-open").forEach((i) => {
+        i.classList.remove("is-open");
+        i.querySelector(".sub-toggle").setAttribute("aria-expanded", "false");
+      });
+      item.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    nav.querySelectorAll(".nav__item.is-open").forEach((i) => {
+      i.classList.remove("is-open");
+      i.querySelector(".sub-toggle").setAttribute("aria-expanded", "false");
+    });
+  });
+
+  /* Link do punktu kontraktu otwiera ten punkt */
+  const openDetails = () => {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") el.open = true;
+  };
+  window.addEventListener("hashchange", openDetails);
+  openDetails();
 
   /* Kopiowanie numeru konta */
   const iban = document.querySelector(".iban");

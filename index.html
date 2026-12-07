@@ -43,11 +43,45 @@
     </a>
 
     <nav class="nav" id="nav" aria-label="Menu główne">
-      <a href="#o-mnie">O mnie</a>
-      <a href="#zakres-pomocy">Zakres pomocy</a>
-      <a href="#cennik">Cennik</a>
-      <a href="#kontrakt">Kontrakt</a>
-      <a href="#gabinet">Gabinet</a>
+      <div class="nav__item">
+        <a href="#o-mnie" class="nav__top">O mnie</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-omnie" aria-label="Pokaż podmenu: O mnie"></button>
+        <ul class="sub" id="sub-omnie">
+          <li><a href="#o-mnie">Wykształcenie i doświadczenie</a></li>
+          <li><a href="#jak-pracuje">Jak pracuję</a></li>
+        </ul>
+      </div>
+      <div class="nav__item">
+        <a href="#zakres-pomocy" class="nav__top">Zakres pomocy</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-pomoc" aria-label="Pokaż podmenu: Zakres pomocy"></button>
+        <ul class="sub" id="sub-pomoc">
+          <li><a href="#pomoc-konsultacja">Konsultacja psychoterapeutyczna</a></li>
+          <li><a href="#pomoc-kryzys">Wsparcie w kryzysie</a></li>
+          <li><a href="#pomoc-indywidualna">Psychoterapia indywidualna</a></li>
+          <li><a href="#pomoc-pary">Psychoterapia par</a></li>
+        </ul>
+      </div>
+      <div class="nav__item">
+        <a href="#cennik" class="nav__top">Cennik</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-cennik" aria-label="Pokaż podmenu: Cennik"></button>
+        <ul class="sub" id="sub-cennik">
+          <li><a href="#cennik-indywidualne">Spotkania indywidualne</a></li>
+          <li><a href="#cennik-pary">Pary i małżeństwa</a></li>
+          <li><a href="#cennik-platnosc">Płatność i numer konta</a></li>
+        </ul>
+      </div>
+      <div class="nav__item">
+        <a href="#kontrakt" class="nav__top">Kontrakt</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-kontrakt" aria-label="Pokaż podmenu: Kontrakt"></button>
+        <ul class="sub" id="sub-kontrakt">
+          <li><a href="#kontrakt-czas">Czas trwania sesji</a></li>
+          <li><a href="#kontrakt-poufnosc">Poufność</a></li>
+          <li><a href="#kontrakt-odwolywanie">Odwoływanie sesji</a></li>
+          <li><a href="#kontrakt-zakonczenie">Zakończenie terapii</a></li>
+          <li><a href="#kontrakt-dane">Dane osobowe</a></li>
+        </ul>
+      </div>
+      <a href="#gabinet" class="nav__top">Gabinet</a>
       <a href="#kontakt" class="btn btn--small btn--red">Umów wizytę</a>
     </nav>
 
@@ -236,19 +270,19 @@
     </div>
 
     <div class="cards">
-      <article class="card card--blue reveal">
+      <article id="pomoc-konsultacja" class="card card--blue reveal">
         <span class="card__num">01</span>
         <h3>Konsultacja psychoterapeutyczna</h3>
         <p class="card__meta">od 1 do 3 spotkań</p>
         <p>Służy określeniu problemu i wyboru najlepszej formy pomocy.</p>
       </article>
-      <article class="card card--red reveal">
+      <article id="pomoc-kryzys" class="card card--red reveal">
         <span class="card__num">02</span>
         <h3>Wsparcie psychologiczne w kryzysie</h3>
         <p class="card__meta">od kilku do kilkunastu spotkań</p>
         <p>Spotkania, które pomagają lepiej przyjrzeć się obecnej sytuacji i poradzić sobie ze zmianami.</p>
       </article>
-      <article class="card card--green reveal">
+      <article id="pomoc-indywidualna" class="card card--green reveal">
         <span class="card__num">03</span>
         <h3>Psychoterapia indywidualna</h3>
         <p class="card__meta">od kilkunastu do kilkudziesięciu spotkań</p>
@@ -257,7 +291,7 @@
           w relacjach oraz samorealizacji.</p>
         <ul class="tags"><li>depresja</li><li>lęk</li><li>relacje</li><li>samorealizacja</li></ul>
       </article>
-      <article class="card card--blue reveal">
+      <article id="pomoc-pary" class="card card--blue reveal">
         <span class="card__num">04</span>
         <h3>Psychoterapia par</h3>
         <p class="card__meta">od kilku do kilkunastu spotkań</p>
@@ -278,7 +312,7 @@
     </div>
 
     <div class="pricing">
-      <div class="price-group reveal">
+      <div id="cennik-indywidualne" class="price-group reveal">
         <h3><span class="dot dot--blue"></span>Spotkania indywidualne</h3>
         <dl class="price-list">
           <div><dt>Konsultacja psychoterapeutyczna <small>50 minut</small></dt><dd>240 zł</dd></div>
@@ -288,7 +322,7 @@
         </dl>
       </div>
 
-      <div class="price-group reveal">
+      <div id="cennik-pary" class="price-group reveal">
         <h3><span class="dot dot--green"></span>Pary i małżeństwa</h3>
         <dl class="price-list">
           <div><dt>Psychoterapia par i małżeństw <small>50 minut</small></dt><dd>280 zł</dd></div>
@@ -297,7 +331,7 @@
         </dl>
       </div>
 
-      <aside class="payment reveal">
+      <aside id="cennik-platnosc" class="payment reveal">
         <h3>Płatność</h3>
         <p>Gotówką po sesji, BLIKIEM na numer telefonu lub przelewem przed sesją na numer konta:</p>
         <p class="payment__owner">Progressio Beata Pająk Gabinet Psychoterapii</p>
@@ -328,11 +362,11 @@
     </div>
 
     <div class="accordion reveal">
-      <details open>
+      <details id="kontrakt-czas" open>
         <summary>Czas trwania sesji</summary>
         <p>Sesje indywidualne trwają 50 min, sesje terapii par 50 lub 80 min.</p>
       </details>
-      <details>
+      <details id="kontrakt-poufnosc">
         <summary>Poufność</summary>
         <p>Na każdym spotkaniu obowiązuje zasada poufności. To, co mi opowiadasz, objęte jest tajemnicą.
           Nie udzielam żadnych informacji osobom trzecim, nawet rodzinie. <strong>Wyjątkiem</strong> od tej
@@ -357,18 +391,18 @@
         <summary>Płatność</summary>
         <p>Sesje są płatne gotówką na koniec spotkania lub BLIKIEM albo przelewem przed sesją.</p>
       </details>
-      <details>
+      <details id="kontrakt-odwolywanie">
         <summary>Odwoływanie sesji</summary>
         <p>Bezpłatne odwoływanie sesji niezależnie od przyczyn odbywa się nie krócej niż 7 dni przed
           umówionym spotkaniem. Niezachowanie tego terminu powoduje, że nawet odwołana sesja jest
           pełnopłatna.</p>
       </details>
-      <details>
+      <details id="kontrakt-zakonczenie">
         <summary>Zakończenie terapii</summary>
         <p>Jeśli zdecydujesz się wcześniej zakończyć terapię, przyjdź co najmniej na jeszcze jedną sesję,
           abyśmy mieli okazję omówić powody Twojej decyzji i podsumować dotychczasową pracę.</p>
       </details>
-      <details>
+      <details id="kontrakt-dane">
         <summary>Dane osobowe</summary>
         <p>Mając na uwadze obowiązujące przepisy prawa, informuję, że zgłoszenie się na konsultację /
           psychoterapię jest jednoznaczne z wyrażeniem zgody na przetwarzanie przeze mnie Twoich danych
