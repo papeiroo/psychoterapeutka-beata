@@ -585,3 +585,4 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .secbar a.secbar__cta.is-active { background: var(--red-soft); color: var(--red-deep); border-color: rgba(181,103,95,.35); }
 .secbar a:last-child { margin-right: 20px; }
 @media (max-width: 920px) { .secbar { display: block; } }
+.accordion__wide { grid-column: 1 / -1; }
