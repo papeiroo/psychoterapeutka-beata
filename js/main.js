@@ -126,7 +126,10 @@
   }
 
   /* Formularz kontaktowy */
+  /* Formularz kontaktowy (sekcja może być wyłączona w panelu) */
   const form = document.getElementById("contact-form");
+  if (form) {
+
   const msg = document.getElementById("form-msg");
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -174,6 +177,8 @@
       btn.disabled = false;
     }
   });
+
+  }
 
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();

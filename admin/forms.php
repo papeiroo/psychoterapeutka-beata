@@ -39,6 +39,8 @@ function render_field(array $f, $value, array $nameParts, int $depth = 0): strin
                 . '<div class="rich__area" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="' . $id . '-l">' . $value . '</div>'
                 . '<textarea name="' . e($name) . '" hidden>' . e($value) . '</textarea>'
                 . '<p class="help">Nowy akapit: Enter. Zaznacz tekst i kliknij B, aby go pogrubić.</p>' . $help . '</div>';
+        case 'bool':
+            return '<div class="fld"><label class="chk"><input type="hidden" name="' . e($name) . '" value="0"><input type="checkbox" name="' . e($name) . '" value="1"' . (!empty($value) ? ' checked' : '') . '> <span>' . e($f['label']) . '</span></label>' . $help . '</div>';
         case 'int':
             return '<div class="fld fld--short">' . $label . '<input id="' . $id . '" type="number" inputmode="numeric" name="' . e($name) . '" value="' . e($value) . '" min="' . (int)($f['min'] ?? 0) . '" max="' . (int)($f['maxv'] ?? 999999) . '"' . $req . '>' . $help . '</div>';
         default:
@@ -98,6 +100,8 @@ function parse_field(array $f, $raw, string $where) {
             [$code, $err] = sanitize_widget(is_string($raw) ? $raw : '');
             if ($err) throw new InvalidArgumentException($label . ': ' . $err);
             return $code;
+        case 'bool':
+            return (string)$raw === '1';
         case 'int':
             $v = trim((string)$raw);
             if ($v === '') $v = '0';

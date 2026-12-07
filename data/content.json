@@ -265,6 +265,7 @@
     "map_query": "Ciołka 10, Warszawa"
   },
   "contactsec": {
+    "show": false,
     "eyebrow": "Kontakt",
     "title": "Umów wizytę",
     "text": "lub napisz do mnie / zadzwoń, jeśli masz pytania albo wolisz się w taki sposób zapisać na wizytę.",

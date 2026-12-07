@@ -154,6 +154,7 @@ function admin_schema(): array {
         'kontakt' => [
             'label' => 'Kontakt i stopka',
             'fields' => [
+                f('contactsec.show', 'bool', 'Pokaż sekcję „Kontakt” z formularzem nad stopką', ['help' => 'Wyłączone = sekcji nie ma na stronie; telefon i e-mail są w stopce i w „Umów wizytę”.']),
                 f('contactsec.title', 'text', 'Nagłówek', ['max' => 60]),
                 f('contactsec.text', 'textarea', 'Tekst', ['max' => 400]),
                 f('contactsec.signature', 'text', 'Podpis (nad imieniem)', ['max' => 60]),
