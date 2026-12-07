@@ -1,0 +1,117 @@
+(() => {
+  "use strict";
+
+  const header = document.querySelector(".header");
+  const nav = document.getElementById("nav");
+  const burger = document.getElementById("burger");
+
+  /* Nagłówek: tło po przewinięciu */
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 20);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* Menu mobilne */
+  const setMenu = (open) => {
+    nav.classList.toggle("is-open", open);
+    header.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Zamknij menu" : "Otwórz menu");
+  };
+  burger.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+
+  /* Animacje pojawiania się */
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* Podświetlanie aktywnej pozycji menu */
+  const links = [...nav.querySelectorAll('a[href^="#"]:not(.btn)')];
+  const sections = links.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === "#" + en.target.id));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((s) => spy.observe(s));
+  }
+
+  /* Kopiowanie numeru konta */
+  const iban = document.querySelector(".iban");
+  const ibanMsg = document.querySelector(".iban__msg");
+  if (iban) {
+    iban.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(iban.dataset.copy);
+        ibanMsg.textContent = "Skopiowano numer konta ✓";
+      } catch {
+        ibanMsg.textContent = "Zaznacz i skopiuj numer ręcznie.";
+      }
+      setTimeout(() => (ibanMsg.textContent = ""), 2500);
+    });
+  }
+
+  /* Formularz kontaktowy */
+  const form = document.getElementById("contact-form");
+  const msg = document.getElementById("form-msg");
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  const validate = () => {
+    let ok = true;
+    const name = form.elements.name, email = form.elements.email, consent = form.elements.consent;
+    [name, email].forEach((f) => f.classList.remove("is-invalid"));
+    consent.closest(".check").classList.remove("is-invalid");
+    if (name.value.trim().length < 2) { name.classList.add("is-invalid"); ok = false; }
+    if (!emailRe.test(email.value.trim())) { email.classList.add("is-invalid"); ok = false; }
+    if (!consent.checked) { consent.closest(".check").classList.add("is-invalid"); ok = false; }
+    return ok;
+  };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.className = "form__msg";
+    if (!validate()) {
+      msg.textContent = "Uzupełnij wymagane pola zaznaczone na czerwono.";
+      msg.classList.add("err");
+      return;
+    }
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+    msg.textContent = "Wysyłanie…";
+
+    try {
+      if (location.protocol === "file:") throw new Error("preview");
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "X-Requested-With": "fetch", Accept: "application/json" },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "Błąd serwera");
+      msg.textContent = "Dziękuję za wiadomość. Odezwę się najszybciej, jak to możliwe.";
+      msg.classList.add("ok");
+      form.reset();
+    } catch (err) {
+      msg.textContent = err.message === "preview"
+        ? "Podgląd lokalny: formularz zadziała po wgraniu strony na serwer z PHP."
+        : "Nie udało się wysłać. Zadzwoń: 503 360 215 lub napisz: pajak.beata1@onet.pl";
+      msg.classList.add("err");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  const y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+})();
