@@ -277,7 +277,6 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .card--blue { --accent: var(--blue); --accent-soft: var(--blue-soft); --accent-deep: var(--blue-deep); }
 .card--green { --accent: var(--green); --accent-soft: var(--green-soft); --accent-deep: var(--green-deep); }
 .card--red { --accent: var(--red); --accent-soft: var(--red-soft); --accent-deep: var(--red-deep); }
-.card__num { position: absolute; right: 30px; top: 22px; font-family: var(--f-display); font-size: 3.4rem; color: var(--accent-soft); line-height: 1; }
 .card h3 { padding-right: 60px; }
 .card__meta { display: inline-block; font-size: .82rem; font-weight: 500; letter-spacing: .04em; color: var(--accent-deep); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; }
 .card p:last-of-type { margin-bottom: 0; }
