@@ -1,10 +1,58 @@
-# psychoterapia-pajak.pl – nowa strona
+# psychoterapia-pajak.pl
 
-Nowa wersja strony Progressio Beata Pająk Gabinet Psychoterapii (Warszawa).
+Strona gabinetu psychoterapii Beaty Pająk z własnym panelem do edycji treści (PHP, bez bazy danych).
 
-- `index.html` – strona (jedna strona z sekcjami)
-- `css/style.css`, `js/main.js` – wygląd i skrypty
-- `kontakt.php` – obsługa formularza kontaktowego (wymaga hostingu z PHP i działającej funkcji `mail()`)
-- `img/` – zdjęcia
+## Wymagania serwera
+- PHP 8.1+ z rozszerzeniami: `gd`, `fileinfo`, `dom`, `mbstring`, `json` (standard na polskich hostingach).
+- Apache z `.htaccess` (mod_rewrite, mod_headers). Na nginx przenieś reguły z plików `.htaccess` do konfiguracji.
+- HTTPS (certyfikat Let's Encrypt). Panel bez HTTPS przekierowuje na HTTPS.
+- Działająca funkcja `mail()` albo podmiana w `kontakt.php` na SMTP (PHPMailer).
 
-Wersja 1 (podgląd). Panel administracyjny i kalendarz ZnanyLekarz w przygotowaniu.
+## Struktura
+| Ścieżka | Co to jest |
+|---|---|
+| `index.php` | strona (szablon), treści czyta z `data/content.json` |
+| `admin/` | panel: logowanie, edycja treści, cennik, zdjęcia, kopie, hasło |
+| `admin/schema.php` | lista zakładek i pól panelu (tu dodaje się nowe pola) |
+| `inc/core.php` | wspólne funkcje: zapis treści, oczyszczanie HTML, walidacja kodu widżetu |
+| `data/content.json` | wszystkie treści strony |
+| `data/backup/` | automatyczne kopie po każdym zapisie (30 ostatnich) |
+| `uploads/` | zdjęcia wgrane w panelu (już zmniejszone, JPG) |
+| `kontakt.php` | formularz kontaktowy (adres odbiorcy z panelu) |
+
+## Wdrożenie (pierwszy raz)
+1. Wgraj pliki na serwer (bez `_zrodlo/` i `CLAUDE.md`).
+2. Nadaj PHP prawo zapisu do `data/` i `uploads/` (zwykle 755 dla katalogów, właściciel = użytkownik PHP).
+3. Utwórz klucz instalacyjny (jednorazowy):
+   ```
+   php -r "echo bin2hex(random_bytes(12));" > data/setup.key
+   ```
+   albo wgraj plik `data/setup.key` z dowolnym losowym ciągiem (min. 20 znaków).
+4. Wejdź na `https://psychoterapia-pajak.pl/admin/`, wpisz klucz i ustaw login oraz hasło pani Beaty.
+   Klucz usuwa się sam po utworzeniu konta. Hasła nie zapisujemy nigdzie poza panelem (w pliku jest tylko hash).
+5. Sprawdź: `https://…/data/content.json` i `https://…/data/users.json` muszą zwracać 403.
+
+## Zapomniane hasło
+Usuń `data/users.json`, utwórz nowy `data/setup.key` (punkt 3) i ustaw konto ponownie. Treści zostają.
+
+## Bezpieczeństwo (co jest zrobione)
+- Hasło: `password_hash` (bcrypt/argon), min. 10 znaków, litery i cyfry.
+- Sesja: ciasteczko `HttpOnly`, `Secure`, `SameSite=Strict`, nowe ID po logowaniu, wylogowanie po 2 h bezczynności.
+- CSRF: token przy każdym formularzu panelu.
+- Limit logowania: 5 błędnych prób w 15 min = blokada na 15 min (per IP).
+- Zdjęcia: tylko JPG/PNG/WEBP do 10 MB, sprawdzany typ pliku, ponowne zapisanie przez GD (usuwa metadane i ewentualny ukryty kod), losowe nazwy, w `uploads/` wyłączone wykonywanie PHP.
+- Teksty z edytora: dozwolone tylko akapity, pogrubienie, kursywa, listy i linki https/mailto/tel.
+- Kod widżetu ZnanyLekarz: tylko adresy z domen znanylekarz.pl / docplanner.com, bez atrybutów `on…`.
+- Nagłówki: CSP i `X-Frame-Options` w panelu, HSTS, `nosniff`; `data/` i `inc/` zablokowane.
+- Repozytorium jest publiczne: `.gitignore` wyklucza konto, klucz, kopie i wgrane zdjęcia.
+
+## Widżet ZnanyLekarz
+Kod generuje pani Beata w swoim panelu na ZnanyLekarz i wkleja w panelu strony (zakładka „Umów wizytę”).
+Kalendarz ładuje się dopiero po kliknięciu „Pokaż wolne terminy” (zgoda na skrypty zewnętrzne, RODO).
+Bez kodu przycisk prowadzi na profil. Gdy skrypt się nie załaduje, zostaje przycisk „Umów przez ZnanyLekarz.pl”.
+
+## Test lokalny
+```
+php -S 127.0.0.1:8790
+```
+i wejdź na http://127.0.0.1:8790/ oraz /admin/ (na localhost panel działa bez HTTPS).

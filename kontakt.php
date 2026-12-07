@@ -1,13 +1,14 @@
 <?php
 /**
  * Obsługa formularza kontaktowego – psychoterapia-pajak.pl
- * Wymaga hostingu z PHP 7.4+ i działającą funkcją mail() (lub podmień na SMTP/PHPMailer).
- * Zabezpieczenia: tylko POST, honeypot, limit wysyłek na sesję/IP, walidacja,
+ * Adres odbiorcy pochodzi z panelu (Dane kontaktowe → e-mail).
+ * Wymaga PHP 8.0+ i działającej funkcji mail() (lub podmień na SMTP/PHPMailer).
+ * Zabezpieczenia: tylko POST, honeypot, limit wysyłek na sesję, walidacja,
  * ochrona przed wstrzyknięciem nagłówków, odpowiedź JSON.
  */
 declare(strict_types=1);
+require __DIR__ . '/inc/core.php';
 
-const RECIPIENT   = 'pajak.beata1@onet.pl';
 const FROM_EMAIL  = 'formularz@psychoterapia-pajak.pl'; // adres w domenie strony (SPF/DKIM)
 const MIN_SECONDS = 30;                                // odstęp między wysyłkami z jednej sesji
 
@@ -35,7 +36,17 @@ if (!empty($_POST['website'])) {
     respond(true);
 }
 
-session_start();
+try {
+    $recipient = (string)(content_load()['contact']['email'] ?? '');
+} catch (Throwable $ex) {
+    $recipient = '';
+}
+if (!filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+    respond(false, 'Formularz jest chwilowo niedostępny.', 500);
+}
+
+session_name('pp_form');
+session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 $now = time();
 if (isset($_SESSION['last_send']) && ($now - (int)$_SESSION['last_send']) < MIN_SECONDS) {
     respond(false, 'Odczekaj chwilę przed ponowną wysyłką.', 429);
@@ -54,7 +65,7 @@ if (!$consent)                                     respond(false, 'Wymagana zgod
 if (preg_match('/[\n]/', $name . $email . $topic)) respond(false, 'Nieprawidłowe dane.', 422);
 
 $subject = 'Wiadomość ze strony: ' . ($topic !== '' ? $topic : 'kontakt');
-$body = "Nowa wiadomość z formularza na psychoterapia-pajak.pl\n\n"
+$body = "Nowa wiadomość z formularza na stronie\n\n"
       . "Imię i nazwisko: {$name}\n"
       . "E-mail: {$email}\n"
       . "Telefon: " . ($phone !== '' ? $phone : '-') . "\n"
@@ -72,7 +83,7 @@ $headers = [
 
 $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 
-if (!mail(RECIPIENT, $encodedSubject, $body, implode("\r\n", $headers))) {
+if (!mail($recipient, $encodedSubject, $body, implode("\r\n", $headers))) {
     respond(false, 'Serwer nie mógł wysłać wiadomości.', 500);
 }
 

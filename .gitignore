@@ -1,0 +1,10 @@
+# NIGDY nie wysyłać do repozytorium (repo jest publiczne)
+data/users.json
+data/setup.key
+data/login-attempts.json
+data/backup/
+data/*.tmp*
+uploads/*
+!uploads/.htaccess
+_zrodlo/
+CLAUDE.md

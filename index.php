@@ -1,0 +1,535 @@
+<?php
+declare(strict_types=1);
+require __DIR__ . '/inc/core.php';
+
+try {
+    $c = content_load();
+} catch (Throwable $ex) {
+    http_response_code(503);
+    exit('Strona jest chwilowo niedostępna.');
+}
+
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+
+$k   = $c['contact'];
+$img = $c['images'];
+$tel = tel_href($k['phone']);
+$zl  = $k['zl_url'];
+$reviews = (int)$k['reviews'];
+$reviewsWord = plural_pl($reviews, 'opinia', 'opinie', 'opinii');
+$ibanDigits = preg_replace('/\D/', '', $c['pricing']['iban']);
+$colors3 = ['blue', 'green', 'red'];
+$helpColors = ['blue', 'red', 'green'];
+$methodIcons = [
+    '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/>',
+    '<path d="M3 12c3-6 6-6 9 0s6 6 9 0"/>',
+    '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',
+];
+$officeIcons = [
+    '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    '<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M6 11h12"/>',
+    '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+];
+$phoneSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+
+// unikalne kotwice dla pozycji list (menu podrzędne)
+$ids = [];
+$anchor = function (string $prefix, string $title) use (&$ids): string {
+    $id = $prefix . '-' . slug($title);
+    $base = $id; $i = 2;
+    while (isset($ids[$id])) { $id = $base . '-' . $i++; }
+    $ids[$id] = true;
+    return $id;
+};
+$helpItems = array_map(fn($it) => $it + ['id' => $anchor('pomoc', $it['title'])], $c['help']['items']);
+$priceGroups = array_map(fn($g) => $g + ['id' => $anchor('cennik', $g['title'])], $c['pricing']['groups']);
+$contractItems = array_map(fn($it) => $it + ['id' => $anchor('kontrakt', $it['title'])], $c['contract']['items']);
+$half = (int)ceil(count($contractItems) / 2);
+$contractCols = [array_slice($contractItems, 0, $half), array_slice($contractItems, $half)];
+
+$prices = [];
+foreach ($c['pricing']['groups'] as $g) foreach ($g['items'] as $it) {
+    if (preg_match('/\d+/', str_replace(' ', '', $it['price']), $m)) $prices[] = (int)$m[0];
+}
+$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$base = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'psychoterapia-pajak.pl') . '/';
+$abs = fn(string $p) => preg_match('~^https?://~', $p) ? $p : $base . ltrim($p, '/');
+
+$ld = [
+    '@context' => 'https://schema.org',
+    '@type' => 'MedicalBusiness',
+    'name' => $k['business'],
+    'url' => $base,
+    'image' => $abs($img['portrait']['src']),
+    'telephone' => preg_replace('/^tel:/', '', $tel),
+    'email' => $k['email'],
+    'address' => ['@type' => 'PostalAddress', 'streetAddress' => $k['street'], 'postalCode' => $k['postal'], 'addressLocality' => $k['city'], 'addressCountry' => 'PL'],
+    'sameAs' => [$zl],
+];
+if ($prices) $ld['priceRange'] = min($prices) . '–' . max($prices) . ' zł';
+if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratingValue' => str_replace(',', '.', $k['rating']), 'reviewCount' => $reviews, 'bestRating' => 5];
+?><!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><?= e($c['seo']['title']) ?></title>
+  <meta name="description" content="<?= e($c['seo']['description']) ?>">
+  <link rel="canonical" href="<?= e($base) ?>">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="<?= e($c['seo']['title']) ?>">
+  <meta property="og:description" content="<?= e($c['seo']['description']) ?>">
+  <meta property="og:image" content="<?= e($abs($img['portrait']['src'])) ?>">
+  <link rel="preload" href="fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/roboto-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=<?= (int)@filemtime(__DIR__ . '/css/style.css') ?>">
+  <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+</head>
+<body>
+
+<a class="skip" href="#o-mnie">Przejdź do treści</a>
+
+<!-- ============ NAGŁÓWEK ============ -->
+<header class="header" id="top">
+  <div class="container header__inner">
+    <a href="#top" class="brand" aria-label="<?= e($k['name']) ?> – strona główna">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><circle cx="15" cy="20" r="11"/><circle cx="25" cy="20" r="11"/></svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name"><?= e($k['name']) ?></span>
+        <span class="brand__role">psychoterapia</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Menu główne">
+      <div class="nav__item">
+        <a href="#o-mnie" class="nav__top">O mnie</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-omnie" aria-label="Pokaż podmenu: O mnie"></button>
+        <ul class="sub" id="sub-omnie">
+          <li><a href="#o-mnie">Wykształcenie i doświadczenie</a></li>
+          <li><a href="#jak-pracuje">Jak pracuję</a></li>
+          <li><a href="#opinie">Opinie pacjentów</a></li>
+        </ul>
+      </div>
+      <div class="nav__item">
+        <a href="#zakres-pomocy" class="nav__top">Zakres pomocy</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-pomoc" aria-label="Pokaż podmenu: Zakres pomocy"></button>
+        <ul class="sub" id="sub-pomoc">
+          <?php foreach ($helpItems as $it): ?><li><a href="#<?= e($it['id']) ?>"><?= e($it['title']) ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <div class="nav__item">
+        <a href="#cennik" class="nav__top">Cennik</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-cennik" aria-label="Pokaż podmenu: Cennik"></button>
+        <ul class="sub" id="sub-cennik">
+          <?php foreach ($priceGroups as $g): ?><li><a href="#<?= e($g['id']) ?>"><?= e($g['title']) ?></a></li>
+          <?php endforeach; ?>
+          <li><a href="#cennik-platnosc">Płatność i numer konta</a></li>
+        </ul>
+      </div>
+      <div class="nav__item">
+        <a href="#kontrakt" class="nav__top">Kontrakt</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-kontrakt" aria-label="Pokaż podmenu: Kontrakt"></button>
+        <ul class="sub" id="sub-kontrakt">
+          <?php foreach ($contractItems as $it): ?><li><a href="#<?= e($it['id']) ?>"><?= e($it['title']) ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <a href="#gabinet" class="nav__top">Gabinet</a>
+      <a href="#umow-wizyte" class="btn btn--small btn--red">Umów wizytę</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <span class="blob blob--blue"></span>
+    <span class="blob blob--green"></span>
+    <span class="blob blob--red"></span>
+  </div>
+
+  <div class="container hero__inner">
+    <div class="hero__photo reveal">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="avatar<?= !empty($img['portrait']['custom']) ? ' avatar--custom' : '' ?>">
+        <img src="<?= e($img['portrait']['src']) ?>" alt="<?= e($img['portrait']['alt']) ?>" width="<?= !empty($img['portrait']['custom']) ? 900 : 693 ?>" height="<?= !empty($img['portrait']['custom']) ? 900 : 1024 ?>" fetchpriority="high">
+      </div>
+      <?php if ($c['hero']['badge'] !== ''): ?><span class="badge badge--online"><?= e($c['hero']['badge']) ?></span><?php endif; ?>
+    </div>
+
+    <div class="hero__text reveal">
+      <p class="eyebrow"><?= e($c['hero']['eyebrow']) ?></p>
+      <h1><?= e($k['name']) ?></h1>
+      <p class="lead"><?= t($c['hero']['lead']) ?></p>
+      <div class="hero__cta">
+        <a href="#umow-wizyte" class="btn btn--red">Umów wizytę</a>
+        <a href="<?= e($tel) ?>" class="btn btn--ghost"><?= $phoneSvg ?> <?= e($k['phone']) ?></a>
+      </div>
+      <?php if ($reviews > 0): ?>
+      <a class="rating" href="<?= e($zl) ?>#profile-reviews" target="_blank" rel="noopener">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span><strong><?= e($k['rating']) ?></strong> · <?= $reviews ?> <?= $reviewsWord ?> pacjentów na ZnanyLekarz.pl</span>
+      </a>
+      <?php endif; ?>
+      <ul class="hero__facts">
+        <?php foreach ($c['hero']['facts'] as $f): ?><li><strong><?= e($f['title']) ?></strong><span><?= e($f['text']) ?></span></li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POWITANIE ============ -->
+<section class="welcome">
+  <div class="container narrow reveal">
+    <div class="welcome__text"><?= $c['welcome']['html'] ?></div>
+  </div>
+</section>
+
+<!-- ============ PAS Z CYTATEM ============ -->
+<section class="band" style="background-image: linear-gradient(rgba(44, 63, 72, .62), rgba(63, 93, 115, .55)), url('<?= e($img['band']['src']) ?>')">
+  <div class="container narrow reveal">
+    <p class="band__quote"><?= t($c['band']['quote']) ?></p>
+    <a href="#umow-wizyte" class="btn btn--light"><?= e($c['band']['button']) ?></a>
+  </div>
+</section>
+
+<!-- ============ O MNIE ============ -->
+<section class="section" id="o-mnie">
+  <div class="container about">
+    <div class="about__head reveal">
+      <p class="eyebrow eyebrow--green"><?= e($c['about']['eyebrow']) ?></p>
+      <h2 class="one-line"><?= t($c['about']['title']) ?></h2>
+      <div class="about__media">
+        <figure class="about__img">
+          <img src="<?= e($img['about']['src']) ?>" alt="<?= e($img['about']['alt']) ?>" loading="lazy">
+        </figure>
+        <ul class="timeline">
+          <?php foreach ($c['about']['timeline'] as $i => $it): ?><li><span class="dot dot--<?= $colors3[$i % 3] ?>"></span><div><strong><?= e($it['title']) ?></strong><small><?= e($it['text']) ?></small></div></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+    </div>
+
+    <div class="about__body reveal">
+      <?= $c['about']['html'] ?>
+      <?php if ($c['about']['quote'] !== ''): ?><blockquote class="quote"><?= t($c['about']['quote']) ?></blockquote><?php endif; ?>
+      <?= $c['about']['html2'] ?>
+      <?php if ($c['about']['private'] !== ''): ?><p class="private"><?= t($c['about']['private']) ?></p><?php endif; ?>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JAK PRACUJĘ ============ -->
+<section class="section section--tint" id="jak-pracuje">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow"><?= e($c['methods']['eyebrow']) ?></p>
+      <h2><?= t($c['methods']['title']) ?></h2>
+    </div>
+    <div class="methods">
+      <?php foreach ($c['methods']['items'] as $i => $it): $col = ['blue', 'green', 'red', 'blue'][$i % 4]; ?>
+      <article class="method reveal">
+        <span class="method__icon method__icon--<?= $col ?>" aria-hidden="true"><svg viewBox="0 0 24 24"><?= $methodIcons[$i % 4] ?></svg></span>
+        <h3><?= e($it['title']) ?></h3>
+        <p><?= t($it['text']) ?></p>
+      </article>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZAKRES POMOCY ============ -->
+<section class="section" id="zakres-pomocy">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow eyebrow--green"><?= e($c['help']['eyebrow']) ?></p>
+      <h2><?= t($c['help']['title']) ?></h2>
+      <?php if ($c['help']['intro'] !== ''): ?><p class="muted"><?= t($c['help']['intro']) ?></p><?php endif; ?>
+    </div>
+    <div class="cards">
+      <?php foreach ($helpItems as $i => $it): $tags = array_filter(array_map('trim', explode(',', $it['tags'] ?? ''))); ?>
+      <article id="<?= e($it['id']) ?>" class="card card--<?= $helpColors[$i % 3] ?> reveal">
+        <h3><?= e($it['title']) ?></h3>
+        <?php if ($it['meta'] !== ''): ?><p class="card__meta"><?= e($it['meta']) ?></p><?php endif; ?>
+        <p><?= t($it['text']) ?></p>
+        <?php if ($tags): ?><ul class="tags"><?php foreach ($tags as $tg): ?><li><?= e($tg) ?></li><?php endforeach; ?></ul><?php endif; ?>
+      </article>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPINIE ============ -->
+<?php if ($reviews > 0): ?>
+<section class="section section--tint reviews" id="opinie" aria-labelledby="opinie-h">
+  <div class="container narrow reveal">
+    <p class="eyebrow eyebrow--red"><?= e($c['reviews']['eyebrow']) ?></p>
+    <h2 id="opinie-h"><?= e($c['reviews']['title']) ?></h2>
+    <div class="reviews__score">
+      <span class="reviews__num"><?= e($k['rating']) ?></span>
+      <div>
+        <span class="stars stars--big" aria-hidden="true">★★★★★</span>
+        <p>Średnia ocena <strong><?= e($k['rating']) ?> na 5</strong> z <strong><?= $reviews ?> <?= plural_pl($reviews, 'opinii', 'opinii', 'opinii') ?></strong> na ZnanyLekarz.pl</p>
+      </div>
+    </div>
+    <p class="muted"><?= t($c['reviews']['text']) ?></p>
+    <a class="btn btn--ghost" href="<?= e($zl) ?>#profile-reviews" target="_blank" rel="noopener">Przeczytaj opinie na ZnanyLekarz.pl</a>
+  </div>
+</section>
+<?php endif; ?>
+
+<!-- ============ CENNIK ============ -->
+<section class="section" id="cennik">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow eyebrow--red"><?= e($c['pricing']['eyebrow']) ?></p>
+      <h2><?= t($c['pricing']['title']) ?></h2>
+    </div>
+    <div class="pricing">
+      <?php foreach ($priceGroups as $gi => $g): ?>
+      <div id="<?= e($g['id']) ?>" class="price-group reveal">
+        <h3><span class="dot dot--<?= $colors3[$gi % 3] ?>"></span><?= e($g['title']) ?></h3>
+        <dl class="price-list">
+          <?php foreach ($g['items'] as $it): ?><div><dt><?= e($it['name']) ?><?php if ($it['note'] !== ''): ?> <small><?= e($it['note']) ?></small><?php endif; ?></dt><dd><?= e($it['price']) ?></dd></div>
+          <?php endforeach; ?>
+        </dl>
+      </div>
+      <?php endforeach; ?>
+      <aside id="cennik-platnosc" class="payment reveal">
+        <h3><?= e($c['pricing']['payment_title']) ?></h3>
+        <p><?= t($c['pricing']['payment_text']) ?></p>
+        <?php if ($ibanDigits !== ''): ?>
+        <p class="payment__owner"><?= e($c['pricing']['iban_owner']) ?></p>
+        <button class="iban" type="button" data-copy="<?= e($ibanDigits) ?>" title="Kliknij, aby skopiować">
+          <span><?= e($c['pricing']['iban']) ?></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button>
+        <p class="iban__msg" aria-live="polite"></p>
+        <?php endif; ?>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UMÓW WIZYTĘ (ZnanyLekarz) ============ -->
+<section class="section booking" id="umow-wizyte" aria-labelledby="umow-h">
+  <div class="container booking__inner">
+    <div class="booking__text reveal">
+      <p class="eyebrow eyebrow--red"><?= e($c['booking']['eyebrow']) ?></p>
+      <h2 id="umow-h"><?= e($c['booking']['title']) ?></h2>
+      <p><?= t($c['booking']['text']) ?></p>
+      <ol class="steps">
+        <?php foreach ($c['booking']['steps'] as $s): ?><li><strong><?= e($s['title']) ?></strong><span><?= e($s['text']) ?></span></li>
+        <?php endforeach; ?>
+      </ol>
+      <p class="muted small">Wolisz porozmawiać? Zadzwoń: <a href="<?= e($tel) ?>"><?= e($k['phone']) ?></a> lub <a href="#kontakt">napisz do mnie</a>.</p>
+    </div>
+
+    <div class="booking__card reveal">
+      <div class="zl" id="zl-widget" data-profile="<?= e($zl) ?>">
+        <div class="zl__consent" id="zl-consent">
+          <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.4"/></svg></span>
+          <h3>Kalendarz wolnych terminów</h3>
+          <p>Kalendarz dostarcza ZnanyLekarz.pl. Po kliknięciu załadują się jego treści i pliki cookies. Szczegóły w polityce prywatności.</p>
+          <button class="btn btn--red" type="button" id="zl-load">Pokaż wolne terminy</button>
+        </div>
+        <div class="zl__slot" id="zl-slot" hidden></div>
+        <div class="zl__fallback" id="zl-fallback" hidden>
+          <p>Nie udało się wyświetlić kalendarza na tej stronie (np. przez blokadę skryptów w przeglądarce).</p>
+        </div>
+      </div>
+      <a class="btn btn--ghost btn--full zl__direct" href="<?= e($zl) ?>" target="_blank" rel="noopener">
+        Umów przez ZnanyLekarz.pl
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </a>
+    </div>
+  </div>
+  <template id="zl-widget-code"><?= $c['booking']['widget'] ?></template>
+</section>
+
+<!-- ============ KONTRAKT ============ -->
+<section class="section section--tint" id="kontrakt">
+  <div class="container contract">
+    <div class="contract__top">
+      <div class="contract__intro reveal">
+        <p class="eyebrow"><?= e($c['contract']['eyebrow']) ?></p>
+        <h2><?= e($c['contract']['title']) ?></h2>
+        <p><?= t($c['contract']['intro']) ?></p>
+        <?php if ($c['contract']['note'] !== ''): ?><p class="muted"><?= t($c['contract']['note']) ?></p><?php endif; ?>
+      </div>
+      <figure class="contract__img reveal">
+        <img src="<?= e($img['office']['src']) ?>" alt="<?= e($img['office']['alt']) ?>" width="640" height="480" loading="lazy">
+      </figure>
+    </div>
+    <div class="accordion reveal">
+      <?php foreach ($contractCols as $ci => $col): ?>
+      <div class="accordion__col">
+        <?php foreach ($col as $ii => $it): ?>
+        <details id="<?= e($it['id']) ?>"<?= ($ci === 0 && $ii === 0) ? ' open' : '' ?>>
+          <summary><?= e($it['title']) ?></summary>
+          <?= $it['html'] ?>
+        </details>
+        <?php endforeach; ?>
+      </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GABINET ============ -->
+<section class="section" id="gabinet">
+  <div class="container office">
+    <div class="office__text reveal">
+      <p class="eyebrow eyebrow--green"><?= e($c['office']['eyebrow']) ?></p>
+      <h2><?= t($c['office']['title']) ?></h2>
+      <ul class="info">
+        <?php foreach ($c['office']['items'] as $i => $it): ?>
+        <li>
+          <span class="info__icon info__icon--<?= $colors3[$i % 3] ?>" aria-hidden="true"><svg viewBox="0 0 24 24"><?= $officeIcons[$i % 3] ?></svg></span>
+          <div><strong><?= e($it['title']) ?></strong><span><?= e($it['text']) ?></span></div>
+        </li>
+        <?php endforeach; ?>
+      </ul>
+      <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($c['office']['map_query'])) ?>" target="_blank" rel="noopener">Wyznacz trasę</a>
+    </div>
+    <div class="office__map reveal">
+      <iframe title="Mapa – <?= e($c['office']['map_query']) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=<?= e(rawurlencode($c['office']['map_query'])) ?>&amp;z=15&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="section section--contact" id="kontakt">
+  <div class="container contact">
+    <div class="contact__info reveal">
+      <p class="eyebrow eyebrow--red"><?= e($c['contactsec']['eyebrow']) ?></p>
+      <h2><?= e($c['contactsec']['title']) ?></h2>
+      <p><?= t($c['contactsec']['text']) ?></p>
+      <a class="contact__line" href="<?= e($tel) ?>">
+        <span class="info__icon info__icon--blue" aria-hidden="true"><?= $phoneSvg ?></span>
+        <?= e(str_starts_with(preg_replace('/^tel:/', '', $tel), '+48') ? '+48 ' . $k['phone'] : $k['phone']) ?>
+      </a>
+      <a class="contact__line" href="mailto:<?= e($k['email']) ?>">
+        <span class="info__icon info__icon--green" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <?= e($k['email']) ?>
+      </a>
+      <a class="contact__line" href="<?= e($zl) ?>" target="_blank" rel="noopener">
+        <span class="info__icon info__icon--red" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
+        Rezerwacja przez ZnanyLekarz.pl
+      </a>
+      <p class="signature"><?= e($c['contactsec']['signature']) ?><span><?= e($k['name']) ?></span></p>
+    </div>
+
+    <form class="form reveal" id="contact-form" action="kontakt.php" method="post" novalidate>
+      <div class="form__row">
+        <label for="f-name">Imię i nazwisko <em>*</em></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+      </div>
+      <div class="form__grid">
+        <div class="form__row">
+          <label for="f-email">Adres e-mail <em>*</em></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150">
+        </div>
+        <div class="form__row">
+          <label for="f-phone">Telefon</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+        </div>
+      </div>
+      <div class="form__row">
+        <label for="f-topic">Temat</label>
+        <select id="f-topic" name="topic">
+          <?php foreach (array_filter(array_map('trim', explode("\n", $c['contactsec']['topics']))) as $tp): ?><option><?= e($tp) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="form__row">
+        <label for="f-msg">Treść wiadomości</label>
+        <textarea id="f-msg" name="message" rows="5" maxlength="3000"></textarea>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Strona www<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check">
+        <input type="checkbox" name="consent" required>
+        <span>Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość. <em>*</em></span>
+      </label>
+      <button class="btn btn--red btn--full" type="submit">Wyślij wiadomość</button>
+      <p class="form__msg" id="form-msg" role="status" aria-live="polite" data-fallback="Nie udało się wysłać. Zadzwoń: <?= e($k['phone']) ?> lub napisz: <?= e($k['email']) ?>"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ STOPKA ============ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="#top" class="footer__logo" aria-label="<?= e($k['name']) ?> – do góry strony">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="20" r="11"/><circle cx="25" cy="20" r="11"/></svg>
+        <span class="footer__name"><?= e($k['name']) ?></span>
+      </a>
+      <p><?= e($k['business']) ?></p>
+      <?php if ($reviews > 0): ?>
+      <a class="footer__rating" href="<?= e($zl) ?>#profile-reviews" target="_blank" rel="noopener">
+        <span class="stars" aria-hidden="true">★★★★★</span> <?= e($k['rating']) ?> · <?= $reviews ?> <?= $reviewsWord ?>
+      </a>
+      <?php endif; ?>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__h">Kontakt</h2>
+      <ul class="footer__list">
+        <li><a href="<?= e($tel) ?>"><?= e($k['phone']) ?></a></li>
+        <li><a href="mailto:<?= e($k['email']) ?>"><?= e($k['email']) ?></a></li>
+        <li><?= e($k['street']) ?><br><?= e(trim($k['postal'] . ' ' . $k['city'])) ?><?= $k['district'] !== '' ? ', ' . e($k['district']) : '' ?></li>
+        <li><a href="<?= e($zl) ?>" target="_blank" rel="noopener">Profil na ZnanyLekarz.pl</a></li>
+      </ul>
+    </div>
+
+    <nav class="footer__col" aria-label="Menu w stopce">
+      <h2 class="footer__h">Na stronie</h2>
+      <ul class="footer__list footer__list--2">
+        <li><a href="#o-mnie">O mnie</a></li>
+        <li><a href="#jak-pracuje">Jak pracuję</a></li>
+        <li><a href="#zakres-pomocy">Zakres pomocy</a></li>
+        <li><a href="#opinie">Opinie</a></li>
+        <li><a href="#cennik">Cennik</a></li>
+        <li><a href="#umow-wizyte">Umów wizytę</a></li>
+        <li><a href="#kontrakt">Kontrakt</a></li>
+        <li><a href="#gabinet">Gabinet</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <?php if ($c['footer']['help']): ?>
+    <div class="footer__help">
+      <h2 class="footer__h"><?= e($c['footer']['help_title']) ?></h2>
+      <?php foreach ($c['footer']['help'] as $h): ?><p><?= e($h['label']) ?><br><a class="footer__big" href="<?= e(tel_href($h['number'])) ?>"><?= e($h['number']) ?></a></p>
+      <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© <?= date('Y') ?> <?= e($k['name']) ?> · <?= e($_SERVER['HTTP_HOST'] ?? 'psychoterapia-pajak.pl') ?></p>
+    <a href="#top" class="footer__top">Do góry <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<script src="js/main.js?v=<?= (int)@filemtime(__DIR__ . '/js/main.js') ?>" defer></script>
+</body>
+</html>

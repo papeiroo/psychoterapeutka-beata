@@ -134,7 +134,7 @@
     } catch (err) {
       msg.textContent = err.message === "preview"
         ? "Podgląd lokalny: formularz zadziała po wgraniu strony na serwer z PHP."
-        : "Nie udało się wysłać. Zadzwoń: 503 360 215 lub napisz: pajak.beata1@onet.pl";
+        : (msg.dataset.fallback || "Nie udało się wysłać. Spróbuj zadzwonić.");
       msg.classList.add("err");
     } finally {
       btn.disabled = false;
@@ -143,4 +143,39 @@
 
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
+})();
+
+/* ===== Kalendarz ZnanyLekarz: ładowany dopiero po kliknięciu (RODO) =====
+   Kod widżetu leży w <template id="zl-widget-code">. Pusty szablon = przejście na profil. */
+(() => {
+  "use strict";
+  const box = document.getElementById("zl-widget");
+  if (!box) return;
+  const btn = document.getElementById("zl-load");
+  const consent = document.getElementById("zl-consent");
+  const slot = document.getElementById("zl-slot");
+  const fallback = document.getElementById("zl-fallback");
+  const tpl = document.getElementById("zl-widget-code");
+  const profile = box.dataset.profile;
+
+  const showFallback = () => { slot.hidden = true; consent.hidden = true; fallback.hidden = false; };
+
+  btn.addEventListener("click", () => {
+    const code = tpl ? tpl.innerHTML.trim() : "";
+    if (!code) { window.open(profile, "_blank", "noopener"); return; }
+
+    consent.hidden = true;
+    slot.hidden = false;
+    slot.innerHTML = code;
+    // Skrypty wstawione przez innerHTML się nie wykonują: odtwarzamy je.
+    slot.querySelectorAll("script").forEach((old) => {
+      const s = document.createElement("script");
+      [...old.attributes].forEach((a) => s.setAttribute(a.name, a.value));
+      s.text = old.text;
+      s.onerror = showFallback;
+      old.replaceWith(s);
+    });
+    // Jeśli po 8 s nie pojawił się iframe kalendarza, pokazujemy zapas.
+    setTimeout(() => { if (!slot.querySelector("iframe")) showFallback(); }, 8000);
+  });
 })();
