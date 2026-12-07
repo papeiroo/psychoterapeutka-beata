@@ -181,6 +181,6 @@ function image_slots(): array {
                        'help' => 'Szerokie zdjęcie krajobrazu. Przyciemniamy je, żeby tekst był czytelny.', 'default' => ['src' => 'img/Las.jpg', 'alt' => '']],
         'office'   => ['label' => 'Zdjęcie gabinetu (sekcja „Kontrakt”)', 'w' => 1280, 'h' => 960, 'fy' => 'center',
                        'help' => 'Poziome (4:3). Tu warto wgrać prawdziwe zdjęcie gabinetu.',
-                       'default' => ['src' => 'img/gabinet.svg', 'alt' => 'Ilustracja spokojnego gabinetu psychoterapii: dwa fotele, stolik, lampa i roślina przy oknie']],
+                       'default' => ['src' => 'img/gabinet.jpg', 'alt' => 'Przytulny gabinet psychoterapii: dwa szare fotele przy okrągłym stoliku, biurko, regał z książkami, lampa i rośliny']],
     ];
 }
