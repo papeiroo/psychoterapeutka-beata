@@ -115,7 +115,7 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
         <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-omnie" aria-label="Pokaż podmenu: O mnie"></button>
         <ul class="sub" id="sub-omnie">
           <li><a href="#o-mnie">Wykształcenie i doświadczenie</a></li>
-          <li><a href="#jak-pracuje">Jak pracuję</a></li>
+          <li><a href="#jak-pracuje">Jakie metody</a></li>
           <li><a href="#opinie">Opinie pacjentów</a></li>
         </ul>
       </div>
@@ -156,7 +156,7 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
   <nav class="secbar" aria-label="Sekcje strony">
     <div class="secbar__inner" id="secbar">
       <a href="#o-mnie">O mnie</a>
-      <a href="#jak-pracuje">Jak pracuję</a>
+      <a href="#jak-pracuje">Jakie metody</a>
       <a href="#zakres-pomocy">Zakres pomocy</a>
       <?php if ($reviews > 0): ?><a href="#opinie">Opinie</a><?php endif; ?>
       <a href="#cennik">Cennik</a>
@@ -546,7 +546,7 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
       <h2 class="footer__h">Na stronie</h2>
       <ul class="footer__list footer__list--2">
         <li><a href="#o-mnie">O mnie</a></li>
-        <li><a href="#jak-pracuje">Jak pracuję</a></li>
+        <li><a href="#jak-pracuje">Jakie metody</a></li>
         <li><a href="#zakres-pomocy">Zakres pomocy</a></li>
         <li><a href="#opinie">Opinie</a></li>
         <li><a href="#cennik">Cennik</a></li>

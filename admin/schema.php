@@ -65,7 +65,7 @@ function admin_schema(): array {
             ],
         ],
         'metody' => [
-            'label' => 'Jak pracuję',
+            'label' => 'Jakie metody',
             'fields' => [
                 f('methods.title', 'text', 'Nagłówek', ['max' => 80]),
                 f('methods.items', 'list', 'Metody', ['item' => 'Metoda', 'max_items' => 8, 'fields' => [
