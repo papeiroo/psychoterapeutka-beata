@@ -407,8 +407,11 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .footer__h { font-family: var(--f-body); font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #fff; margin: 6px 0 18px; }
 .footer__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .footer__list--2 { grid-template-columns: 1fr 1fr; gap: 10px 20px; }
-.footer__help { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-left: 3px solid var(--red); border-radius: 14px; padding: 22px 24px 10px; }
-.footer__help .footer__h { letter-spacing: .08em; margin-top: 0; }
+.footer__help { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-left: 3px solid var(--red); border-radius: 14px; padding: 16px 20px; align-self: start; }
+.footer__help .footer__h { letter-spacing: .08em; margin: 0 0 10px; font-size: .72rem; }
+.footer__help p { margin: 0 0 8px; line-height: 1.35; }
+.footer__help p:last-child { margin-bottom: 0; }
+.footer__help .footer__big { display: inline-block; margin-top: 2px; line-height: 1.2; font-size: 1.2rem; }
 .footer__big { font-family: var(--f-display); font-size: 1.3rem; color: #fff !important; font-weight: 500; }
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid rgba(255,255,255,.1); margin-top: 56px; padding-top: 24px; font-size: .83rem; color: #8b979e; }
 .footer__bottom p { margin: 0; }
