@@ -505,16 +505,6 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
       <?php endif; ?>
     </div>
 
-    <div class="footer__col">
-      <h2 class="footer__h">Kontakt</h2>
-      <ul class="footer__list">
-        <li><a href="<?= e($tel) ?>"><?= e($k['phone']) ?></a></li>
-        <li><a href="mailto:<?= e($k['email']) ?>"><?= e($k['email']) ?></a></li>
-        <li><?= e($k['street']) ?><br><?= e(trim($k['postal'] . ' ' . $k['city'])) ?><?= $k['district'] !== '' ? ', ' . e($k['district']) : '' ?></li>
-        <li><a href="<?= e($zl) ?>" target="_blank" rel="noopener">Profil na ZnanyLekarz.pl</a></li>
-      </ul>
-    </div>
-
     <nav class="footer__col" aria-label="Menu w stopce">
       <h2 class="footer__h">Na stronie</h2>
       <ul class="footer__list footer__list--2">
