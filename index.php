@@ -149,6 +149,20 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
       <span></span><span></span><span></span>
     </button>
   </div>
+  <!-- Pasek sekcji: widoczny na węższych ekranach (tablet, telefon), zawsze pod logo -->
+  <nav class="secbar" aria-label="Sekcje strony">
+    <div class="secbar__inner" id="secbar">
+      <a href="#o-mnie">O mnie</a>
+      <a href="#jak-pracuje">Jak pracuję</a>
+      <a href="#zakres-pomocy">Zakres pomocy</a>
+      <?php if ($reviews > 0): ?><a href="#opinie">Opinie</a><?php endif; ?>
+      <a href="#cennik">Cennik</a>
+      <a href="#umow-wizyte" class="secbar__cta">Umów wizytę</a>
+      <a href="#kontrakt">Kontrakt</a>
+      <a href="#gabinet">Gabinet</a>
+      <?php if (!empty($c['contactsec']['show'])): ?><a href="#kontakt">Kontakt</a><?php endif; ?>
+    </div>
+  </nav>
 </header>
 
 <main>

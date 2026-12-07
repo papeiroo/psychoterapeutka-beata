@@ -81,6 +81,27 @@
     sections.forEach((s) => spy.observe(s));
   }
 
+  /* Pasek sekcji (tablet/telefon): podświetla bieżącą sekcję i przewija się do niej */
+  const strip = document.getElementById("secbar");
+  if (strip && "IntersectionObserver" in window) {
+    const sLinks = [...strip.querySelectorAll("a")];
+    const sSecs = sLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+    const stripSpy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        sLinks.forEach((l) => {
+          const on = l.getAttribute("href") === "#" + en.target.id;
+          l.classList.toggle("is-active", on);
+          if (on && strip.offsetParent !== null) {
+            const left = l.offsetLeft - (strip.clientWidth - l.offsetWidth) / 2;
+            strip.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+          }
+        });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    sSecs.forEach((s) => stripSpy.observe(s));
+  }
+
   /* Podmenu: rozwijanie przyciskiem (telefon i klawiatura), Esc zamyka */
   nav.querySelectorAll(".sub-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
