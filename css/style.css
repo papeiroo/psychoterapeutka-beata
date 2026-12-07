@@ -461,3 +461,6 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   .hero__facts li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
   .hero__facts li { padding-top: 12px; }
 }
+
+/* nagłówek w jednej linii (na szerokich ekranach) */
+@media (min-width: 641px) { .one-line { white-space: nowrap; } }
