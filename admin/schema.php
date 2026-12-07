@@ -45,7 +45,7 @@ function admin_schema(): array {
                     f('title', 'text', 'Nagłówek', ['max' => 40]),
                     f('text', 'text', 'Opis', ['max' => 60]),
                 ]]),
-                f('welcome.html', 'rich', 'Powitanie', ['max' => 1500]),
+                f('welcome.html', 'rich', 'Powitanie', ['max' => 1500, 'help' => 'Puste = sekcja powitania jest ukryta na stronie.']),
                 f('band.quote', 'textarea', 'Cytat na zdjęciu', ['max' => 300]),
                 f('band.button', 'text', 'Napis na przycisku pod cytatem', ['max' => 40]),
             ],

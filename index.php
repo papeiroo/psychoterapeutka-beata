@@ -192,12 +192,14 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
   </div>
 </section>
 
-<!-- ============ POWITANIE ============ -->
+<!-- ============ POWITANIE (puste w panelu = sekcja ukryta) ============ -->
+<?php if (trim(strip_tags($c['welcome']['html'] ?? '')) !== ''): ?>
 <section class="welcome">
   <div class="container narrow reveal">
     <div class="welcome__text"><?= $c['welcome']['html'] ?></div>
   </div>
 </section>
+<?php endif; ?>
 
 <!-- ============ PAS Z CYTATEM ============ -->
 <section class="band" style="background-image: linear-gradient(rgba(44, 63, 72, .62), rgba(63, 93, 115, .55)), url('<?= e($img['band']['src']) ?>')">

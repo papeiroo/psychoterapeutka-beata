@@ -38,7 +38,7 @@ function render_field(array $f, $value, array $nameParts, int $depth = 0): strin
                 . '</div>'
                 . '<div class="rich__area" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="' . $id . '-l">' . $value . '</div>'
                 . '<textarea name="' . e($name) . '" hidden>' . e($value) . '</textarea>'
-                . '<p class="help">Nowy akapit: Enter. Zaznacz tekst i kliknij B, aby go pogrubić.</p></div>';
+                . '<p class="help">Nowy akapit: Enter. Zaznacz tekst i kliknij B, aby go pogrubić.</p>' . $help . '</div>';
         case 'int':
             return '<div class="fld fld--short">' . $label . '<input id="' . $id . '" type="number" inputmode="numeric" name="' . e($name) . '" value="' . e($value) . '" min="' . (int)($f['min'] ?? 0) . '" max="' . (int)($f['maxv'] ?? 999999) . '"' . $req . '>' . $help . '</div>';
         default:

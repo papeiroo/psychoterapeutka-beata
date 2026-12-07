@@ -21,13 +21,22 @@
     "lead": "Prowadzę terapię indywidualną oraz par i małżeństw. Moją misją jest niesienie wsparcia oraz wspieranie w dokonywaniu zmian, dzięki którym osiąga się więcej radości w życiu.",
     "badge": "Sesje także online",
     "facts": [
-      {"title": "Szkoła akredytowana", "text": "PTP i PTPsych."},
-      {"title": "EMDR · EFT", "text": "trauma i terapia par"},
-      {"title": "Superwizja", "text": "stała, certyfikowana"}
+      {
+        "title": "Szkoła akredytowana",
+        "text": "PTP i PTPsych."
+      },
+      {
+        "title": "EMDR · EFT",
+        "text": "trauma i terapia par"
+      },
+      {
+        "title": "Superwizja",
+        "text": "stała, certyfikowana"
+      }
     ]
   },
   "welcome": {
-    "html": "<p>Witam serdecznie na mojej stronie internetowej. Cieszę się, że się tu znalazłeś/aś, ponieważ to znaczy, że zastanawiasz się nad podjęciem terapii. To pierwszy krok do zmierzenia się z trudnymi problemami, lękiem, cierpieniem. <em>Cieszę się, że chcesz podjąć tę drogę ze mną.</em></p>"
+    "html": ""
   },
   "band": {
     "quote": "Psychoterapia to niepowtarzalna relacja, która pomaga lepiej poznać siebie i uporać się z trudnościami, które zakłócają radość życia.",
@@ -37,10 +46,22 @@
     "eyebrow": "O mnie",
     "title": "Ciepło, życzliwość i zrozumienie",
     "timeline": [
-      {"title": "Profesjonalna Szkoła Psychoterapii", "text": "4 lata · akredytacja PTP i Polskiego Towarzystwa Psychiatrycznego"},
-      {"title": "Studium Pomocy Psychologicznej dla Par", "text": "2 lata · Instytut Psychologii Zdrowia PTP"},
-      {"title": "Uniwersytet Warszawski", "text": "studia magisterskie · Stosowane Nauki Społeczne"},
-      {"title": "Telefon Zaufania · Poradnia Rodzinna Monar", "text": "doświadczenie w pracy z osobami w kryzysie"}
+      {
+        "title": "Profesjonalna Szkoła Psychoterapii",
+        "text": "4 lata · akredytacja PTP i Polskiego Towarzystwa Psychiatrycznego"
+      },
+      {
+        "title": "Studium Pomocy Psychologicznej dla Par",
+        "text": "2 lata · Instytut Psychologii Zdrowia PTP"
+      },
+      {
+        "title": "Uniwersytet Warszawski",
+        "text": "studia magisterskie · Stosowane Nauki Społeczne"
+      },
+      {
+        "title": "Telefon Zaufania · Poradnia Rodzinna Monar",
+        "text": "doświadczenie w pracy z osobami w kryzysie"
+      }
     ],
     "html": "<p>Ukończyłam 4-letnią Profesjonalną Szkołę Psychoterapii, która jest akredytowana przez Polskie Towarzystwo Psychologiczne i Polskie Towarzystwo Psychiatryczne oraz 2-letnie Studium Pomocy Psychologicznej dla Par w Instytucie Psychologii Zdrowia PTP. Jestem absolwentką studiów magisterskich na Uniwersytecie Warszawskim na kierunku Stosowane Nauki Społeczne.</p><p>Odbyłam wiele szkoleń z zakresu pomocy psychologicznej, interwencji kryzysowej oraz dialogu motywującego. Zdobyłam doświadczenie w Telefonie Zaufania dla osób w kryzysie oraz w Poradni Rodzinnej Monar.</p><p>Przez wiele lat pracowałam w HR-ach, rekrutując i zajmując się sprawami kadrowymi. Zrozumiałam jednak, że jeszcze bardziej fascynuje mnie psychoterapia, jako niepowtarzalna relacja, która pomaga lepszemu poznaniu siebie oraz uporaniu się z trudnościami, które zakłócają radość życia. Od kilku lat pracuję jako psychoterapeutka – praca indywidualna i z parami.</p>",
     "quote": "Nie oceniam, ale towarzyszę i wspieram. Wiem, że każdy może osiągnąć większą radość i satysfakcję z życia.",
@@ -51,10 +72,22 @@
     "eyebrow": "Jak pracuję",
     "title": "Metody dopasowane do człowieka",
     "items": [
-      {"title": "Nurt integracyjny", "text": "Łączy psychoterapię humanistyczną, poznawczo-behawioralną, gestalt, psychodynamiczną, mindfulness i inne. Dostosowuję techniki do konkretnej osoby, tak aby jak najszybciej i najefektywniej pomóc."},
-      {"title": "EMDR", "text": "Do pracy z traumą włączam metodę EMDR, która przynosi bardzo dobre rezultaty."},
-      {"title": "EFT w terapii par", "text": "Podejście, które koncentruje się wokół więzi między partnerami i naprawy urazów więzi, które są głównym źródłem problemów."},
-      {"title": "Superwizja", "text": "Stale korzystam z superwizji u certyfikowanych superwizorów, aby jak najlepiej Ci pomóc."}
+      {
+        "title": "Nurt integracyjny",
+        "text": "Łączy psychoterapię humanistyczną, poznawczo-behawioralną, gestalt, psychodynamiczną, mindfulness i inne. Dostosowuję techniki do konkretnej osoby, tak aby jak najszybciej i najefektywniej pomóc."
+      },
+      {
+        "title": "EMDR",
+        "text": "Do pracy z traumą włączam metodę EMDR, która przynosi bardzo dobre rezultaty."
+      },
+      {
+        "title": "EFT w terapii par",
+        "text": "Podejście, które koncentruje się wokół więzi między partnerami i naprawy urazów więzi, które są głównym źródłem problemów."
+      },
+      {
+        "title": "Superwizja",
+        "text": "Stale korzystam z superwizji u certyfikowanych superwizorów, aby jak najlepiej Ci pomóc."
+      }
     ]
   },
   "help": {
@@ -62,10 +95,30 @@
     "title": "W czym mogę pomóc",
     "intro": "Udzielam psychoterapii indywidualnej oraz psychoterapii par – w gabinecie i online.",
     "items": [
-      {"title": "Konsultacja psychoterapeutyczna", "meta": "od 1 do 3 spotkań", "text": "Służy określeniu problemu i wyboru najlepszej formy pomocy.", "tags": ""},
-      {"title": "Wsparcie psychologiczne w kryzysie", "meta": "od kilku do kilkunastu spotkań", "text": "Spotkania, które pomagają lepiej przyjrzeć się obecnej sytuacji i poradzić sobie ze zmianami.", "tags": ""},
-      {"title": "Psychoterapia indywidualna", "meta": "od kilkunastu do kilkudziesięciu spotkań", "text": "Spotkania, które mają na celu wprowadzenie trwałych zmian, uporanie się z psychicznymi problemami. Psychoterapia może pomóc w depresji, zaburzeniach lękowych, trudnościach w relacjach oraz samorealizacji.", "tags": "depresja, lęk, relacje, samorealizacja"},
-      {"title": "Psychoterapia par", "meta": "od kilku do kilkunastu spotkań", "text": "Pomaga zmierzyć się z problemami jak zdrada, brak bliskości oraz poprawić komunikację w relacji. Dla par, które chcą lepiej zrozumieć siebie nawzajem i poprawić jakość swojej relacji.", "tags": "komunikacja, zdrada, bliskość"}
+      {
+        "title": "Konsultacja psychoterapeutyczna",
+        "meta": "od 1 do 3 spotkań",
+        "text": "Służy określeniu problemu i wyboru najlepszej formy pomocy.",
+        "tags": ""
+      },
+      {
+        "title": "Wsparcie psychologiczne w kryzysie",
+        "meta": "od kilku do kilkunastu spotkań",
+        "text": "Spotkania, które pomagają lepiej przyjrzeć się obecnej sytuacji i poradzić sobie ze zmianami.",
+        "tags": ""
+      },
+      {
+        "title": "Psychoterapia indywidualna",
+        "meta": "od kilkunastu do kilkudziesięciu spotkań",
+        "text": "Spotkania, które mają na celu wprowadzenie trwałych zmian, uporanie się z psychicznymi problemami. Psychoterapia może pomóc w depresji, zaburzeniach lękowych, trudnościach w relacjach oraz samorealizacji.",
+        "tags": "depresja, lęk, relacje, samorealizacja"
+      },
+      {
+        "title": "Psychoterapia par",
+        "meta": "od kilku do kilkunastu spotkań",
+        "text": "Pomaga zmierzyć się z problemami jak zdrada, brak bliskości oraz poprawić komunikację w relacji. Dla par, które chcą lepiej zrozumieć siebie nawzajem i poprawić jakość swojej relacji.",
+        "tags": "komunikacja, zdrada, bliskość"
+      }
     ]
   },
   "reviews": {
@@ -77,17 +130,51 @@
     "eyebrow": "Cennik",
     "title": "Przejrzyste zasady",
     "groups": [
-      {"title": "Spotkania indywidualne", "items": [
-        {"name": "Konsultacja psychoterapeutyczna", "note": "50 minut", "price": "240 zł"},
-        {"name": "Wsparcie psychologiczne w kryzysie", "note": "50 minut", "price": "240 zł"},
-        {"name": "Psychoterapia indywidualna", "note": "50 minut", "price": "240 zł"},
-        {"name": "Psychoterapia indywidualna online", "note": "", "price": "240 zł"}
-      ]},
-      {"title": "Pary i małżeństwa", "items": [
-        {"name": "Psychoterapia par i małżeństw", "note": "50 minut", "price": "280 zł"},
-        {"name": "Psychoterapia par", "note": "80 minut", "price": "370 zł"},
-        {"name": "Psychoterapia par i małżeństw online", "note": "50 minut", "price": "280 zł"}
-      ]}
+      {
+        "title": "Spotkania indywidualne",
+        "items": [
+          {
+            "name": "Konsultacja psychoterapeutyczna",
+            "note": "50 minut",
+            "price": "240 zł"
+          },
+          {
+            "name": "Wsparcie psychologiczne w kryzysie",
+            "note": "50 minut",
+            "price": "240 zł"
+          },
+          {
+            "name": "Psychoterapia indywidualna",
+            "note": "50 minut",
+            "price": "240 zł"
+          },
+          {
+            "name": "Psychoterapia indywidualna online",
+            "note": "",
+            "price": "240 zł"
+          }
+        ]
+      },
+      {
+        "title": "Pary i małżeństwa",
+        "items": [
+          {
+            "name": "Psychoterapia par i małżeństw",
+            "note": "50 minut",
+            "price": "280 zł"
+          },
+          {
+            "name": "Psychoterapia par",
+            "note": "80 minut",
+            "price": "370 zł"
+          },
+          {
+            "name": "Psychoterapia par i małżeństw online",
+            "note": "50 minut",
+            "price": "280 zł"
+          }
+        ]
+      }
     ],
     "payment_title": "Płatność",
     "payment_text": "Gotówką po sesji, BLIKIEM na numer telefonu lub przelewem przed sesją na numer konta:",
@@ -99,9 +186,18 @@
     "title": "Wybierz dogodny termin",
     "text": "Wolne terminy są zawsze aktualne, bo pochodzą prosto z mojego kalendarza na ZnanyLekarz.pl. Wybierz godzinę, a rezerwację potwierdzisz na ZnanyLekarz.pl. Dostaniesz SMS lub e-mail z przypomnieniem.",
     "steps": [
-      {"title": "Wybierz rodzaj wizyty", "text": "stacjonarnie (Wola) lub online"},
-      {"title": "Kliknij wolny termin", "text": "w kalendarzu na tej stronie"},
-      {"title": "Potwierdź rezerwację", "text": "na ZnanyLekarz.pl"}
+      {
+        "title": "Wybierz rodzaj wizyty",
+        "text": "stacjonarnie (Wola) lub online"
+      },
+      {
+        "title": "Kliknij wolny termin",
+        "text": "w kalendarzu na tej stronie"
+      },
+      {
+        "title": "Potwierdź rezerwację",
+        "text": "na ZnanyLekarz.pl"
+      }
     ],
     "widget": ""
   },
@@ -111,24 +207,60 @@
     "intro": "Jeśli zdecydujesz się na korzystanie z mojej pomocy i oferty terapeutycznej, niezależnie czy będzie to pomoc w kryzysie, psychoterapia, kilka czy kilkadziesiąt spotkań – w gabinecie czy online, obowiązuje Cię kontrakt terapeutyczny, czyli zbiór zasad dotyczących przebiegu terapii i kwestii organizacyjnych.",
     "note": "Na pierwszym lub drugim spotkaniu poświęcimy chwilę na omówienie go i wyjaśnienie Twoich wątpliwości. Zachęcam do zapoznania się z kontraktem.",
     "items": [
-      {"title": "Czas trwania sesji", "html": "<p>Sesje indywidualne trwają 50 min, sesje terapii par 50 lub 80 min.</p>"},
-      {"title": "Poufność", "html": "<p>Na każdym spotkaniu obowiązuje zasada poufności. To, co mi opowiadasz, objęte jest tajemnicą. Nie udzielam żadnych informacji osobom trzecim, nawet rodzinie. <strong>Wyjątkiem</strong> od tej zasady są sytuacje, kiedy na podstawie Twoich wypowiedzi stwierdzę, że jest bardzo duże ryzyko, że możesz popełnić samobójstwo lub skrzywdzić innych. W trosce o Twoje bezpieczeństwo lub Twoich najbliższych mogę podjąć decyzję, aby zgłosić to odpowiednim instytucjom.</p>"},
-      {"title": "Superwizja", "html": "<p>Swoją pracę terapeutyczną poddaję superwizji, to znaczy opowiadam (anonimowo, bez podawania Twoich danych osobowych) Twoją historię, jak Cię rozumiem i jak pracuję z Tobą. Superwizor (czyli bardziej doświadczony specjalista) daje mi informacje zwrotne, czy mój kierunek pracy jest dla Ciebie najlepszy, czy dobrze Cię rozumiem, jakich jeszcze innych metod mogę użyć w pracy. Dzięki temu mogę lepiej Ci pomóc.</p>"},
-      {"title": "Częstotliwość spotkań", "html": "<p>Spotykamy się raz w tygodniu. W wyjątkowych sytuacjach możemy wspólnie ustalić inną częstotliwość sesji.</p>"},
-      {"title": "Płatność", "html": "<p>Sesje są płatne gotówką na koniec spotkania lub BLIKIEM albo przelewem przed sesją.</p>"},
-      {"title": "Odwoływanie sesji", "html": "<p>Bezpłatne odwoływanie sesji niezależnie od przyczyn odbywa się nie krócej niż 7 dni przed umówionym spotkaniem. Niezachowanie tego terminu powoduje, że nawet odwołana sesja jest pełnopłatna.</p>"},
-      {"title": "Zakończenie terapii", "html": "<p>Jeśli zdecydujesz się wcześniej zakończyć terapię, przyjdź co najmniej na jeszcze jedną sesję, abyśmy mieli okazję omówić powody Twojej decyzji i podsumować dotychczasową pracę.</p>"},
-      {"title": "Dane osobowe", "html": "<p>Mając na uwadze obowiązujące przepisy prawa, informuję, że zgłoszenie się na konsultację / psychoterapię jest jednoznaczne z wyrażeniem zgody na przetwarzanie przeze mnie Twoich danych osobowych w zakresie niezbędnym do świadczenia usług psychoterapeutycznych, interwencji kryzysowej, konsultacji i poradnictwa.</p>"},
-      {"title": "Pozostałe kwestie", "html": "<p>Pozostałe ważne kwestie dotyczące przebiegu terapii (np. cele terapeutyczne, długość trwania psychoterapii) ustalimy wspólnie podczas sesji.</p>"}
+      {
+        "title": "Czas trwania sesji",
+        "html": "<p>Sesje indywidualne trwają 50 min, sesje terapii par 50 lub 80 min.</p>"
+      },
+      {
+        "title": "Poufność",
+        "html": "<p>Na każdym spotkaniu obowiązuje zasada poufności. To, co mi opowiadasz, objęte jest tajemnicą. Nie udzielam żadnych informacji osobom trzecim, nawet rodzinie. <strong>Wyjątkiem</strong> od tej zasady są sytuacje, kiedy na podstawie Twoich wypowiedzi stwierdzę, że jest bardzo duże ryzyko, że możesz popełnić samobójstwo lub skrzywdzić innych. W trosce o Twoje bezpieczeństwo lub Twoich najbliższych mogę podjąć decyzję, aby zgłosić to odpowiednim instytucjom.</p>"
+      },
+      {
+        "title": "Superwizja",
+        "html": "<p>Swoją pracę terapeutyczną poddaję superwizji, to znaczy opowiadam (anonimowo, bez podawania Twoich danych osobowych) Twoją historię, jak Cię rozumiem i jak pracuję z Tobą. Superwizor (czyli bardziej doświadczony specjalista) daje mi informacje zwrotne, czy mój kierunek pracy jest dla Ciebie najlepszy, czy dobrze Cię rozumiem, jakich jeszcze innych metod mogę użyć w pracy. Dzięki temu mogę lepiej Ci pomóc.</p>"
+      },
+      {
+        "title": "Częstotliwość spotkań",
+        "html": "<p>Spotykamy się raz w tygodniu. W wyjątkowych sytuacjach możemy wspólnie ustalić inną częstotliwość sesji.</p>"
+      },
+      {
+        "title": "Płatność",
+        "html": "<p>Sesje są płatne gotówką na koniec spotkania lub BLIKIEM albo przelewem przed sesją.</p>"
+      },
+      {
+        "title": "Odwoływanie sesji",
+        "html": "<p>Bezpłatne odwoływanie sesji niezależnie od przyczyn odbywa się nie krócej niż 7 dni przed umówionym spotkaniem. Niezachowanie tego terminu powoduje, że nawet odwołana sesja jest pełnopłatna.</p>"
+      },
+      {
+        "title": "Zakończenie terapii",
+        "html": "<p>Jeśli zdecydujesz się wcześniej zakończyć terapię, przyjdź co najmniej na jeszcze jedną sesję, abyśmy mieli okazję omówić powody Twojej decyzji i podsumować dotychczasową pracę.</p>"
+      },
+      {
+        "title": "Dane osobowe",
+        "html": "<p>Mając na uwadze obowiązujące przepisy prawa, informuję, że zgłoszenie się na konsultację / psychoterapię jest jednoznaczne z wyrażeniem zgody na przetwarzanie przeze mnie Twoich danych osobowych w zakresie niezbędnym do świadczenia usług psychoterapeutycznych, interwencji kryzysowej, konsultacji i poradnictwa.</p>"
+      },
+      {
+        "title": "Pozostałe kwestie",
+        "html": "<p>Pozostałe ważne kwestie dotyczące przebiegu terapii (np. cele terapeutyczne, długość trwania psychoterapii) ustalimy wspólnie podczas sesji.</p>"
+      }
     ]
   },
   "office": {
     "eyebrow": "Gabinet",
     "title": "Serdecznie zapraszam do mojego nowego gabinetu",
     "items": [
-      {"title": "Warszawa, Wola", "text": "ul. Ciołka 10, lokal 221"},
-      {"title": "Metro Księcia Janusza", "text": "gabinet tuż przy stacji"},
-      {"title": "Sesje online", "text": "dostępne również za pośrednictwem Skype'a"}
+      {
+        "title": "Warszawa, Wola",
+        "text": "ul. Ciołka 10, lokal 221"
+      },
+      {
+        "title": "Metro Księcia Janusza",
+        "text": "gabinet tuż przy stacji"
+      },
+      {
+        "title": "Sesje online",
+        "text": "dostępne również za pośrednictwem Skype'a"
+      }
     ],
     "map_query": "Ciołka 10, Warszawa"
   },
@@ -142,14 +274,36 @@
   "footer": {
     "help_title": "Potrzebujesz pilnej pomocy?",
     "help": [
-      {"label": "Centrum Wsparcia (całodobowo)", "number": "800 70 2222"},
-      {"label": "Numer alarmowy", "number": "112"}
+      {
+        "label": "Centrum Wsparcia (całodobowo)",
+        "number": "800 70 2222"
+      },
+      {
+        "label": "Numer alarmowy",
+        "number": "112"
+      }
     ]
   },
   "images": {
-    "portrait": {"src": "img/ja-693x1024.jpg", "alt": "Beata Pająk – psychoterapeutka", "custom": false},
-    "about": {"src": "img/Motyl.jpg", "alt": "", "custom": false},
-    "band": {"src": "img/Las.jpg", "alt": "", "custom": false},
-    "office": {"src": "img/gabinet.svg", "alt": "Ilustracja spokojnego gabinetu psychoterapii: dwa fotele, stolik, lampa i roślina przy oknie", "custom": false}
+    "portrait": {
+      "src": "img/ja-693x1024.jpg",
+      "alt": "Beata Pająk – psychoterapeutka",
+      "custom": false
+    },
+    "about": {
+      "src": "img/Motyl.jpg",
+      "alt": "",
+      "custom": false
+    },
+    "band": {
+      "src": "img/Las.jpg",
+      "alt": "",
+      "custom": false
+    },
+    "office": {
+      "src": "img/gabinet.svg",
+      "alt": "Ilustracja spokojnego gabinetu psychoterapii: dwa fotele, stolik, lampa i roślina przy oknie",
+      "custom": false
+    }
   }
 }
