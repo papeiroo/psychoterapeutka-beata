@@ -57,7 +57,7 @@ GitHub Pages nie uruchamia PHP, dlatego w repo jest `index.html`: statyczny zrzu
 (formularz i panel tam nie działają). Na hostingu `.htaccess` ustawia `index.php` jako stronę startową i blokuje `index.html`.
 Po zmianach odśwież zrzut:
 ```
-php -S 127.0.0.1:8790 &  curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/ | sed -E 's/\?v=[0-9]+//g' > index.html
+php -S 127.0.0.1:8790 &  curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/ > index.html
 ```
 
 ## Test lokalny
