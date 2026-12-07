@@ -184,7 +184,7 @@
 (() => {
   "use strict";
   const box = document.getElementById("zl-widget");
-  if (!box) return;
+  if (!box || !document.getElementById("zl-load")) return;
   const btn = document.getElementById("zl-load");
   const consent = document.getElementById("zl-consent");
   const slot = document.getElementById("zl-slot");

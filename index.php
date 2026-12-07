@@ -343,21 +343,34 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
 
     <div class="booking__card reveal">
       <div class="zl" id="zl-widget" data-profile="<?= e($zl) ?>">
+        <?php if (trim($c['booking']['widget']) !== ''): ?>
         <div class="zl__consent" id="zl-consent">
           <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.4"/></svg></span>
           <h3>Kalendarz wolnych terminów</h3>
           <p>Kalendarz dostarcza ZnanyLekarz.pl. Po kliknięciu załadują się jego treści i pliki cookies. Szczegóły w polityce prywatności.</p>
           <button class="btn btn--red" type="button" id="zl-load">Pokaż wolne terminy</button>
         </div>
+        <?php else: ?>
+        <!-- Brak kodu widżetu w panelu: informacja zamiast kalendarza -->
+        <div class="zl__consent zl__soon" id="zl-consent">
+          <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.4"/></svg></span>
+          <span class="zl__tag">Wkrótce</span>
+          <h3>Kalendarz wolnych terminów</h3>
+          <p>Kalendarz z wolnymi godzinami pojawi się tutaj po podłączeniu widżetu ZnanyLekarz.pl. Do tego czasu wizytę umówisz bezpośrednio na moim profilu.</p>
+          <a class="btn btn--red" href="<?= e($zl) ?>" target="_blank" rel="noopener">Zobacz wolne terminy na ZnanyLekarz.pl</a>
+        </div>
+        <?php endif; ?>
         <div class="zl__slot" id="zl-slot" hidden></div>
         <div class="zl__fallback" id="zl-fallback" hidden>
           <p>Nie udało się wyświetlić kalendarza na tej stronie (np. przez blokadę skryptów w przeglądarce).</p>
         </div>
       </div>
+      <?php if (trim($c['booking']['widget']) !== ''): ?>
       <a class="btn btn--ghost btn--full zl__direct" href="<?= e($zl) ?>" target="_blank" rel="noopener">
         Umów przez ZnanyLekarz.pl
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
       </a>
+      <?php endif; ?>
     </div>
   </div>
   <template id="zl-widget-code"><?= $c['booking']['widget'] ?></template>
