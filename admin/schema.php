@@ -151,6 +151,15 @@ function admin_schema(): array {
                 ]]),
             ],
         ],
+        'prywatnosc' => [
+            'label' => 'Polityka prywatności',
+            'intro' => 'Treść strony „Polityka prywatności” (link w stopce). Przycisk „Śródtytuł” robi nagłówek punktu. Tekst to szablon – warto, by sprawdził go prawnik.',
+            'fields' => [
+                f('privacy.title', 'text', 'Tytuł strony', ['max' => 80, 'req' => true]),
+                f('privacy.updated', 'text', 'Data ostatniej aktualizacji', ['max' => 40, 'help' => 'Np. grudzień 2026']),
+                f('privacy.html', 'rich', 'Treść', ['max' => 30000]),
+            ],
+        ],
         'kontakt' => [
             'label' => 'Kontakt i stopka',
             'fields' => [

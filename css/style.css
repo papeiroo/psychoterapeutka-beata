@@ -418,9 +418,9 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .footer__top { color: #b9c4ca !important; }
 
 /* ---------- animacje pojawiania ---------- */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-.reveal.is-visible { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
+/* Animacja pojawiania się tylko gdy działa JS (klasa .js w <html>); bez JS treść jest zawsze widoczna */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -586,3 +586,29 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .secbar a:last-child { margin-right: 20px; }
 @media (max-width: 920px) { .secbar { display: block; } }
 .accordion__wide { grid-column: 1 / -1; }
+
+/* ---------- mapa po kliknięciu ---------- */
+.office__map { position: relative; }
+.map__consent {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center;
+  background: linear-gradient(160deg, var(--blue-soft), var(--bg) 55%, var(--green-soft));
+}
+.map__addr { margin: 0; color: var(--ink); line-height: 1.5; }
+.map__note { margin: 0; max-width: 34ch; font-size: .82rem; color: var(--muted); }
+.map__note a, .zl__consent p a { color: inherit; }
+
+/* ---------- polityka prywatności ---------- */
+.legal { padding: calc(var(--header-h) + 40px) 0 90px; }
+.legal .container { max-width: 820px; }
+.legal h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 300; }
+.legal h3 { font-size: 1.15rem; font-weight: 500; margin: 1.8em 0 .5em; }
+.legal ul { padding-left: 1.3em; }
+.legal li { margin-bottom: .35em; }
+.legal__meta { color: var(--muted); font-size: .9rem; }
+.legal__back { display: inline-block; margin-bottom: 28px; }
+.header.legal-header, .header.legal-header.is-scrolled { height: 70px; }
+.legal-header .header__inner { height: 70px; }
+.legal { padding-top: 120px; }
+.footer__bottom--solo { margin-top: 0; border-top: 0; padding-top: 0; }
+.legal-header + .legal ~ .footer { padding-top: 28px; }
+picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje się jak dotąd */

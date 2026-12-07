@@ -78,8 +78,15 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>/* animacje tylko z działającym JS; gdy main.js się nie wczyta w 3 s, treść pokazuje się bez animacji */
+    document.documentElement.classList.add("js");
+    setTimeout(function () { if (!window.ppReady) document.documentElement.classList.remove("js"); }, 3000);</script>
   <title><?= e($c['seo']['title']) ?></title>
   <meta name="description" content="<?= e($c['seo']['description']) ?>">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="theme-color" content="#faf8f4">
   <link rel="canonical" href="<?= e($base) ?>">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
@@ -182,7 +189,7 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
     <div class="hero__photo reveal">
       <div class="ring" aria-hidden="true"></div>
       <div class="avatar<?= !empty($img['portrait']['custom']) ? ' avatar--custom' : '' ?>">
-        <img src="<?= e($img['portrait']['src']) ?>" alt="<?= e($img['portrait']['alt']) ?>" width="<?= !empty($img['portrait']['custom']) ? 900 : 693 ?>" height="<?= !empty($img['portrait']['custom']) ? 900 : 1024 ?>" fetchpriority="high">
+        <?= picture($img['portrait']['src'], $img['portrait']['alt'], !empty($img['portrait']['custom']) ? 'width="900" height="900" fetchpriority="high"' : 'width="693" height="1024" fetchpriority="high"') ?>
       </div>
       <?php if ($c['hero']['badge'] !== ''): ?><span class="badge badge--online"><?= e($c['hero']['badge']) ?></span><?php endif; ?>
     </div>
@@ -219,7 +226,8 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
 <?php endif; ?>
 
 <!-- ============ PAS Z CYTATEM ============ -->
-<section class="band" style="background-image: linear-gradient(rgba(44, 63, 72, .62), rgba(63, 93, 115, .55)), url('<?= e($img['band']['src']) ?>')">
+<?php $bandWebp = webp_of($img['band']['src']); $bandGrad = 'linear-gradient(rgba(44, 63, 72, .62), rgba(63, 93, 115, .55))'; ?>
+<section class="band" style="background-image: <?= $bandGrad ?>, url('<?= e($img['band']['src']) ?>');<?php if ($bandWebp): ?> background-image: <?= $bandGrad ?>, image-set(url('<?= e($bandWebp) ?>') type('image/webp'), url('<?= e($img['band']['src']) ?>') type('image/jpeg'));<?php endif; ?>">
   <div class="container narrow reveal">
     <p class="band__quote"><?= t($c['band']['quote']) ?></p>
     <a href="#umow-wizyte" class="btn btn--light"><?= e($c['band']['button']) ?></a>
@@ -234,7 +242,7 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
       <h2 class="one-line"><?= t($c['about']['title']) ?></h2>
       <div class="about__media">
         <figure class="about__img">
-          <img src="<?= e($img['about']['src']) ?>" alt="<?= e($img['about']['alt']) ?>" loading="lazy">
+          <?= picture($img['about']['src'], $img['about']['alt'], 'loading="lazy" decoding="async"') ?>
         </figure>
         <ul class="timeline">
           <?php foreach ($c['about']['timeline'] as $i => $it): ?><li><span class="dot dot--<?= $colors3[$i % 3] ?>"></span><div><strong><?= e($it['title']) ?></strong><small><?= e($it['text']) ?></small></div></li>
@@ -364,7 +372,7 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
         <div class="zl__consent" id="zl-consent">
           <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.4"/></svg></span>
           <h3>Kalendarz wolnych terminów</h3>
-          <p>Kalendarz dostarcza ZnanyLekarz.pl. Po kliknięciu załadują się jego treści i pliki cookies. Szczegóły w polityce prywatności.</p>
+          <p>Kalendarz dostarcza ZnanyLekarz.pl. Po kliknięciu załadują się jego treści i pliki cookies. Szczegóły w <a href="polityka-prywatnosci.php">polityce prywatności</a>.</p>
           <button class="btn btn--red" type="button" id="zl-load">Pokaż wolne terminy</button>
         </div>
         <?php else: ?>
@@ -404,7 +412,7 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
         <?php if ($c['contract']['note'] !== ''): ?><p class="muted"><?= t($c['contract']['note']) ?></p><?php endif; ?>
       </div>
       <figure class="contract__img reveal">
-        <img src="<?= e($img['office']['src']) ?>" alt="<?= e($img['office']['alt']) ?>" width="640" height="480" loading="lazy">
+        <?= picture($img['office']['src'], $img['office']['alt'], 'width="640" height="480" loading="lazy" decoding="async"') ?>
       </figure>
     </div>
     <div class="accordion reveal">
@@ -446,9 +454,14 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
       </ul>
       <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($c['office']['map_query'])) ?>" target="_blank" rel="noopener">Wyznacz trasę</a>
     </div>
-    <div class="office__map reveal">
-      <iframe title="Mapa – <?= e($c['office']['map_query']) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q=<?= e(rawurlencode($c['office']['map_query'])) ?>&amp;z=15&amp;output=embed"></iframe>
+    <!-- Mapa Google ładuje się dopiero po kliknięciu (RODO: bez zgody nic nie trafia do Google) -->
+    <div class="office__map reveal" id="map" data-src="https://maps.google.com/maps?q=<?= e(rawurlencode($c['office']['map_query'])) ?>&amp;z=15&amp;output=embed" data-title="Mapa – <?= e($c['office']['map_query']) ?>">
+      <div class="map__consent">
+        <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <p class="map__addr"><strong><?= e($k['street']) ?></strong><br><?= e(trim($k['postal'] . ' ' . $k['city'])) ?><?= $k['district'] !== '' ? ', ' . e($k['district']) : '' ?></p>
+        <button class="btn btn--ghost" type="button" id="map-load">Pokaż mapę</button>
+        <p class="map__note">Mapę dostarcza Google. Po kliknięciu załadują się jego treści i pliki cookies. <a href="polityka-prywatnosci.php">Polityka prywatności</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -505,7 +518,7 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
       <div class="hp" aria-hidden="true"><label>Strona www<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="check">
         <input type="checkbox" name="consent" required>
-        <span>Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość. <em>*</em></span>
+        <span>Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość (<a href="polityka-prywatnosci.php">polityka prywatności</a>). <em>*</em></span>
       </label>
       <button class="btn btn--red btn--full" type="submit">Wyślij wiadomość</button>
       <p class="form__msg" id="form-msg" role="status" aria-live="polite" data-fallback="Nie udało się wysłać. Zadzwoń: <?= e($k['phone']) ?> lub napisz: <?= e($k['email']) ?>"></p>
@@ -567,7 +580,7 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
   </div>
 
   <div class="container footer__bottom">
-    <p>© <?= date('Y') ?> <?= e($k['name']) ?> · <?= e($_SERVER['HTTP_HOST'] ?? 'psychoterapia-pajak.pl') ?></p>
+    <p>© <?= date('Y') ?> <?= e($k['name']) ?> · <?= e($_SERVER['HTTP_HOST'] ?? 'psychoterapia-pajak.pl') ?> · <a class="footer__top" href="polityka-prywatnosci.php">Polityka prywatności</a></p>
     <a href="#top" class="footer__top">Do góry <span aria-hidden="true">↑</span></a>
   </div>
 </footer>

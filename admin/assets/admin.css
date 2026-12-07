@@ -133,3 +133,4 @@ input[type=file] { font: inherit; }
 @media (max-width: 480px) { .top { padding: 10px 12px; gap: 8px; } .top .brand { font-size: .9rem; } .list__body { padding: 10px; } }
 .chk { display: flex; gap: 10px; align-items: center; font-weight: 600; color: var(--ink); cursor: pointer; }
 .chk input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--red); }
+.rich__area h3 { font-size: 1.05rem; margin: 1em 0 .4em; color: var(--ink); }

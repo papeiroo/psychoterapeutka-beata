@@ -9,7 +9,6 @@ Strona gabinetu psychoterapii Beaty Pająk z własnym panelem do edycji treści 
 - Działająca funkcja `mail()` albo podmiana w `kontakt.php` na SMTP (PHPMailer).
 
 ## Struktura
-
 | Ścieżka | Co to jest |
 |---|---|
 | `index.php` | strona (szablon), treści czyta z `data/content.json` |
@@ -19,7 +18,9 @@ Strona gabinetu psychoterapii Beaty Pająk z własnym panelem do edycji treści 
 | `data/content.json` | wszystkie treści strony |
 | `data/backup/` | automatyczne kopie po każdym zapisie (30 ostatnich) |
 | `uploads/` | zdjęcia wgrane w panelu (już zmniejszone, JPG) |
-| `kontakt.php` | formularz kontaktowy (adres odbiorcy z panelu) |
+| `kontakt.php` | formularz kontaktowy (adres odbiorcy z panelu; sekcja domyślnie ukryta) |
+| `polityka-prywatnosci.php` | polityka prywatności (treść edytowana w panelu) |
+| `img/*.webp` | lżejsze wersje zdjęć; panel przy wgrywaniu zapisuje JPG + WebP |
 
 ## Wdrożenie (pierwszy raz)
 1. Wgraj pliki na serwer (bez `_zrodlo/` i `CLAUDE.md`).
@@ -35,6 +36,14 @@ Strona gabinetu psychoterapii Beaty Pająk z własnym panelem do edycji treści 
 
 ## Zapomniane hasło
 Usuń `data/users.json`, utwórz nowy `data/setup.key` (punkt 3) i ustaw konto ponownie. Treści zostają.
+
+## RODO
+- Strona nie ustawia własnych cookies analitycznych ani reklamowych; brak Google Fonts (czcionki lokalnie).
+- Kalendarz ZnanyLekarz i mapa Google ładują się dopiero po kliknięciu, dlatego baner cookies nie jest potrzebny.
+- Treść polityki prywatności to szablon do weryfikacji przez prawnika (panel → Polityka prywatności).
+
+## Przekierowania ze starej strony
+`.htaccess` przekierowuje (301) stare adresy WordPressa: `/zakres-pomocy/`, `/cennik/`, `/kontrakt-terapeutyczny/`, `/gabinet/`, `/kontakt/` na sekcje nowej strony.
 
 ## Bezpieczeństwo (co jest zrobione)
 - Hasło: `password_hash` (bcrypt/argon), min. 10 znaków, litery i cyfry.
@@ -53,11 +62,13 @@ Kalendarz ładuje się dopiero po kliknięciu „Pokaż wolne terminy” (zgoda 
 Bez kodu przycisk prowadzi na profil. Gdy skrypt się nie załaduje, zostaje przycisk „Umów przez ZnanyLekarz.pl”.
 
 ## Podgląd na GitHub Pages
-GitHub Pages nie uruchamia PHP, dlatego w repo jest `index.html`: statyczny zrzut strony wygenerowany z `index.php`
+GitHub Pages nie uruchamia PHP, dlatego w repo są `index.html` i `polityka-prywatnosci.html`: statyczny zrzut strony wygenerowany z `index.php`
 (formularz i panel tam nie działają). Na hostingu `.htaccess` ustawia `index.php` jako stronę startową i blokuje `index.html`.
 Po zmianach odśwież zrzut:
 ```
-php -S 127.0.0.1:8790 &  curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/ > index.html
+php -S 127.0.0.1:8790 &
+curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/ | sed 's/polityka-prywatnosci\.php/polityka-prywatnosci.html/g' > index.html
+curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/polityka-prywatnosci.php > polityka-prywatnosci.html
 ```
 
 ## Test lokalny

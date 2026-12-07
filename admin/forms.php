@@ -32,6 +32,7 @@ function render_field(array $f, $value, array $nameParts, int $depth = 0): strin
                 . '<div class="rich__bar" role="toolbar" aria-label="Formatowanie">'
                 . '<button type="button" data-cmd="bold" title="Pogrubienie"><b>B</b></button>'
                 . '<button type="button" data-cmd="italic" title="Kursywa"><i>K</i></button>'
+                . '<button type="button" data-cmd="formatBlock" data-val="h3" title="Śródtytuł">Śródtytuł</button>'
                 . '<button type="button" data-cmd="insertUnorderedList" title="Lista punktowana">• Lista</button>'
                 . '<button type="button" data-cmd="createLink" title="Link">Link</button>'
                 . '<button type="button" data-cmd="removeFormat" title="Wyczyść formatowanie">Wyczyść</button>'
@@ -205,7 +206,10 @@ function process_upload(array $file, array $slot, string $slotKey, string $fx, s
 
     if (!is_dir(UPLOAD_DIR)) @mkdir(UPLOAD_DIR, 0755, true);
     $name = $slotKey . '-' . date('Ymd') . '-' . bin2hex(random_bytes(5)) . '.jpg';
-    $ok = imagejpeg($dst, UPLOAD_DIR . '/' . $name, 84);
+    $ok = imagejpeg($dst, UPLOAD_DIR . '/' . $name, 82);
+    if ($ok && function_exists('imagewebp')) {
+        @imagewebp($dst, UPLOAD_DIR . '/' . substr($name, 0, -4) . '.webp', 78); // lżejsza wersja dla nowoczesnych przeglądarek
+    }
     imagedestroy($dst);
     if (!$ok) throw new RuntimeException('Nie udało się zapisać zdjęcia (uprawnienia katalogu uploads/).');
     return UPLOAD_URL . '/' . $name;
@@ -216,4 +220,6 @@ function delete_upload(string $src): void {
     if (!preg_match('~^' . preg_quote(UPLOAD_URL, '~') . '/([a-z]+-\d{8}-[a-f0-9]{10}\.jpg)$~', $src, $m)) return;
     $path = UPLOAD_DIR . '/' . $m[1];
     if (is_file($path)) @unlink($path);
+    $webp = substr($path, 0, -4) . '.webp';
+    if (is_file($webp)) @unlink($webp);
 }

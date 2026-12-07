@@ -62,6 +62,10 @@
           if (!url || url === "https://") return;
           if (!/^(https?:\/\/|mailto:|tel:)/i.test(url)) { window.alert("Adres musi zaczynać się od https://, mailto: lub tel:"); return; }
           document.execCommand("createLink", false, url);
+        } else if (cmd === "formatBlock") {
+          // drugie kliknięcie w śródtytule wraca do zwykłego akapitu
+          const cur = (document.queryCommandValue("formatBlock") || "").toLowerCase();
+          document.execCommand("formatBlock", false, cur === b.dataset.val ? "p" : b.dataset.val);
         } else {
           document.execCommand(cmd, false, null);
         }

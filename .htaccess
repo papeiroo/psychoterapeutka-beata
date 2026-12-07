@@ -9,8 +9,17 @@ Options -Indexes
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Przekierowania 301 ze starej strony WordPress (zachowanie pozycji w Google i starych linków)
+  RewriteRule ^zakres-pomocy/?$ /#zakres-pomocy [R=301,NE,L]
+  RewriteRule ^cennik/?$ /#cennik [R=301,NE,L]
+  RewriteRule ^kontrakt-terapeutyczny/?$ /#kontrakt [R=301,NE,L]
+  RewriteRule ^gabinet/?$ /#gabinet [R=301,NE,L]
+  RewriteRule ^kontakt/?$ /#umow-wizyte [R=301,NE,L]
+  RewriteRule ^o-mnie/?$ /#o-mnie [R=301,NE,L]
+  RewriteRule ^(feed|comments/feed)/?$ / [R=301,L]
+  RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-admin) - [G,L]
   # stara wersja statyczna i pliki robocze niedostępne
-  RewriteRule ^(index\.html|_zrodlo/|CLAUDE\.md|README\.md|\.git) - [F,L]
+  RewriteRule ^(index\.html|polityka-prywatnosci\.html|_zrodlo/|CLAUDE\.md|README\.md|INSTRUKCJA-PANELU\.md|\.git) - [F,L]
 </IfModule>
 
 <IfModule mod_headers.c>

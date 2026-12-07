@@ -79,8 +79,8 @@ function plural_pl(int $n, string $one, string $few, string $many): string {
 function sanitize_rich(string $html): string {
     $html = trim($html);
     if ($html === '') return '';
-    $allowed = ['p' => [], 'br' => [], 'strong' => [], 'em' => [], 'ul' => [], 'ol' => [], 'li' => [], 'a' => ['href']];
-    $rename  = ['b' => 'strong', 'i' => 'em', 'div' => 'p'];
+    $allowed = ['p' => [], 'br' => [], 'strong' => [], 'em' => [], 'ul' => [], 'ol' => [], 'li' => [], 'a' => ['href'], 'h3' => []];
+    $rename  = ['b' => 'strong', 'i' => 'em', 'div' => 'p', 'h2' => 'h3', 'h4' => 'h3'];
 
     $doc = new DOMDocument('1.0', 'UTF-8');
     libxml_use_internal_errors(true);
@@ -124,7 +124,7 @@ function sanitize_rich(string $html): string {
     foreach ($root->childNodes as $c) { $res .= $out->saveHTML($c); }
     // luźny tekst poza akapitem owijamy w <p>
     $res = trim(preg_replace('~<p>\s*</p>~', '', $res));
-    if ($res !== '' && !preg_match('~^<(p|ul|ol)\b~', $res)) { $res = '<p>' . $res . '</p>'; }
+    if ($res !== '' && !preg_match('~^<(p|ul|ol|h3)\b~', $res)) { $res = '<p>' . $res . '</p>'; }
     return $res;
 }
 
@@ -153,3 +153,18 @@ function sanitize_widget(string $code): array {
     }
     return [$code, null];
 }
+
+/** Ścieżka do wersji WebP obok pliku (jeśli istnieje), inaczej null. */
+function webp_of(string $src): ?string {
+    if (!preg_match('~\.(jpe?g|png)$~i', $src)) return null;
+    $w = preg_replace('~\.(jpe?g|png)$~i', '.webp', $src);
+    return is_file(ROOT_DIR . '/' . $w) ? $w : null;
+}
+
+/** <picture> z WebP i zapasowym JPG. $attrs: gotowe atrybuty dla <img> (już escapowane). */
+function picture(string $src, string $alt, string $attrs = ''): string {
+    $img = '<img src="' . e($src) . '" alt="' . e($alt) . '"' . ($attrs !== '' ? ' ' . $attrs : '') . '>';
+    $w = webp_of($src);
+    return $w ? '<picture><source srcset="' . e($w) . '" type="image/webp">' . $img . '</picture>' : $img;
+}
+

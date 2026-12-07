@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  window.ppReady = true;
 
   /* Start zawsze od góry strony.
      Telefon pamięta przewinięcie i końcówkę adresu (#kontakt) z poprzedniej wizyty.
@@ -239,3 +240,21 @@
     setTimeout(() => { if (!slot.querySelector("iframe")) showFallback(); }, 8000);
   });
 })();
+
+/* ===== Mapa Google: ładowana dopiero po kliknięciu (RODO) ===== */
+(() => {
+  "use strict";
+  const map = document.getElementById("map");
+  const btn = document.getElementById("map-load");
+  if (!map || !btn) return;
+  btn.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = map.dataset.src;
+    f.title = map.dataset.title || "Mapa";
+    f.loading = "lazy";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    map.querySelector(".map__consent").remove();
+    map.appendChild(f);
+  });
+})();
+
