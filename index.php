@@ -383,7 +383,7 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 </section>
 
 <!-- ============ PAS Z MAKAMI ============ -->
-<?= $band('band3', 'poppy', 'linear-gradient(90deg, rgba(40, 70, 48, .38), rgba(40, 70, 48, .64) 28%, rgba(40, 70, 48, .64) 72%, rgba(40, 70, 48, .38))', true) ?>
+<?= $band('band3', 'poppy', 'radial-gradient(ellipse 70% 75% at 50% 50%, rgba(22, 30, 26, .58), rgba(22, 30, 26, .18))', true) ?>
 
 <!-- ============ UMÓW WIZYTĘ (ZnanyLekarz) ============ -->
 <section class="section booking" id="umow-wizyte" aria-labelledby="umow-h">

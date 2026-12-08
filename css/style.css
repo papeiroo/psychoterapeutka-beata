@@ -362,7 +362,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 }
 .band--fixed { background-attachment: fixed; }
 .band--clover { padding: 120px 0; }
-.band--poppy { padding: 120px 0; background-position: 30% center; }
+.band--poppy { padding: 130px 0; background-position: center 60%; }
 .band .btn--light { color: var(--green-deep); }
 .band__quote { font-family: var(--f-display); font-style: italic; font-weight: 300; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.4; margin-bottom: 34px; text-shadow: 0 1px 14px rgba(20, 40, 28, .45); }
 
