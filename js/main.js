@@ -554,7 +554,7 @@
   let i = 0, opener = null;
   const show = (k) => {
     i = (k + posters.length) % posters.length;
-    img.src = posters[i].dataset.full; img.alt = posters[i].dataset.alt || ""; cap.textContent = posters[i].dataset.alt || "";
+    img.src = posters[i].dataset.full; img.alt = posters[i].dataset.alt || ""; cap.textContent = cap.dataset.text || posters[i].dataset.alt || "";
     img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
   };
   prev.hidden = next.hidden = posters.length < 2;

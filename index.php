@@ -652,7 +652,7 @@ $secbg = function (string $key) use ($img): string {
 <dialog class="lightbox" id="lightbox" aria-label="Zdjęcie gabinetu">
   <button class="lightbox__close" type="button" aria-label="Zamknij">×</button>
   <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
-  <figure class="lightbox__fig"><img alt="" id="lightbox-img"><figcaption id="lightbox-cap"></figcaption></figure>
+  <figure class="lightbox__fig"><img alt="" id="lightbox-img"><figcaption id="lightbox-cap" data-text="Zapraszam do mojego gabinetu"></figcaption></figure>
   <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Następne zdjęcie">›</button>
 </dialog>
 
