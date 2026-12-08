@@ -354,12 +354,12 @@
       "custom": false
     },
     "bg_reviews": {
-      "src": "img/Mak.jpg",
+      "src": "img/Kwiaty.jpg",
       "alt": "",
       "custom": false
     },
     "bg_contract": {
-      "src": "img/Kwiaty.jpg",
+      "src": "img/Mak.jpg",
       "alt": "",
       "custom": false
     }
