@@ -208,10 +208,10 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 
   <div class="container hero__inner">
     <div class="hero__photo reveal">
-      <div class="ring" aria-hidden="true"></div>
-      <div class="avatar<?= !empty($img['portrait']['custom']) ? ' avatar--custom' : '' ?>">
+      <a class="avatar<?= !empty($img['portrait']['custom']) ? ' avatar--custom' : '' ?>" href="#o-mnie" aria-label="<?= e($k['name']) ?> – przejdź do sekcji O mnie">
         <?= picture($img['portrait']['src'], $img['portrait']['alt'], !empty($img['portrait']['custom']) ? 'width="900" height="900" fetchpriority="high"' : 'width="693" height="1024" fetchpriority="high"') ?>
-      </div>
+        <span class="avatar__hint" aria-hidden="true">Poznaj mnie</span>
+      </a>
       <?php if ($c['hero']['badge'] !== ''): ?><span class="badge badge--online"><?= e($c['hero']['badge']) ?></span><?php endif; ?>
     </div>
 
