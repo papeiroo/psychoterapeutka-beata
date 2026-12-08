@@ -315,7 +315,8 @@
       }
     ],
     "hours_note": "Wizyty po wcześniejszym umówieniu.",
-    "map_query": "Progressio Beata Pająk Gabinet Psychoterapii, Ciołka 10, Warszawa"
+    "map_query": "Progressio Beata Pająk Gabinet Psychoterapii, Ciołka 10, Warszawa",
+    "gallery_title": "Zajrzyj do gabinetu"
   },
   "contactsec": {
     "show": false,
@@ -364,8 +365,8 @@
       "custom": false
     },
     "office": {
-      "src": "img/gabinet.jpg",
-      "alt": "Przytulny gabinet psychoterapii: dwa szare fotele przy okrągłym stoliku, biurko, regał z książkami, lampa i rośliny",
+      "src": "img/gabinet-fotele.jpg",
+      "alt": "Gabinet psychoterapii: dwa turkusowe fotele, mały stolik, lampa i obraz z polem lawendy",
       "custom": false
     },
     "band2": {
@@ -401,6 +402,16 @@
     "booking": {
       "src": "img/Herbata.jpg",
       "alt": "",
+      "custom": false
+    },
+    "gallery1": {
+      "src": "img/gabinet-fotele.jpg",
+      "alt": "Gabinet: dwa turkusowe fotele przy oknie, stolik i obraz z lawendą",
+      "custom": false
+    },
+    "gallery2": {
+      "src": "img/gabinet-komoda.jpg",
+      "alt": "Gabinet: biała komoda z roślinami i lampką, nad nią obraz z morzem",
       "custom": false
     }
   },

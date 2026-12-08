@@ -542,3 +542,27 @@
   render();
   setInterval(render, 60000);
 })();
+
+/* Galeria gabinetu: powiększanie zdjęć (lightbox), strzałki i Esc */
+(() => {
+  "use strict";
+  const posters = [...document.querySelectorAll(".poster[data-full]")];
+  const dlg = document.getElementById("lightbox");
+  if (!posters.length || !dlg || typeof dlg.showModal !== "function") return;
+  const img = document.getElementById("lightbox-img"), cap = document.getElementById("lightbox-cap");
+  const prev = dlg.querySelector(".lightbox__nav--prev"), next = dlg.querySelector(".lightbox__nav--next");
+  let i = 0, opener = null;
+  const show = (k) => {
+    i = (k + posters.length) % posters.length;
+    img.src = posters[i].dataset.full; img.alt = posters[i].dataset.alt || ""; cap.textContent = posters[i].dataset.alt || "";
+    img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
+  };
+  prev.hidden = next.hidden = posters.length < 2;
+  posters.forEach((p, k) => p.addEventListener("click", () => { opener = p; show(k); dlg.showModal(); }));
+  dlg.querySelector(".lightbox__close").addEventListener("click", () => dlg.close());
+  prev.addEventListener("click", () => show(i - 1));
+  next.addEventListener("click", () => show(i + 1));
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
+  dlg.addEventListener("close", () => { if (opener) opener.focus(); });
+})();

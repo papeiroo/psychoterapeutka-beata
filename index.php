@@ -548,6 +548,18 @@ $secbg = function (string $key) use ($img): string {
         <?php if (trim($c['office']['hours_note'] ?? '') !== ''): ?><p class="hours__note"><?= t($c['office']['hours_note']) ?></p><?php endif; ?>
       </div>
       <?php endif; ?>
+      <?php $gal = array_values(array_filter([$img['gallery1'] ?? null, $img['gallery2'] ?? null], fn($g) => $g && !empty($g['src']))); if ($gal): ?>
+      <div class="gallery">
+        <p class="gallery__title"><?= e($c['office']['gallery_title'] ?? 'Zajrzyj do gabinetu') ?></p>
+        <div class="gallery__row">
+          <?php foreach ($gal as $gi => $g): ?><button class="poster poster--<?= $gi % 2 ? 'b' : 'a' ?>" type="button" data-full="<?= e(webp_of($g['src']) ?: $g['src']) ?>" data-alt="<?= e($g['alt'] ?? '') ?>" aria-label="Powiększ zdjęcie: <?= e($g['alt'] ?? 'gabinet') ?>">
+            <?= picture($g['src'], $g['alt'] ?? '', 'loading="lazy" decoding="async"') ?>
+            <span class="poster__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>
+          </button>
+          <?php endforeach; ?>
+        </div>
+      </div>
+      <?php endif; ?>
       <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($c['office']['map_query'])) ?>" target="_blank" rel="noopener">Wyznacz trasę</a>
     </div>
     <!-- Mapa Google ładuje się dopiero po kliknięciu (RODO: bez zgody nic nie trafia do Google) -->
@@ -625,6 +637,14 @@ $secbg = function (string $key) use ($img): string {
 
 <!-- ============ PAS Z ŁĄKĄ O ŚWICIE (przed stopką) ============ -->
 <?= $band('band4', 'dawn', 'radial-gradient(ellipse 70% 80% at 50% 50%, rgba(18, 24, 18, .5), rgba(18, 24, 18, .12))', true) ?>
+
+<!-- Powiększone zdjęcie gabinetu (lightbox) -->
+<dialog class="lightbox" id="lightbox" aria-label="Zdjęcie gabinetu">
+  <button class="lightbox__close" type="button" aria-label="Zamknij">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
+  <figure class="lightbox__fig"><img alt="" id="lightbox-img"><figcaption id="lightbox-cap"></figcaption></figure>
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Następne zdjęcie">›</button>
+</dialog>
 
 </main>
 

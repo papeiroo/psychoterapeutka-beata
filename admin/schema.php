@@ -27,6 +27,7 @@ function admin_schema(): array {
                 f('contact.city', 'text', 'Miasto', ['max' => 60]),
                 f('contact.district', 'text', 'Dzielnica', ['max' => 60]),
                 f('contact.google_url', 'text', 'Link do wizytówki Google', ['max' => 300, 'help' => 'Np. https://share.google/… – pomaga Google powiązać stronę z wizytówką.']),
+                f('office.gallery_title', 'text', 'Nagłówek galerii zdjęć gabinetu', ['max' => 60]),
                 f('office.map_query', 'text', 'Adres dla mapy Google', ['max' => 120, 'help' => 'Np. Ciołka 10, Warszawa']),
                 f('pricing.iban_owner', 'text', 'Odbiorca przelewu', ['max' => 120]),
                 f('pricing.iban', 'iban', 'Numer konta', ['help' => '26 cyfr, spacje są dozwolone']),
@@ -227,6 +228,10 @@ function image_slots(): array {
                        'help' => 'Jasne, spokojne zdjęcie (np. herbata, poranek). Wyświetla się na całym tle sekcji, z jasną mgiełką pod tekstem.', 'default' => ['src' => 'img/Herbata.jpg', 'alt' => '']],
         'office'   => ['label' => 'Zdjęcie gabinetu (sekcja „Kontrakt”)', 'w' => 1280, 'h' => 960, 'fy' => 'center',
                        'help' => 'Poziome (4:3). Tu warto wgrać prawdziwe zdjęcie gabinetu.',
-                       'default' => ['src' => 'img/gabinet.jpg', 'alt' => 'Przytulny gabinet psychoterapii: dwa szare fotele przy okrągłym stoliku, biurko, regał z książkami, lampa i rośliny']],
+                       'default' => ['src' => 'img/gabinet-fotele.jpg', 'alt' => 'Przytulny gabinet psychoterapii: dwa szare fotele przy okrągłym stoliku, biurko, regał z książkami, lampa i rośliny']],
+        'gallery1' => ['label' => 'Galeria gabinetu – zdjęcie 1 (sekcja „Gabinet”)', 'w' => 1600, 'h' => null, 'fy' => 'center',
+                       'help' => 'Miniatura jak plakat; po kliknięciu powiększa się.', 'default' => ['src' => 'img/gabinet-fotele.jpg', 'alt' => 'Gabinet: dwa turkusowe fotele przy oknie']],
+        'gallery2' => ['label' => 'Galeria gabinetu – zdjęcie 2 (sekcja „Gabinet”)', 'w' => 1600, 'h' => null, 'fy' => 'center',
+                       'help' => 'Miniatura jak plakat; po kliknięciu powiększa się.', 'default' => ['src' => 'img/gabinet-komoda.jpg', 'alt' => 'Gabinet: komoda z roślinami i lampką']],
     ];
 }
