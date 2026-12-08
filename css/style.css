@@ -1095,10 +1095,11 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
   .nav .btn { padding: 12px 20px; font-size: .9rem; }
 }
 
-/* Kontrakt: obie kolumny pytań kończą się równo (gdy żadne pytanie nie jest rozwinięte) */
+/* Kontrakt: obie kolumny pytań kończą się równo (także gdy pytanie jest rozwinięte) */
 @media (min-width: 641px) {
   .accordion { align-items: stretch; }
   .accordion__col { display: flex; flex-direction: column; }
-  .accordion:not(:has(details[open])) .accordion__col details { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
-  .accordion:not(:has(details[open])) .accordion__col details > summary { flex: 1 1 auto; display: flex; align-items: center; }
+  .accordion__col details { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .accordion__col details:not([open]) > summary { flex: 1 1 auto; display: flex; align-items: center; }
+  .accordion__col details[open] > p { flex: 1 1 auto; }
 }
