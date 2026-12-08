@@ -259,7 +259,8 @@
 })();
 
 
-/* Drzewko wykształcenia w „O mnie”: pień rośnie razem z przewijaniem, punkty zapalają się po kolei */
+/* Drzewko wykształcenia w „O mnie”: pofalowana łodyga (jak fasola) rysuje się przy przewijaniu,
+   przy każdym punkcie rozwija się liść, a między punktami skręcają się wąsy czepne */
 (() => {
   "use strict";
   const tl = document.querySelector(".about .timeline");
@@ -268,21 +269,53 @@
   if (!items.length) return;
   tl.classList.add("timeline--grow");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "tl-vine");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = '<defs><linearGradient id="tl-vine-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbf8c"/><stop offset=".55" stop-color="#7aa880"/><stop offset="1" stop-color="#3c6a48"/></linearGradient></defs>';
+  tl.prepend(svg);
+  const mk = (cls) => { const p = document.createElementNS(NS, "path"); p.setAttribute("class", cls); p.setAttribute("pathLength", "1"); svg.appendChild(p); return p; };
+  const track = mk("tl-vine__track"), stem = mk("tl-vine__stem");
+  let curls = [], nodes = [], total = 1, last = 0;
+  const CX = 14, A = 6; /* środek łodygi w SVG i wychylenie fali */
+  const build = () => {
+    nodes = items.map((li) => li.offsetTop + 13);
+    last = nodes[nodes.length - 1];
+    const top = nodes[0];
+    svg.setAttribute("height", last + 4); svg.style.height = (last + 4) + "px";
+    svg.setAttribute("viewBox", `0 0 28 ${last + 4}`);
+    /* fala: w każdym odcinku między punktami jedno pełne wygięcie; przechodzi przez każdy punkt */
+    let d = `M${CX} ${top}`;
+    curls.forEach((c) => c.remove()); curls = [];
+    for (let i = 0; i < nodes.length - 1; i++) {
+      const y0 = nodes[i], y1 = nodes[i + 1], h = y1 - y0, s = i % 2 ? 1 : -1;
+      d += ` C${CX + s * A * 1.6} ${y0 + h * 0.25}, ${CX + s * A * 1.6} ${y0 + h * 0.45}, ${CX} ${y0 + h * 0.5}`;
+      d += ` S${CX - s * A * 1.6} ${y0 + h * 0.95}, ${CX} ${y1}`;
+      /* wąs czepny: odchodzi z wygięcia na zewnątrz i zwija się w spiralkę */
+      const bx = CX + s * A * 1.15, by = y0 + h * 0.3, dir = s;
+      const c = mk("tl-vine__curl");
+      c.setAttribute("d", `M${bx} ${by} c${dir * 5} -2 ${dir * 9} 2 ${dir * 8} 6 c${-dir * 1} 3 ${-dir * 5} 3 ${-dir * 5} 0 c0 -2 ${dir * 2} -3 ${dir * 3} -1`);
+      c.dataset.y = by;
+      curls.push(c);
+    }
+    track.setAttribute("d", d);
+    stem.setAttribute("d", d);
+    total = last - top;
+  };
   let ticking = false;
   const update = () => {
     ticking = false;
     const r = tl.getBoundingClientRect();
-    const dots = items.map((li) => li.offsetTop + 13);
-    const last = dots[dots.length - 1] - 13;
-    tl.style.setProperty("--trunk", last + "px");
-    /* punkt „zapala się”, gdy minie 65% wysokości okna */
     const reach = still ? Infinity : innerHeight * 0.65 - r.top;
-    const fill = Math.max(0, Math.min(last, reach - 13));
-    tl.style.setProperty("--fill", fill + "px");
-    items.forEach((li, i) => li.classList.toggle("is-on", reach >= dots[i]));
+    const prog = Math.max(0, Math.min(1, (reach - nodes[0]) / total));
+    stem.style.strokeDashoffset = String(1 - prog);
+    items.forEach((li, i) => li.classList.toggle("is-on", reach >= nodes[i]));
+    curls.forEach((c) => c.classList.toggle("is-on", reach >= +c.dataset.y + 10));
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
-  update();
+  addEventListener("resize", () => { build(); onScroll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { build(); update(); });
+  build(); update();
 })();

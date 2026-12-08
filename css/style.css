@@ -329,9 +329,13 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .timeline .dot { position: absolute; left: -6px; top: 8px; }
 /* Drzewko wykształcenia: pień rośnie przy przewijaniu, przy każdym punkcie wyrasta gałązka i rozkwita pąk */
 .timeline--grow { position: relative; border-left: 0; --fill: 0px; --trunk: 0px; }
-.timeline--grow::before, .timeline--grow::after { content: ""; position: absolute; left: -1px; top: 13px; width: 2px; border-radius: 2px; }
-.timeline--grow::before { height: var(--trunk); background: var(--line); }
-.timeline--grow::after { height: var(--fill); background: linear-gradient(180deg, var(--leaf), var(--green) 50%, var(--green-deep)) 0 0 / 2px var(--trunk) no-repeat; transition: height .25s linear; box-shadow: 0 0 10px rgba(122, 168, 128, .45); }
+/* pofalowana łodyga jak u fasoli, rysowana przy przewijaniu (SVG tworzy main.js) */
+.tl-vine { position: absolute; left: -12px; top: 0; width: 28px; overflow: visible; pointer-events: none; z-index: 0; }
+.tl-vine path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tl-vine__track { stroke: #dfe5da; stroke-width: 2; }
+.tl-vine__stem { stroke: url(#tl-vine-grad); stroke-width: 2.6; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s linear; filter: drop-shadow(0 0 3px rgba(122, 168, 128, .35)); }
+.tl-vine__curl { stroke: var(--green); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .9s var(--ease) .2s, opacity .2s .2s; }
+.tl-vine__curl.is-on { stroke-dashoffset: 0; opacity: 1; }
 .timeline--grow li { padding-left: 40px; }
 .timeline .tl-leaf { display: none; }
 /* liść zamiast kropki: pąk → rozwinięty liść w kolorze punktu */
@@ -350,7 +354,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .timeline--grow li.is-on .tl-leaf__blade { stroke: var(--green); }
 .timeline--grow li.is-on > div { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .timeline--grow .tl-leaf, .timeline--grow .tl-leaf__fill, .timeline--grow li > div { transition: none; }
+  .timeline--grow .tl-leaf, .timeline--grow .tl-leaf__fill, .timeline--grow li > div, .tl-vine path { transition: none; }
 }
 .timeline strong { display: block; color: var(--ink); font-weight: 500; }
 .timeline small { color: var(--muted); font-size: .88rem; }
