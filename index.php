@@ -526,15 +526,15 @@ $secbg = function (string $key) use ($img): string {
       <h2><?= e($c['contactsec']['title']) ?></h2>
       <p><?= t($c['contactsec']['text']) ?></p>
       <a class="contact__line" href="<?= e($tel) ?>">
-        <span class="info__icon info__icon--blue" aria-hidden="true"><?= $phoneSvg ?></span>
+        <span class="info__icon info__icon--soft" aria-hidden="true"><?= $phoneSvg ?></span>
         <?= e(str_starts_with(preg_replace('/^tel:/', '', $tel), '+48') ? '+48 ' . $k['phone'] : $k['phone']) ?>
       </a>
       <a class="contact__line" href="mailto:<?= e($k['email']) ?>">
-        <span class="info__icon info__icon--green" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span class="info__icon info__icon--soft" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
         <?= e($k['email']) ?>
       </a>
       <a class="contact__line" href="<?= e($zl) ?>" target="_blank" rel="noopener">
-        <span class="info__icon info__icon--red" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
+        <span class="info__icon info__icon--soft" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
         Rezerwacja przez ZnanyLekarz.pl
       </a>
       <p class="signature"><?= e($c['contactsec']['signature']) ?><span><?= e($k['name']) ?></span></p>
