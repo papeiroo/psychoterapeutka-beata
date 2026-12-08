@@ -110,13 +110,42 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
+/* Logo: dwa okręgi = dwie osoby, część wspólna = relacja terapeutyczna.
+   Wejście: okręgi rysują się i zbliżają; najechanie: zbliżają się bardziej, część wspólna nabiera koloru;
+   przewinięcie: logo kompaktowe (mniejszy znak, znika podpis). */
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand__mark svg { width: 40px; height: 40px; stroke-width: 1.4; }
-.brand__mark circle:first-child { stroke: var(--blue); }
-.brand__mark circle:last-child { stroke: var(--green); }
+.brand__mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: width .4s var(--ease), height .4s var(--ease), background .4s; }
+.brand__mark svg { width: 40px; height: 40px; stroke-width: 1.5; overflow: visible; transition: width .4s var(--ease), height .4s var(--ease); }
+.brand__mark circle { transition: transform .6s var(--ease), stroke-width .4s; }
+.mark__a { stroke: var(--blue); }
+.mark__b { stroke: var(--green); }
+.mark__lens { fill: var(--green); stroke: none; opacity: .18; transform-origin: 20px 20px; transition: opacity .5s, transform .6s var(--ease); }
+.brand:hover .mark__a, .brand:focus-visible .mark__a { transform: translateX(1.6px); }
+.brand:hover .mark__b, .brand:focus-visible .mark__b { transform: translateX(-1.6px); }
+.brand:hover .mark__lens, .brand:focus-visible .mark__lens { opacity: .45; transform: scale(1.27, 1.07); }
+.brand:hover .brand__mark { background: var(--green-soft); }
 .brand__text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand__name { font-family: var(--f-display); font-size: 1.3rem; font-weight: 700; color: var(--ink); }
-.brand__role { font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; color: var(--red-deep); }
+.brand__name { font-family: var(--f-display); font-size: 1.3rem; font-weight: 700; color: var(--ink); transition: color .3s, font-size .4s var(--ease); }
+.brand:hover .brand__name { color: var(--green-deep); }
+.brand__role { font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; color: var(--red-deep); max-height: 1.2em; overflow: hidden; transition: max-height .4s var(--ease), opacity .3s, letter-spacing .4s var(--ease); }
+/* wejście przy załadowaniu strony */
+.brand__mark .mark__a, .brand__mark .mark__b { stroke-dasharray: 100; animation: mark-draw 1.4s var(--ease) both; }
+.brand__mark .mark__a { --from: -4px; }
+.brand__mark .mark__b { --from: 4px; animation-delay: .15s; }
+.brand__mark .mark__lens { animation: mark-lens 1s .9s var(--ease) both; }
+@keyframes mark-draw { from { stroke-dashoffset: 100; translate: var(--from) 0; } 60% { stroke-dashoffset: 0; } to { stroke-dashoffset: 0; translate: 0 0; } }
+@keyframes mark-lens { from { opacity: 0; transform: scaleX(.2); } }
+/* kompaktowe logo po przewinięciu (komputer) */
+@media (min-width: 921px) {
+  .header.is-scrolled .brand__mark, .header.is-scrolled .brand__mark svg { width: 34px; height: 34px; }
+  .header.is-scrolled .brand__name { font-size: 1.15rem; }
+  .header.is-scrolled .brand__role { max-height: 0; opacity: 0; letter-spacing: .4em; }
+}
+.footer__logo .mark__lens { opacity: .25; }
+@media (prefers-reduced-motion: reduce) {
+  .brand__mark .mark__a, .brand__mark .mark__b, .brand__mark .mark__lens { animation: none; }
+  .brand__mark circle, .mark__lens { transition: none; }
+}
 
 .nav { display: flex; align-items: center; gap: 30px; }
 .nav a:not(.btn) {
@@ -442,8 +471,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .footer__logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .footer__logo:hover { text-decoration: none !important; }
 .footer__logo svg { width: 34px; height: 34px; fill: none; stroke-width: 1.4; }
-.footer__logo circle:first-child { stroke: var(--blue); }
-.footer__logo circle:last-child { stroke: var(--green); }
+.footer__logo circle:nth-of-type(1) { stroke: var(--blue); }
+.footer__logo circle:nth-of-type(2) { stroke: var(--green); }
 .footer__name { font-family: var(--f-display); font-size: 1.4rem; font-weight: 700; color: var(--ink); line-height: 1; }
 .footer__rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 6px 14px; border: 1px solid #d3ddcd; background: rgba(255,255,255,.6); border-radius: 999px; font-size: .85rem; }
 .footer__rating .stars { font-size: .9rem; letter-spacing: 1px; }

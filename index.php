@@ -128,7 +128,7 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
   <div class="container header__inner">
     <a href="#top" class="brand" aria-label="<?= e($k['name']) ?> – strona główna">
       <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40"><circle cx="15" cy="20" r="11"/><circle cx="25" cy="20" r="11"/></svg>
+        <svg viewBox="0 0 40 40"><path class="mark__lens" d="M20 10.2A11 11 0 0 1 20 29.8A11 11 0 0 1 20 10.2Z"/><circle class="mark__a" cx="15" cy="20" r="11" pathLength="100"/><circle class="mark__b" cx="25" cy="20" r="11" pathLength="100"/></svg>
       </span>
       <span class="brand__text">
         <span class="brand__name"><?= e($k['name']) ?></span>
@@ -567,7 +567,7 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
   <div class="container footer__inner">
     <div class="footer__brand">
       <a href="#top" class="footer__logo" aria-label="<?= e($k['name']) ?> – do góry strony">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="20" r="11"/><circle cx="25" cy="20" r="11"/></svg>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path class="mark__lens" d="M20 10.2A11 11 0 0 1 20 29.8A11 11 0 0 1 20 10.2Z"/><circle cx="15" cy="20" r="11"/><circle cx="25" cy="20" r="11"/></svg>
         <span class="footer__name"><?= e($k['name']) ?></span>
       </a>
       <p><?= e($k['business']) ?></p>
