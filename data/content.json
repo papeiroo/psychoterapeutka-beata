@@ -299,6 +299,10 @@
     "signature": "Do usłyszenia i zobaczenia,",
     "topics": "Konsultacja psychoterapeutyczna\nWsparcie psychologiczne w kryzysie\nPsychoterapia indywidualna\nPsychoterapia par i małżeństw\nSesja online\nInne pytanie"
   },
+  "band4": {
+    "quote": "Każda zmiana zaczyna się od pierwszego kroku.",
+    "button": "Umów wizytę"
+  },
   "footer": {
     "help_title": "Potrzebujesz pilnej pomocy?",
     "help": [
@@ -360,6 +364,16 @@
     },
     "bg_contract": {
       "src": "img/Mak.jpg",
+      "alt": "",
+      "custom": false
+    },
+    "band4": {
+      "src": "img/Laka.jpg",
+      "alt": "",
+      "custom": false
+    },
+    "booking": {
+      "src": "img/Herbata.jpg",
       "alt": "",
       "custom": false
     }

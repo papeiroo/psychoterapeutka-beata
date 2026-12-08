@@ -410,7 +410,9 @@ $secbg = function (string $key) use ($img): string {
       <p class="muted small">Wolisz porozmawiać? Zadzwoń: <a href="<?= e($tel) ?>"><?= e($k['phone']) ?></a> lub <?php if (!empty($c['contactsec']['show'])): ?><a href="#kontakt">napisz do mnie</a><?php else: ?>napisz: <a href="mailto:<?= e($k['email']) ?>"><?= e($k['email']) ?></a><?php endif; ?>.</p>
     </div>
 
-    <div class="booking__card reveal">
+    <div class="booking__side reveal">
+      <?php if (!empty($img['booking']['src'])): ?><figure class="booking__pic" aria-hidden="true"><?= picture($img['booking']['src'], '', 'loading="lazy" decoding="async"') ?></figure><?php endif; ?>
+    <div class="booking__card">
       <div class="zl" id="zl-widget" data-profile="<?= e($zl) ?>">
         <?php if (trim($c['booking']['widget']) !== ''): ?>
         <div class="zl__consent" id="zl-consent">
@@ -440,6 +442,7 @@ $secbg = function (string $key) use ($img): string {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
       </a>
       <?php endif; ?>
+    </div>
     </div>
   </div>
   <template id="zl-widget-code"><?= $c['booking']['widget'] ?></template>
@@ -571,6 +574,9 @@ $secbg = function (string $key) use ($img): string {
   </div>
 </section>
 <?php endif; ?>
+
+<!-- ============ PAS Z ŁĄKĄ O ŚWICIE (przed stopką) ============ -->
+<?= $band('band4', 'dawn', 'radial-gradient(ellipse 70% 80% at 50% 50%, rgba(22, 30, 26, .55), rgba(22, 30, 26, .2))', true) ?>
 
 </main>
 
