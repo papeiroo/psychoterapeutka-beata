@@ -329,7 +329,7 @@ $secbg = function (string $key) use ($img): string {
     </div>
     <div class="cards">
       <?php foreach ($helpItems as $i => $it): $tags = array_filter(array_map('trim', explode(',', $it['tags'] ?? ''))); ?>
-      <article id="<?= e($it['id']) ?>" class="card card--<?= $helpColors[$i % 3] ?> reveal">
+      <article id="<?= e($it['id']) ?>" class="card card--green reveal">
         <h3><?= e($it['title']) ?></h3>
         <?php if ($it['meta'] !== ''): ?><p class="card__meta"><?= e($it['meta']) ?></p><?php endif; ?>
         <p><?= t($it['text']) ?></p>
@@ -374,7 +374,7 @@ $secbg = function (string $key) use ($img): string {
       <div class="pricing__lists">
       <?php foreach ($priceGroups as $gi => $g): ?>
       <div id="<?= e($g['id']) ?>" class="price-group">
-        <h3><span class="dot dot--<?= $colors3[$gi % 3] ?>"></span><?= e($g['title']) ?></h3>
+        <h3><span class="dot dot--green"></span><?= e($g['title']) ?></h3>
         <dl class="price-list">
           <?php foreach ($g['items'] as $it): ?><div><dt><?= e($it['name']) ?><?php if ($it['note'] !== ''): ?> <small><?= e($it['note']) ?></small><?php endif; ?></dt><dd><?= e($it['price']) ?></dd></div>
           <?php endforeach; ?>
