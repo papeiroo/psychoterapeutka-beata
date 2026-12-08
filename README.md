@@ -62,13 +62,15 @@ Kalendarz ładuje się dopiero po kliknięciu „Pokaż wolne terminy” (zgoda 
 Bez kodu przycisk prowadzi na profil. Gdy skrypt się nie załaduje, zostaje przycisk „Umów przez ZnanyLekarz.pl”.
 
 ## Podgląd na GitHub Pages
-GitHub Pages nie uruchamia PHP, dlatego w repo są `index.html` i `polityka-prywatnosci.html`: statyczny zrzut strony wygenerowany z `index.php`
+GitHub Pages nie uruchamia PHP, dlatego w repo są `index.html`, `polityka-prywatnosci.html` i `regulamin.html`: statyczny zrzut strony wygenerowany z `index.php`
 (formularz i panel tam nie działają). Na hostingu `.htaccess` ustawia `index.php` jako stronę startową i blokuje `index.html`.
 Po zmianach odśwież zrzut:
 ```
 php -S 127.0.0.1:8790 &
-curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/ | sed 's/polityka-prywatnosci\.php/polityka-prywatnosci.html/g' > index.html
-curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/polityka-prywatnosci.php > polityka-prywatnosci.html
+FIX='s/polityka-prywatnosci\.php/polityka-prywatnosci.html/g; s/regulamin\.php/regulamin.html/g'
+curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/ | sed "$FIX" > index.html
+curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/polityka-prywatnosci.php | sed "$FIX" > polityka-prywatnosci.html
+curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/regulamin.php | sed "$FIX" > regulamin.html
 ```
 
 ## Test lokalny
@@ -76,3 +78,8 @@ curl -s -H "Host: psychoterapia-pajak.pl" http://127.0.0.1:8790/polityka-prywatn
 php -S 127.0.0.1:8790
 ```
 i wejdź na http://127.0.0.1:8790/ oraz /admin/ (na localhost panel działa bez HTTPS).
+
+## Regulamin, polityka prywatności, baner cookies
+- `regulamin.php` i `polityka-prywatnosci.php` – treści w `data/content.json` (`terms`, `privacy`), edycja w panelu (zakładki „Regulamin”, „Polityka prywatności”).
+- Baner cookies: `inc/cookie-banner.php` + `js/cookies.js`, tekst w panelu (zakładka „Baner cookies”). Wybór w localStorage `pp-cookies` (`all` / `necessary`). „Zgadzam się” ładuje automatycznie elementy z `data-consent-autoload` (mapa Google). Link „Ustawienia cookies” w stopce (`data-cookies-open`) otwiera baner ponownie.
+- Dane firmy (CEIDG): NIP 5272338951, REGON 385983895. Adres rejestrowy celowo NIE jest podany na stronie – tylko adres gabinetu.

@@ -1107,3 +1107,30 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 /* Hero na pełną wysokość ekranu: zdjęcie z drzewami pojawia się dopiero po przewinięciu */
 .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
 .hero > .container { width: min(1160px, 100% - 48px); }
+
+/* Baner cookies – szklany kafelek jak „Moje metody”, przyklejony do dołu ekranu */
+.cookies { position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; padding: 0 16px 16px; pointer-events: none;
+  opacity: 0; transform: translateY(24px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.cookies.is-open { opacity: 1; transform: none; }
+.cookies[hidden] { display: none; }
+.cookies__box { pointer-events: auto; max-width: 760px; margin: 0 auto; padding: 22px 26px; border-radius: var(--radius);
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 26px; align-items: center;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .7));
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 24px 60px -24px rgba(36, 66, 44, .45), inset 0 1px 0 #fff; }
+.cookies__title { grid-column: 1; margin: 0; font-weight: 500; color: var(--ink); }
+.cookies__text { grid-column: 1; margin: 0; font-size: .88rem; line-height: 1.5; color: var(--text); }
+.cookies__text a { color: var(--green-deep); }
+.cookies__actions { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 10px; }
+.cookies__btn { padding: 11px 20px; font-size: .9rem; white-space: nowrap; }
+.cookies .btn--red { animation: none; }
+@media (max-width: 640px) {
+  .cookies { padding: 0 10px 10px; }
+  .cookies__box { grid-template-columns: 1fr; padding: 18px; }
+  .cookies__actions { grid-column: 1; grid-row: auto; flex-direction: row; margin-top: 10px; }
+  .cookies__btn { flex: 1; padding: 11px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .cookies { transition: none; } }
+.footer__legal { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
+.footer__legal button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.footer__legal a, .footer__legal button { color: inherit; }

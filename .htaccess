@@ -19,7 +19,7 @@ Options -Indexes
   RewriteRule ^(feed|comments/feed)/?$ / [R=301,L]
   RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-admin) - [G,L]
   # stara wersja statyczna i pliki robocze niedostępne
-  RewriteRule ^(index\.html|polityka-prywatnosci\.html|_zrodlo/|CLAUDE\.md|README\.md|INSTRUKCJA-PANELU\.md|\.git) - [F,L]
+  RewriteRule ^(index\.html|polityka-prywatnosci\.html|regulamin\.html|_zrodlo/|CLAUDE\.md|README\.md|INSTRUKCJA-PANELU\.md|\.git) - [F,L]
 </IfModule>
 
 <IfModule mod_headers.c>

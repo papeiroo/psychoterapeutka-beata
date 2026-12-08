@@ -184,6 +184,23 @@ function admin_schema(): array {
                 f('privacy.html', 'rich', 'Treść', ['max' => 30000]),
             ],
         ],
+        'regulamin' => [
+            'label' => 'Regulamin',
+            'intro' => 'Treść strony „Regulamin” (link w stopce). Tekst to szablon – warto, by sprawdził go prawnik.',
+            'fields' => [
+                f('terms.title', 'text', 'Tytuł strony', ['max' => 80, 'req' => true]),
+                f('terms.updated', 'text', 'Data ostatniej aktualizacji', ['max' => 40, 'help' => 'Np. grudzień 2026']),
+                f('terms.html', 'rich', 'Treść', ['max' => 30000]),
+            ],
+        ],
+        'cookies' => [
+            'label' => 'Baner cookies',
+            'intro' => 'Tekst okienka o plikach cookies, które pojawia się przy pierwszej wizycie na stronie.',
+            'fields' => [
+                f('cookies.title', 'text', 'Nagłówek', ['max' => 80, 'req' => true]),
+                f('cookies.text', 'textarea', 'Tekst', ['max' => 500, 'req' => true]),
+            ],
+        ],
         'kontakt' => [
             'label' => 'Kontakt i stopka',
             'fields' => [

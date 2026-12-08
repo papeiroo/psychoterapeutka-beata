@@ -563,7 +563,7 @@ $secbg = function (string $key) use ($img): string {
       <div class="map__consent">
         <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
         <p class="map__addr"><strong><?= e($k['street']) ?></strong><br><?= e(trim($k['postal'] . ' ' . $k['city'])) ?><?= $k['district'] !== '' ? ', ' . e($k['district']) : '' ?></p>
-        <button class="btn btn--ghost" type="button" id="map-load">Pokaż mapę</button>
+        <button class="btn btn--ghost" type="button" id="map-load" data-consent-autoload>Pokaż mapę</button>
         <p class="map__note">Mapę dostarcza Google. Po kliknięciu załadują się jego treści i pliki cookies. <a href="polityka-prywatnosci.php">Polityka prywatności</a></p>
       </div>
     </div>
@@ -708,11 +708,13 @@ $secbg = function (string $key) use ($img): string {
   </div>
 
   <div class="container footer__bottom">
-    <p>© <?= date('Y') ?> <?= e($k['name']) ?> · <?= e($_SERVER['HTTP_HOST'] ?? 'psychoterapia-pajak.pl') ?> · <a class="footer__top" href="polityka-prywatnosci.php">Polityka prywatności</a></p>
+    <p>© <?= date('Y') ?> <?= e($k['name']) ?> · <?= e($_SERVER['HTTP_HOST'] ?? 'psychoterapia-pajak.pl') ?></p>
+    <p class="footer__legal"><a class="footer__top" href="polityka-prywatnosci.php">Polityka prywatności</a><a class="footer__top" href="regulamin.php">Regulamin</a><button type="button" class="footer__top" data-cookies-open>Ustawienia cookies</button></p>
     <a href="#top" class="footer__top">Do góry <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 
 <script src="js/main.js?v=<?= (int)@filemtime(__DIR__ . '/js/main.js') ?>" defer></script>
+<?php require __DIR__ . '/inc/cookie-banner.php'; ?>
 </body>
 </html>
