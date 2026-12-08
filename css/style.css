@@ -1179,3 +1179,12 @@ body:has(#to-top) .footer__bottom > a.footer__top[href="#top"] { display: none; 
 @media (min-width: 921px) {
   .award, .header.is-scrolled .award { margin-left: auto; margin-right: auto; }
 }
+
+/* Kontrakt: małe przyciski (strzałki) w kafelkach – zielone z białą strzałką */
+.accordion summary::after {
+  background: var(--green)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/14px no-repeat;
+  box-shadow: 0 6px 12px -6px rgba(44, 74, 52, .6);
+}
+.accordion summary:hover::after { background-color: var(--forest-mid); }
+.accordion details[open] summary::after { background-color: var(--green-deep); }
