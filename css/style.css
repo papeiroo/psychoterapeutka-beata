@@ -1166,3 +1166,6 @@ body:has(#to-top) .footer__bottom > a.footer__top[href="#top"] { display: none; 
 /* Stopka: podpis wykonawcy strony */
 .footer__credit { color: var(--green-deep); font-weight: 500; text-decoration: none; }
 .footer__credit:hover, .footer__credit:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+/* „Wolisz porozmawiać?”: kafelek tylko z telefonem – dopasowany do treści, bez pustego pola */
+.booking__alt { display: inline-grid; grid-template-columns: auto; width: auto; max-width: 100%; }
