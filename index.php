@@ -306,6 +306,7 @@ $secbg = function (string $key) use ($img): string {
     <?php $path = array_slice($c['methods']['path'] ?? [], 0, 4); if ($path): ?>
     <div class="growth reveal">
       <h3 class="growth__title"><?= t($c['methods']['path_title'] ?? 'Jak wygląda terapia') ?></h3>
+      <?php if (trim($c['methods']['path_sub'] ?? '') !== ''): ?><p class="growth__sub"><?= t($c['methods']['path_sub']) ?></p><?php endif; ?>
       <ol class="growth__list" style="--n: <?= count($path) ?>">
         <?php foreach ($path as $i => $st): ?><li class="growth__step growth__step--<?= $pathIcons[$i] ?>">
           <span class="growth__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#p-<?= $pathIcons[$i] ?>"/></svg></span>

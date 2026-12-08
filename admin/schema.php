@@ -79,6 +79,7 @@ function admin_schema(): array {
                     f('text', 'textarea', 'Opis', ['max' => 500]),
                 ]]),
                 f('methods.path_title', 'text', 'Nagłówek ścieżki „Jak wygląda terapia”', ['max' => 80]),
+                f('methods.path_sub', 'text', 'Podtytuł pod nagłówkiem ścieżki', ['max' => 120, 'help' => 'Puste = bez podtytułu.']),
                 f('methods.path', 'list', 'Etapy terapii (nasiono → kiełek → roślina → drzewo)', ['item' => 'Etap', 'max_items' => 4, 'help' => 'Pusta lista = ścieżka jest ukryta.', 'fields' => [
                     f('title', 'text', 'Nazwa', ['max' => 40]),
                     f('text', 'textarea', 'Opis', ['max' => 200]),

@@ -336,3 +336,37 @@
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 })();
+
+/* Ścieżka „Jak wygląda terapia”: linia wypełnia się przy przewijaniu, etapy zapalają się po kolei */
+(() => {
+  "use strict";
+  const g = document.querySelector(".growth");
+  if (!g) return;
+  const list = g.querySelector(".growth__list");
+  const steps = [...g.querySelectorAll(".growth__step")];
+  if (!list || !steps.length) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; /* bez ruchu: wszystko widoczne od razu */
+  g.classList.add("growth--scroll");
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = list.getBoundingClientRect();
+    const vh = innerHeight;
+    const vertical = matchMedia("(max-width: 920px)").matches;
+    let p;
+    if (vertical) {
+      /* pionowo: linia rośnie, gdy lista przesuwa się przez środek ekranu */
+      p = (vh * 0.62 - r.top) / Math.max(1, r.height - 40);
+    } else {
+      /* poziomo: od momentu, gdy ścieżka wjeżdża na ekran, do chwili, gdy jest w górnej części */
+      p = (vh * 0.88 - r.top) / (vh * 0.5);
+    }
+    p = Math.max(0, Math.min(1, p));
+    list.style.setProperty("--gp", p.toFixed(3));
+    const n = steps.length;
+    steps.forEach((s, i) => s.classList.toggle("is-on", p >= (n === 1 ? 0 : i / (n - 1)) - 0.001 && p > 0));
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
