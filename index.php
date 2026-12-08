@@ -85,6 +85,14 @@ $band = function (string $key, string $mod, string $grad, bool $fixed) use ($c, 
          . '<div class="container narrow reveal"><p class="band__quote">' . t($b['quote']) . '</p>' . $btn . '</div></section>';
 };
 $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
+/** Rozmyte zdjęcie natury w tle sekcji (miejsce z panelu). */
+$secbg = function (string $key) use ($img): string {
+    $src = $img[$key]['src'] ?? ''; if ($src === '') return '';
+    $w = webp_of($src);
+    $st = "background-image: url('" . e($src) . "');";
+    if ($w) $st .= " background-image: image-set(url('" . e($w) . "') type('image/webp'), url('" . e($src) . "') type('image/jpeg'));";
+    return '<div class="sec-photo" aria-hidden="true"><div class="sec-photo__img" style="' . $st . '"></div></div>';
+};
 ?><!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -276,7 +284,8 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 </section>
 
 <!-- ============ JAK PRACUJĘ ============ -->
-<section class="section section--tint" id="jak-pracuje">
+<section class="section section--photo" id="jak-pracuje">
+  <?= $secbg('bg_methods') ?>
   <div class="container">
     <div class="section__head reveal">
       <p class="eyebrow"><?= e($c['methods']['eyebrow']) ?></p>
@@ -333,7 +342,8 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 
 <!-- ============ OPINIE ============ -->
 <?php if ($reviews > 0): ?>
-<section class="section section--tint reviews" id="opinie" aria-labelledby="opinie-h">
+<section class="section section--photo reviews" id="opinie" aria-labelledby="opinie-h">
+  <?= $secbg('bg_reviews') ?>
   <div class="container narrow reveal">
     <p class="eyebrow eyebrow--red"><?= e($c['reviews']['eyebrow']) ?></p>
     <h2 id="opinie-h"><?= e($c['reviews']['title']) ?></h2>
@@ -436,7 +446,8 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 </section>
 
 <!-- ============ KONTRAKT ============ -->
-<section class="section section--tint" id="kontrakt">
+<section class="section section--photo" id="kontrakt">
+  <?= $secbg('bg_contract') ?>
   <div class="container contract">
     <div class="contract__top">
       <div class="contract__intro reveal">

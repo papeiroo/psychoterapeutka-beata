@@ -347,6 +347,21 @@
       "src": "img/Mak.jpg",
       "alt": "",
       "custom": false
+    },
+    "bg_methods": {
+      "src": "img/Las.jpg",
+      "alt": "",
+      "custom": false
+    },
+    "bg_reviews": {
+      "src": "img/Mak.jpg",
+      "alt": "",
+      "custom": false
+    },
+    "bg_contract": {
+      "src": "img/Kwiaty.jpg",
+      "alt": "",
+      "custom": false
     }
   },
   "privacy": {
