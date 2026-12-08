@@ -861,3 +861,31 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 .band__quote .w { transition: opacity .35s ease, filter .35s ease; }
 .band__quote--anim .w { opacity: .22; filter: blur(1.5px); }
 .band__quote--anim .w.is-on { opacity: 1; filter: none; }
+
+/* ===== Efekty przy przewijaniu (4–7); klasa .fx dodawana przez main.js, wyłączone przy ograniczonym ruchu ===== */
+/* 4. Zakres pomocy: karty wsuwają się kaskadowo */
+.fx .cards .card { opacity: 0; transform: translateY(70px) rotate(-1.2deg) scale(.96); transition: opacity .8s var(--ease), transform .9s cubic-bezier(.2, .8, .2, 1); }
+.fx .cards .card:nth-child(2n) { transform: translateY(70px) rotate(1.2deg) scale(.96); }
+.fx .cards .card.is-in { opacity: 1; transform: none; }
+.fx .cards .card.is-in:hover { transform: translateY(-6px); }
+/* telefon: karty układają się w stos jak talia, każda kolejna przykrywa poprzednią */
+@media (max-width: 640px) {
+  .fx .cards { gap: 18px; }
+  .fx .cards .card { position: sticky; top: calc(var(--header-h) + 14px + var(--i, 0) * 12px); box-shadow: 0 -10px 30px -18px rgba(44, 58, 67, .35); }
+}
+/* 5. Kontrakt: zdjęcie gabinetu z głębią (przybliżenie i przesunięcie ustawia skrypt) */
+.fx .contract__img img { transform: scale(var(--zs, 1.18)) translateY(var(--zy, 0px)); transition: transform .15s linear; will-change: transform; }
+.fx .accordion details { opacity: 0; transform: translateY(26px); transition: opacity .6s var(--ease), transform .6s var(--ease), box-shadow .3s; }
+.fx .accordion details.is-in { opacity: 1; transform: none; }
+/* 6. Gabinet: pinezka spada na miejsce i pulsuje */
+.map__consent .zl__icon { position: relative; }
+.fx .map__consent .zl__icon { opacity: 0; transform: translateY(-60px); }
+.fx .map__consent .zl__icon.is-in { animation: pin-drop .9s cubic-bezier(.3, 1.5, .5, 1) forwards; }
+.fx .map__consent .zl__icon.is-in::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 34px; height: 10px; margin-left: -17px; border-radius: 50%;
+  background: rgba(60, 106, 72, .35); animation: pin-pulse 2.2s ease-out .9s infinite; }
+@keyframes pin-drop { 0% { opacity: 0; transform: translateY(-60px); } 60% { opacity: 1; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+@keyframes pin-pulse { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
+/* 7. Cennik: karta wjeżdża z głębi (3D), pasek płatności wysuwa się na końcu */
+.fx #cennik .container { perspective: 1400px; }
+.fx .pricing--one { transform-origin: 50% 100%; transform: rotateX(var(--rx, 0deg)) translateY(var(--ty, 0px)) scale(var(--sc, 1)); transition: transform .12s linear; }
+.fx .pricing--one .payment { transform: translateY(var(--py2, 0%)); opacity: var(--po, 1); transition: transform .12s linear, opacity .12s linear; }

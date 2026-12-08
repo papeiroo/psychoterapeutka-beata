@@ -446,3 +446,60 @@
   addEventListener("resize", update);
   update();
 })();
+
+/* ===== Efekty przy przewijaniu 4–7 ===== */
+(() => {
+  "use strict";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("fx");
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const once = (els, opts, stagger) => {
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const el = en.target, i = +el.dataset.fxi || 0;
+      setTimeout(() => el.classList.add("is-in"), i * stagger);
+      io.unobserve(el);
+    }), opts);
+    els.forEach((el, i) => { el.dataset.fxi = i; io.observe(el); });
+  };
+  /* 4. karty zakresu pomocy: kaskadowo; na telefonie indeks do stosu */
+  const cards = [...document.querySelectorAll(".cards .card")];
+  cards.forEach((c, i) => c.style.setProperty("--i", i));
+  once(cards, { threshold: 0.18 }, 140);
+  /* 5. punkty kontraktu kolejno */
+  once([...document.querySelectorAll(".accordion details")], { threshold: 0.2 }, 90);
+  /* 6. pinezka na mapie */
+  once([...document.querySelectorAll(".map__consent .zl__icon")], { threshold: 0.6 }, 0);
+
+  const img = document.querySelector(".contract__img img");
+  const price = document.querySelector(".pricing--one");
+  const pay = price && price.querySelector(".payment");
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = innerHeight;
+    /* 5. zdjęcie gabinetu: od przybliżonego (1,18) do pełnego kadru, z lekkim przesunięciem */
+    if (img) {
+      const r = img.parentElement.getBoundingClientRect();
+      const p = clamp((vh - r.top) / (vh + r.height));
+      img.style.setProperty("--zs", (1.18 - 0.16 * p).toFixed(3));
+      img.style.setProperty("--zy", ((0.5 - p) * 24).toFixed(1) + "px");
+    }
+    /* 7. cennik: obrót 3D i wjazd z dołu, potem wysuwa się pasek płatności */
+    if (price) {
+      const r = price.getBoundingClientRect();
+      const p = clamp((vh - r.top) / (vh * 0.6));
+      price.style.setProperty("--rx", (14 * (1 - p)).toFixed(2) + "deg");
+      price.style.setProperty("--ty", (60 * (1 - p)).toFixed(1) + "px");
+      price.style.setProperty("--sc", (0.94 + 0.06 * p).toFixed(3));
+      if (pay) {
+        const q = clamp((p - 0.6) / 0.4);
+        pay.style.setProperty("--py2", (100 * (1 - q)).toFixed(1) + "%");
+        pay.style.setProperty("--po", q.toFixed(2));
+      }
+    }
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
