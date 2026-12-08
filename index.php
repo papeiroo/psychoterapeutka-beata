@@ -328,7 +328,7 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 </section>
 
 <!-- ============ PAS Z KONICZYNĄ ============ -->
-<?= $band('band2', 'clover', 'linear-gradient(rgba(30, 66, 40, .6), rgba(46, 92, 58, .52))', true) ?>
+<?= $band('band2', 'clover', 'radial-gradient(ellipse 70% 80% at 50% 50%, rgba(16, 34, 22, .66), rgba(16, 34, 22, .32))', true) ?>
 
 <!-- ============ OPINIE ============ -->
 <?php if ($reviews > 0): ?>
