@@ -54,6 +54,8 @@ img { max-width: 100%; display: block; }
 a { color: var(--blue-deep); }
 h1, h2, h3 { font-family: var(--f-display); color: var(--ink); font-weight: 500; line-height: 1.2; margin: 0 0 .5em; }
 h1 { font-size: clamp(2.5rem, 5vw, 3.9rem); font-weight: 700; letter-spacing: -.02em; }
+/* imię i nazwisko w hero jak odręczny podpis */
+.hero__text h1 { font-family: var(--f-script); font-weight: 400; font-size: clamp(3.6rem, 7.4vw, 5.6rem); letter-spacing: 0; line-height: 1; color: var(--ink); margin: 0 0 .25em; }
 h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 300; letter-spacing: -.01em; }
 h3 { font-size: 1.3rem; }
 p { margin: 0 0 1.1em; }
@@ -202,7 +204,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .avatar {
   position: absolute; inset: 8%; border-radius: 50%; overflow: hidden;
   background: var(--blue-soft);
-  box-shadow: 0 0 0 10px var(--bg), var(--shadow);
+  box-shadow: 0 0 0 2px var(--red), var(--shadow);
 }
 .avatar img {
   width: 100%; height: 100%; object-fit: cover; object-position: 52% 12%;
