@@ -319,3 +319,20 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { build(); update(); });
   build(); update();
 })();
+
+/* Hero: rozmyte kwiaty w tle przesuwają się wolniej niż strona (głębia, paralaksa); portret zostaje na miejscu */
+(() => {
+  "use strict";
+  const bg = document.querySelector(".hero__photo-bg");
+  if (!bg || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const hero = bg.closest(".hero");
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = window.scrollY;
+    if (y > hero.offsetHeight + 200) return;
+    bg.style.setProperty("--py", (y * 0.4).toFixed(1) + "px");
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();

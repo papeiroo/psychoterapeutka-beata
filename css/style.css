@@ -237,7 +237,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 /* zdjęcie wgrane w panelu: już wykadrowane do kwadratu */
 .avatar--custom img { object-position: center; transform: none; }
 /* rozmyte zdjęcie natury na całym tle górnej części strony; jasna mgiełka dla czytelności tekstu */
-.hero__photo-bg { position: absolute; inset: -30px; background-size: cover; background-position: center; filter: blur(10px) saturate(.95); transform: scale(1.04); }
+.hero__photo-bg { position: absolute; inset: -30px -30px -160px; background-size: cover; background-position: center; filter: blur(10px) saturate(.95); transform: translate3d(0, var(--py, 0px), 0) scale(1.08); will-change: transform; }
 .hero__photo-bg + .hero__bg { background: linear-gradient(100deg, rgba(250, 248, 244, .38) 0%, rgba(250, 248, 244, .62) 42%, rgba(250, 248, 244, .86) 62%, rgba(250, 248, 244, .9) 100%), linear-gradient(180deg, rgba(250, 248, 244, 0) 75%, var(--bg) 100%); }
 .hero__photo-bg + .hero__bg .blob { display: none; }
 @media (max-width: 920px) {
