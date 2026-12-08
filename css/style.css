@@ -893,3 +893,8 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 .footer__zl { display: table; margin-top: 12px; font-size: .9rem; color: var(--green-deep) !important; font-weight: 500; }
 .footer__zl span { display: inline-block; transition: transform .25s var(--ease); }
 .footer__zl:hover span { transform: translateX(3px); }
+
+/* Stopka: pierwsza kolumna (logo, nazwa gabinetu, ocena, ZnanyLekarz) wyśrodkowana */
+.footer__brand { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.footer__brand p { max-width: 24ch; }
+.footer__brand .footer__zl { display: inline-block; }
