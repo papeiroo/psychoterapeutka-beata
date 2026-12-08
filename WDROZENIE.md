@@ -21,7 +21,7 @@ W panelu hostingu zrób kopię zapasową starej strony (pliki + baza danych Word
 ## 3. Najpierw subdomena testowa (bez przerwy w działaniu strony)
 1. Utwórz w panelu subdomenę, np. `nowa.psychoterapia-pajak.pl`, z osobnym katalogiem (np. `nowa/`). Włącz dla niej SSL.
 2. Wgraj do tego katalogu pliki z ZIP-a **bez** tych plików (są tylko do podglądu na GitHubie / dla nas):
-   `index.html`, `polityka-prywatnosci.html`, `regulamin.html`, `.nojekyll`, `README.md`, `WDROZENIE.md`, `INSTRUKCJA-PANELU.md`.
+   `index.html`, `polityka-prywatnosci.html`, `regulamin.html`, `.nojekyll`, `README.md`, `WDROZENIE.md`, `INSTRUKCJA-PANELU.md`, `Instrukcja-panelu-Beata-Pajak.pdf`.
    Koniecznie wgraj pliki ukryte zaczynające się od kropki: `.htaccess`, `data/.htaccess`, `inc/.htaccess`, `uploads/.htaccess`
    (w FileZilli: Serwer → Wymuś pokazywanie ukrytych plików).
 3. Uprawnienia: katalogi `data/` i `uploads/` muszą być zapisywalne przez PHP (zwykle 755 dla katalogów, 644 dla plików, nic nie trzeba zmieniać).
@@ -52,7 +52,7 @@ Gdy wszystko działa:
 - Google Search Console: dodaj domenę i zgłoś `https://psychoterapia-pajak.pl/sitemap.xml`.
 - Wizytówka Google i profil ZnanyLekarz: sprawdź, czy link do strony jest aktualny.
 - Kalendarz ZnanyLekarz: pani Beata generuje kod widżetu w swoim panelu ZnanyLekarz i wkleja go w panelu strony (zakładka **Umów wizytę**).
-- Daj pani Beacie `INSTRUKCJA-PANELU.md` (mogę ją przerobić na ładny PDF).
+- Daj pani Beacie `Instrukcja-panelu-Beata-Pajak.pdf`.
 
 ## 8. Późniejsze aktualizacje kodu (WAŻNE)
 Przy wgrywaniu nowej wersji z GitHuba **nigdy nie nadpisuj**:
