@@ -72,6 +72,20 @@ $ld = [
 ];
 if ($prices) $ld['priceRange'] = min($prices) . '–' . max($prices) . ' zł';
 if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratingValue' => str_replace(',', '.', $k['rating']), 'reviewCount' => $reviews, 'bestRating' => 5];
+
+/** Pas ze zdjęciem i cytatem. $mod: modyfikator koloru (forest, clover, poppy). Pusty cytat = brak pasa. */
+$band = function (string $key, string $mod, string $grad, bool $fixed) use ($c, $img): string {
+    $b = $c[$key] ?? []; $im = $img[$key] ?? null;
+    if (trim($b['quote'] ?? '') === '' || !$im) return '';
+    $src = $im['src']; $w = webp_of($src);
+    $style = 'background-image: ' . $grad . ", url('" . e($src) . "');";
+    if ($w) $style .= ' background-image: ' . $grad . ", image-set(url('" . e($w) . "') type('image/webp'), url('" . e($src) . "') type('image/jpeg'));";
+    $btn = trim($b['button'] ?? '') !== '' ? '<a href="#umow-wizyte" class="btn btn--light">' . e($b['button']) . '</a>' : '';
+    return '<section class="band band--' . $mod . ($fixed ? ' band--fixed' : '') . '" style="' . $style . '">'
+         . '<div class="container narrow reveal"><p class="band__quote">' . t($b['quote']) . '</p>' . $btn . '</div></section>';
+};
+$sprig = fn(string $cls) => '<svg class="sprig ' . $cls . '" viewBox="0 0 120 160" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>';
+$pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 ?><!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -99,6 +113,22 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
   <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sprig" viewBox="0 0 120 160">
+      <path class="sprig__stem" d="M60 158 C58 120 62 80 54 40 C50 22 44 12 38 4"/>
+      <path class="sprig__leaf sprig__leaf--a" d="M58 130 C38 128 22 114 16 96 C34 98 52 108 58 130Z"/>
+      <path class="sprig__leaf sprig__leaf--b" d="M61 112 C80 106 94 90 98 72 C80 76 64 90 61 112Z"/>
+      <path class="sprig__leaf sprig__leaf--a" d="M57 86 C40 82 28 68 25 52 C41 56 54 68 57 86Z"/>
+      <path class="sprig__leaf sprig__leaf--b" d="M56 62 C72 56 82 42 84 27 C68 32 57 45 56 62Z"/>
+      <path class="sprig__leaf sprig__leaf--a" d="M46 30 C34 26 27 16 26 4 C38 8 45 17 46 30Z"/>
+    </symbol>
+    <symbol id="p-seed" viewBox="0 0 64 64"><path d="M8 50h48"/><path d="M14 56h36" opacity=".5"/><ellipse cx="32" cy="42" rx="9" ry="6.5"/><path d="M30 38c2-2 5-2 7 0" opacity=".6"/></symbol>
+    <symbol id="p-sprout" viewBox="0 0 64 64"><path d="M8 50h48"/><path d="M14 56h36" opacity=".5"/><path d="M32 50V30"/><path d="M32 36c-2-8-9-12-16-11 1 8 8 12 16 11z"/><path d="M32 32c2-8 9-12 16-11-1 8-8 12-16 11z"/></symbol>
+    <symbol id="p-plant" viewBox="0 0 64 64"><path d="M8 54h48"/><path d="M32 54V14"/><path d="M32 44c-3-7-10-10-17-8 2 7 9 10 17 8z"/><path d="M32 36c3-7 10-10 17-8-2 7-9 10-17 8z"/><path d="M32 26c-3-6-8-9-14-7 2 6 8 9 14 7z"/><path d="M32 18c2-5 6-8 11-7-1 5-6 8-11 7z"/></symbol>
+    <symbol id="p-tree" viewBox="0 0 64 64"><path d="M6 58h52"/><path d="M32 58V36M32 44l-7-6M32 41l7-6"/><path d="M32 6c-8 0-14 6-14 12-5 2-8 7-7 12 1 6 7 9 13 8 2 3 5 4 8 4s6-1 8-4c6 1 12-2 13-8 1-5-2-10-7-12 0-6-6-12-14-12z"/></symbol>
+  </defs>
+</svg>
 
 <a class="skip" href="#o-mnie">Przejdź do treści</a>
 
@@ -186,6 +216,7 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
 
   <div class="container hero__inner">
     <div class="hero__photo reveal">
+      <?= $sprig('sprig--hero-l') ?><?= $sprig('sprig--hero-r') ?>
       <div class="ring" aria-hidden="true"></div>
       <div class="avatar<?= !empty($img['portrait']['custom']) ? ' avatar--custom' : '' ?>">
         <?= picture($img['portrait']['src'], $img['portrait']['alt'], !empty($img['portrait']['custom']) ? 'width="900" height="900" fetchpriority="high"' : 'width="693" height="1024" fetchpriority="high"') ?>
@@ -224,19 +255,14 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
 </section>
 <?php endif; ?>
 
-<!-- ============ PAS Z CYTATEM ============ -->
-<?php $bandWebp = webp_of($img['band']['src']); $bandGrad = 'linear-gradient(rgba(44, 63, 72, .62), rgba(63, 93, 115, .55))'; ?>
-<section class="band" style="background-image: <?= $bandGrad ?>, url('<?= e($img['band']['src']) ?>');<?php if ($bandWebp): ?> background-image: <?= $bandGrad ?>, image-set(url('<?= e($bandWebp) ?>') type('image/webp'), url('<?= e($img['band']['src']) ?>') type('image/jpeg'));<?php endif; ?>">
-  <div class="container narrow reveal">
-    <p class="band__quote"><?= t($c['band']['quote']) ?></p>
-    <a href="#umow-wizyte" class="btn btn--light"><?= e($c['band']['button']) ?></a>
-  </div>
-</section>
+<!-- ============ PAS Z CYTATEM (las) ============ -->
+<?= $band('band', 'forest', 'linear-gradient(rgba(36, 62, 46, .58), rgba(52, 86, 66, .5))', true) ?>
 
 <!-- ============ O MNIE ============ -->
 <section class="section" id="o-mnie">
   <div class="container about">
     <div class="about__head reveal">
+      <?= $sprig('sprig--about') ?>
       <p class="eyebrow eyebrow--green"><?= e($c['about']['eyebrow']) ?></p>
       <h2 class="one-line"><?= t($c['about']['title']) ?></h2>
       <div class="about__media">
@@ -275,6 +301,19 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
       </article>
       <?php endforeach; ?>
     </div>
+    <?php $path = array_slice($c['methods']['path'] ?? [], 0, 4); if ($path): ?>
+    <div class="growth reveal">
+      <h3 class="growth__title"><?= t($c['methods']['path_title'] ?? 'Jak wygląda terapia') ?></h3>
+      <ol class="growth__list" style="--n: <?= count($path) ?>">
+        <?php foreach ($path as $i => $st): ?><li class="growth__step growth__step--<?= $pathIcons[$i] ?>">
+          <span class="growth__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#p-<?= $pathIcons[$i] ?>"/></svg></span>
+          <strong><?= e($st['title']) ?></strong>
+          <span><?= t($st['text']) ?></span>
+        </li>
+        <?php endforeach; ?>
+      </ol>
+    </div>
+    <?php endif; ?>
   </div>
 </section>
 
@@ -299,6 +338,9 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
   </div>
 </section>
 
+<!-- ============ PAS Z KONICZYNĄ ============ -->
+<?= $band('band2', 'clover', 'linear-gradient(rgba(30, 66, 40, .6), rgba(46, 92, 58, .52))', false) ?>
+
 <!-- ============ OPINIE ============ -->
 <?php if ($reviews > 0): ?>
 <section class="section section--tint reviews" id="opinie" aria-labelledby="opinie-h">
@@ -319,8 +361,9 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
 <?php endif; ?>
 
 <!-- ============ CENNIK ============ -->
-<section class="section" id="cennik">
+<section class="section section--sprig" id="cennik">
   <div class="container">
+    <?= $sprig('sprig--corner') ?>
     <div class="section__head reveal">
       <p class="eyebrow eyebrow--red"><?= e($c['pricing']['eyebrow']) ?></p>
       <h2><?= t($c['pricing']['title']) ?></h2>
@@ -350,6 +393,9 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
     </div>
   </div>
 </section>
+
+<!-- ============ PAS Z MAKAMI ============ -->
+<?= $band('band3', 'poppy', 'linear-gradient(90deg, rgba(40, 70, 48, .38), rgba(40, 70, 48, .64) 28%, rgba(40, 70, 48, .64) 72%, rgba(40, 70, 48, .38))', false) ?>
 
 <!-- ============ UMÓW WIZYTĘ (ZnanyLekarz) ============ -->
 <section class="section booking" id="umow-wizyte" aria-labelledby="umow-h">
@@ -438,8 +484,9 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
 </section>
 
 <!-- ============ GABINET ============ -->
-<section class="section" id="gabinet">
+<section class="section section--sprig" id="gabinet">
   <div class="container office">
+    <?= $sprig('sprig--corner sprig--flip') ?>
     <div class="office__text reveal">
       <p class="eyebrow eyebrow--green"><?= e($c['office']['eyebrow']) ?></p>
       <h2><?= t($c['office']['title']) ?></h2>
@@ -530,6 +577,7 @@ if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratin
 
 <!-- ============ STOPKA ============ -->
 <footer class="footer">
+  <div class="treeline" aria-hidden="true"><?= (string)@file_get_contents(__DIR__ . '/inc/treeline.svg') ?></div>
   <div class="container footer__inner">
     <div class="footer__brand">
       <a href="#top" class="footer__logo" aria-label="<?= e($k['name']) ?> – do góry strony">

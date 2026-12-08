@@ -48,6 +48,10 @@ function admin_schema(): array {
                 f('welcome.html', 'rich', 'Powitanie', ['max' => 1500, 'help' => 'Puste = sekcja powitania jest ukryta na stronie.']),
                 f('band.quote', 'textarea', 'Cytat na zdjęciu', ['max' => 300]),
                 f('band.button', 'text', 'Napis na przycisku pod cytatem', ['max' => 40]),
+                f('band2.quote', 'textarea', 'Cytat na zdjęciu z koniczyną (pod „Zakresem pomocy”)', ['max' => 300, 'help' => 'Puste = pas jest ukryty.']),
+                f('band2.button', 'text', 'Przycisk pod cytatem z koniczyną', ['max' => 40, 'help' => 'Puste = bez przycisku.']),
+                f('band3.quote', 'textarea', 'Cytat na zdjęciu z makami (przed „Umów wizytę”)', ['max' => 300, 'help' => 'Puste = pas jest ukryty.']),
+                f('band3.button', 'text', 'Przycisk pod cytatem z makami', ['max' => 40, 'help' => 'Puste = bez przycisku.']),
             ],
         ],
         'omnie' => [
@@ -71,6 +75,11 @@ function admin_schema(): array {
                 f('methods.items', 'list', 'Metody', ['item' => 'Metoda', 'max_items' => 8, 'fields' => [
                     f('title', 'text', 'Nazwa', ['max' => 60]),
                     f('text', 'textarea', 'Opis', ['max' => 500]),
+                ]]),
+                f('methods.path_title', 'text', 'Nagłówek ścieżki „Jak wygląda terapia”', ['max' => 80]),
+                f('methods.path', 'list', 'Etapy terapii (nasiono → kiełek → roślina → drzewo)', ['item' => 'Etap', 'max_items' => 4, 'help' => 'Pusta lista = ścieżka jest ukryta.', 'fields' => [
+                    f('title', 'text', 'Nazwa', ['max' => 40]),
+                    f('text', 'textarea', 'Opis', ['max' => 200]),
                 ]]),
             ],
         ],
@@ -188,6 +197,10 @@ function image_slots(): array {
                        'help' => 'Pionowe (4:5), z zaokrągloną górą.', 'default' => ['src' => 'img/Motyl.jpg', 'alt' => '']],
         'band'     => ['label' => 'Tło pasa z cytatem', 'w' => 1920, 'h' => null, 'fy' => 'center',
                        'help' => 'Szerokie zdjęcie krajobrazu. Przyciemniamy je, żeby tekst był czytelny.', 'default' => ['src' => 'img/Las.jpg', 'alt' => '']],
+        'band2'    => ['label' => 'Tło pasa z koniczyną', 'w' => 1920, 'h' => null, 'fy' => 'center',
+                       'help' => 'Szerokie, zielone zdjęcie. Przyciemniamy je na zielono, żeby tekst był czytelny.', 'default' => ['src' => 'img/Koniczyna.jpg', 'alt' => '']],
+        'band3'    => ['label' => 'Tło pasa z makami', 'w' => 1920, 'h' => null, 'fy' => 'center',
+                       'help' => 'Szerokie zdjęcie łąki lub kwiatów.', 'default' => ['src' => 'img/Mak.jpg', 'alt' => '']],
         'office'   => ['label' => 'Zdjęcie gabinetu (sekcja „Kontrakt”)', 'w' => 1280, 'h' => 960, 'fy' => 'center',
                        'help' => 'Poziome (4:3). Tu warto wgrać prawdziwe zdjęcie gabinetu.',
                        'default' => ['src' => 'img/gabinet.jpg', 'alt' => 'Przytulny gabinet psychoterapii: dwa szare fotele przy okrągłym stoliku, biurko, regał z książkami, lampa i rośliny']],

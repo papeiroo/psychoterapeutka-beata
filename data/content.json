@@ -88,6 +88,25 @@
         "title": "Superwizja",
         "text": "Stale korzystam z superwizji u certyfikowanych superwizorów, aby jak najlepiej Ci pomóc."
       }
+    ],
+    "path_title": "Jak wygląda terapia",
+    "path": [
+      {
+        "title": "Konsultacja",
+        "text": "Na pierwszych spotkaniach poznajemy się i rozmawiamy o tym, z czym przychodzisz."
+      },
+      {
+        "title": "Kontrakt",
+        "text": "Wspólnie ustalamy cele terapii i zasady naszej współpracy."
+      },
+      {
+        "title": "Regularne sesje",
+        "text": "Spotykamy się raz w tygodniu – w gabinecie lub online."
+      },
+      {
+        "title": "Zmiana",
+        "text": "Krok po kroku lepiej rozumiesz siebie i odzyskujesz radość życia."
+      }
     ]
   },
   "help": {
@@ -120,6 +139,10 @@
         "tags": "komunikacja, zdrada, bliskość"
       }
     ]
+  },
+  "band2": {
+    "quote": "Cechuje mnie ciepłe, życzliwe podejście oraz duże zrozumienie. Staram się stworzyć bezpieczną, akceptującą atmosferę.",
+    "button": ""
   },
   "reviews": {
     "eyebrow": "Opinie pacjentów",
@@ -180,6 +203,10 @@
     "payment_text": "Gotówką po sesji, BLIKIEM na numer telefonu lub przelewem przed sesją na numer konta:",
     "iban_owner": "Progressio Beata Pająk Gabinet Psychoterapii",
     "iban": "35 1140 2004 0000 3602 7995 8026"
+  },
+  "band3": {
+    "quote": "Pomagam w odkryciu swojego prawdziwego potencjału i wprowadzeniu pozytywnych zmian w życiu.",
+    "button": "Umów wizytę"
   },
   "booking": {
     "eyebrow": "Umów wizytę",
@@ -304,6 +331,16 @@
     "office": {
       "src": "img/gabinet.jpg",
       "alt": "Przytulny gabinet psychoterapii: dwa szare fotele przy okrągłym stoliku, biurko, regał z książkami, lampa i rośliny",
+      "custom": false
+    },
+    "band2": {
+      "src": "img/Koniczyna.jpg",
+      "alt": "",
+      "custom": false
+    },
+    "band3": {
+      "src": "img/Mak.jpg",
+      "alt": "",
       "custom": false
     }
   },
