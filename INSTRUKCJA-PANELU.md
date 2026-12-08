@@ -22,6 +22,27 @@ W dłuższych tekstach są przyciski:
 
 Nowy akapit robisz klawiszem Enter.
 
+## Co jest w której zakładce
+| Zakładka | Co tam zmienisz |
+|---|---|
+| **Dane kontaktowe** | telefon, e-mail, adres, numer konta, link do ZnanyLekarz, napis pod imieniem w logo, opis strony w Google |
+| **Góra strony i powitanie** | napisy obok zdjęcia w kółku, napis na przyciskach „Umów wizytę”, powitanie, cytaty na zdjęciach (las, koniczyna, maki, łąka) |
+| **O mnie** | wykształcenie, tekst o sobie, cytat |
+| **Moje metody** | metody pracy i ścieżka „Jak wygląda terapia” |
+| **Zakres pomocy** | formy pomocy (pojawiają się też w menu) |
+| **Opinie** | ocena i liczba opinii z ZnanyLekarz |
+| **Cennik** | ceny i opis płatności |
+| **Umów wizytę (ZnanyLekarz)** | tekst sekcji, kroki, ramka z telefonem, napisy w okienku kalendarza, kod widżetu |
+| **Kontrakt terapeutyczny** | punkty kontraktu |
+| **Gabinet** | opis dojazdu, godziny przyjęć, mapa, napisy przy zdjęciach gabinetu |
+| **Kontakt i stopka** | formularz kontaktowy (włącz/wyłącz), telefony pomocy w stopce |
+| **Polityka prywatności, Regulamin, Baner cookies** | treści tych stron |
+| **Zdjęcia** | wszystkie zdjęcia na stronie |
+
+Prawie każda sekcja ma nad nagłówkiem **mały napis** (np. „O mnie”, „Cennik”). Zmienisz go w polu **Mały napis nad nagłówkiem** w zakładce tej sekcji.
+
+Pole zostawione puste zwykle ukrywa dany element na stronie (opis jest pod polem).
+
 ## Cennik
 Zakładka **Cennik**.
 - Cenę zmieniasz, wpisując nową w polu **Cena** (np. „250 zł”).

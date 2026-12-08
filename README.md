@@ -23,6 +23,8 @@ Strona gabinetu psychoterapii Beaty Pająk z własnym panelem do edycji treści 
 | `img/*.webp` | lżejsze wersje zdjęć; panel przy wgrywaniu zapisuje JPG + WebP |
 
 ## Wdrożenie (pierwszy raz)
+Pełna instrukcja krok po kroku (subdomena testowa, testy, przełączenie domeny, aktualizacje): **[WDROZENIE.md](WDROZENIE.md)**. Skrót:
+
 1. Wgraj pliki na serwer (bez `_zrodlo/` i `CLAUDE.md`).
 2. Nadaj PHP prawo zapisu do `data/` i `uploads/` (zwykle 755 dla katalogów, właściciel = użytkownik PHP).
 3. Utwórz klucz instalacyjny (jednorazowy):
@@ -51,7 +53,7 @@ Usuń `data/users.json`, utwórz nowy `data/setup.key` (punkt 3) i ustaw konto p
 - CSRF: token przy każdym formularzu panelu.
 - Limit logowania: 5 błędnych prób w 15 min = blokada na 15 min (per IP).
 - Zdjęcia: tylko JPG/PNG/WEBP do 10 MB, sprawdzany typ pliku, ponowne zapisanie przez GD (usuwa metadane i ewentualny ukryty kod), losowe nazwy, w `uploads/` wyłączone wykonywanie PHP.
-- Teksty z edytora: dozwolone tylko akapity, pogrubienie, kursywa, listy i linki https/mailto/tel.
+- Teksty z edytora: dozwolone tylko akapity, pogrubienie, kursywa, listy i linki https/mailto/tel oraz do podstron tej strony (np. polityka-prywatnosci.php).
 - Kod widżetu ZnanyLekarz: tylko adresy z domen znanylekarz.pl / docplanner.com, bez atrybutów `on…`.
 - Nagłówki: CSP i `X-Frame-Options` w panelu, HSTS, `nosniff`; `data/` i `inc/` zablokowane.
 - Repozytorium jest publiczne: `.gitignore` wyklucza konto, klucz, kopie i wgrane zdjęcia.

@@ -13,6 +13,9 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 
 $k   = $c['contact'];
+/** Tekst z panelu albo wartość domyślna, gdy pola jeszcze nie ma w data/content.json. */
+$tx = fn(string $sec, string $key, string $def = ''): string => (string)($c[$sec][$key] ?? $def);
+$cta = $tx('hero', 'cta', 'Umów wizytę');
 $img = $c['images'];
 $tel = tel_href($k['phone']);
 $zl  = $k['zl_url'];
@@ -165,7 +168,7 @@ $secbg = function (string $key) use ($img): string {
       </span>
       <span class="brand__text">
         <span class="brand__name"><?= e($k['name']) ?></span>
-        <span class="brand__role">psychoterapia</span>
+        <span class="brand__role"><?= e($tx('contact', 'role', 'psychoterapia')) ?></span>
       </span>
     </a>
     <?php if (trim($k['award_label'] ?? '') !== '' && trim($k['award_url'] ?? '') !== ''): ?>
@@ -211,7 +214,7 @@ $secbg = function (string $key) use ($img): string {
         </ul>
       </div>
       <a href="#gabinet" class="nav__top">Gabinet</a>
-      <a href="#umow-wizyte" class="btn btn--small btn--red">Umów wizytę</a>
+      <a href="#umow-wizyte" class="btn btn--small btn--red"><?= e($cta) ?></a>
     </nav>
 
     <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nav">
@@ -227,7 +230,7 @@ $secbg = function (string $key) use ($img): string {
       <a href="#zakres-pomocy">Zakres pomocy</a>
       <?php if ($reviews > 0): ?><a href="#opinie">Opinie</a><?php endif; ?>
       <a href="#cennik">Cennik</a>
-      <a href="#umow-wizyte" class="secbar__cta">Umów wizytę</a>
+      <a href="#umow-wizyte" class="secbar__cta"><?= e($cta) ?></a>
       <a href="#kontrakt">Kontrakt</a>
       <a href="#gabinet">Gabinet</a>
       <?php if (!empty($c['contactsec']['show'])): ?><a href="#kontakt">Kontakt</a><?php endif; ?>
@@ -250,7 +253,7 @@ $secbg = function (string $key) use ($img): string {
     <div class="hero__photo reveal">
       <a class="avatar<?= !empty($img['portrait']['custom']) ? ' avatar--custom' : '' ?>" href="#o-mnie" aria-label="<?= e($k['name']) ?> – przejdź do sekcji O mnie">
         <?= picture($img['portrait']['src'], $img['portrait']['alt'], !empty($img['portrait']['custom']) ? 'width="900" height="900" fetchpriority="high"' : 'width="693" height="1024" fetchpriority="high"') ?>
-        <span class="avatar__hint" aria-hidden="true">Poznaj mnie</span>
+        <?php if ($tx('hero', 'photo_hint', 'Poznaj mnie') !== ''): ?><span class="avatar__hint" aria-hidden="true"><?= e($tx('hero', 'photo_hint', 'Poznaj mnie')) ?></span><?php endif; ?>
       </a>
       <?php if ($c['hero']['badge'] !== ''): ?><span class="badge badge--online"><?= e($c['hero']['badge']) ?></span><?php endif; ?>
     </div>
@@ -260,7 +263,7 @@ $secbg = function (string $key) use ($img): string {
       <h1><?= e($k['name']) ?></h1>
       <p class="lead"><?= t($c['hero']['lead']) ?></p>
       <div class="hero__cta">
-        <a href="#umow-wizyte" class="btn btn--red">Umów wizytę</a>
+        <a href="#umow-wizyte" class="btn btn--red"><?= e($cta) ?></a>
         <a href="<?= e($tel) ?>" class="btn btn--ghost"><?= $phoneSvg ?> <?= e($k['phone']) ?></a>
       </div>
       <?php if ($reviews > 0): ?>
@@ -388,7 +391,7 @@ $secbg = function (string $key) use ($img): string {
       </div>
     </div>
     <p class="muted"><?= t($c['reviews']['text']) ?></p>
-    <a class="btn btn--ghost" href="<?= e($zl) ?>#profile-reviews" target="_blank" rel="noopener">Przeczytaj opinie na ZnanyLekarz.pl</a>
+    <a class="btn btn--ghost" href="<?= e($zl) ?>#profile-reviews" target="_blank" rel="noopener"><?= e($tx('reviews', 'button', 'Przeczytaj opinie na ZnanyLekarz.pl')) ?></a>
   </div>
 </section>
 <?php endif; ?>
@@ -448,8 +451,8 @@ $secbg = function (string $key) use ($img): string {
         <?php endforeach; ?>
       </ol>
       <div class="booking__alt">
-        <p class="booking__alt-title">Wolisz porozmawiać?</p>
-        <a class="booking__alt-link" href="<?= e($tel) ?>"><span class="info__icon info__icon--soft" aria-hidden="true"><?= $phoneSvg ?></span><span><small>Zadzwoń</small><?= e($k['phone']) ?></span></a>
+        <p class="booking__alt-title"><?= e($tx('booking', 'alt_title', 'Wolisz porozmawiać?')) ?></p>
+        <a class="booking__alt-link" href="<?= e($tel) ?>"><span class="info__icon info__icon--soft" aria-hidden="true"><?= $phoneSvg ?></span><span><small><?= e($tx('booking', 'alt_label', 'Zadzwoń')) ?></small><?= e($k['phone']) ?></span></a>
       </div>
     </div>
 
@@ -459,18 +462,18 @@ $secbg = function (string $key) use ($img): string {
         <?php if (trim($c['booking']['widget']) !== ''): ?>
         <div class="zl__consent" id="zl-consent">
           <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.4"/></svg></span>
-          <h3>Kalendarz wolnych terminów</h3>
-          <p>Kalendarz dostarcza ZnanyLekarz.pl. Po kliknięciu załadują się jego treści i pliki cookies. Szczegóły w <a href="polityka-prywatnosci.php">polityce prywatności</a>.</p>
-          <button class="btn btn--red" type="button" id="zl-load">Pokaż wolne terminy</button>
+          <h3><?= e($tx('booking', 'cal_title', 'Kalendarz wolnych terminów')) ?></h3>
+          <p><?= t($tx('booking', 'cal_text', 'Kalendarz dostarcza ZnanyLekarz.pl. Po kliknięciu załadują się jego treści i pliki cookies.')) ?> Szczegóły w <a href="polityka-prywatnosci.php">polityce prywatności</a>.</p>
+          <button class="btn btn--red" type="button" id="zl-load"><?= e($tx('booking', 'cal_button', 'Pokaż wolne terminy')) ?></button>
         </div>
         <?php else: ?>
         <!-- Brak kodu widżetu w panelu: informacja zamiast kalendarza -->
         <div class="zl__consent zl__soon" id="zl-consent">
           <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.4"/></svg></span>
           <span class="zl__tag">Wkrótce</span>
-          <h3>Kalendarz wolnych terminów</h3>
-          <p>Kalendarz z wolnymi godzinami pojawi się tutaj po podłączeniu widżetu ZnanyLekarz.pl. Do tego czasu wizytę umówisz bezpośrednio na moim profilu.</p>
-          <a class="btn btn--red" href="<?= e($zl) ?>" target="_blank" rel="noopener">Zobacz wolne terminy na ZnanyLekarz.pl</a>
+          <h3><?= e($tx('booking', 'cal_title', 'Kalendarz wolnych terminów')) ?></h3>
+          <p><?= t($tx('booking', 'soon_text', 'Kalendarz z wolnymi godzinami pojawi się tutaj po podłączeniu widżetu ZnanyLekarz.pl. Do tego czasu wizytę umówisz bezpośrednio na moim profilu.')) ?></p>
+          <a class="btn btn--red" href="<?= e($zl) ?>" target="_blank" rel="noopener"><?= e($tx('booking', 'soon_button', 'Zobacz wolne terminy na ZnanyLekarz.pl')) ?></a>
         </div>
         <?php endif; ?>
         <div class="zl__slot" id="zl-slot" hidden></div>
@@ -480,7 +483,7 @@ $secbg = function (string $key) use ($img): string {
       </div>
       <?php if (trim($c['booking']['widget']) !== ''): ?>
       <a class="btn btn--ghost btn--full zl__direct" href="<?= e($zl) ?>" target="_blank" rel="noopener">
-        Umów przez ZnanyLekarz.pl
+        <?= e($tx('booking', 'direct_button', 'Umów przez ZnanyLekarz.pl')) ?>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
       </a>
       <?php endif; ?>
@@ -539,7 +542,7 @@ $secbg = function (string $key) use ($img): string {
         <li>
           <span class="info__icon info__icon--soft" aria-hidden="true"><svg viewBox="0 0 24 24"><?= $officeIcons[$i % 3] ?></svg></span>
           <div><strong><?= e($it['title']) ?></strong><span><?= e($it['text']) ?></span></div>
-          <?php if ($i === 0): ?><a class="btn btn--ghost info__route" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($c['office']['map_query'])) ?>" target="_blank" rel="noopener">Wyznacz trasę</a><?php endif; ?>
+          <?php if ($i === 0): ?><a class="btn btn--ghost info__route" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($c['office']['map_query'])) ?>" target="_blank" rel="noopener"><?= e($tx('office', 'route_button', 'Wyznacz trasę')) ?></a><?php endif; ?>
         </li>
         <?php endforeach; ?>
       </ul>
@@ -563,7 +566,7 @@ $secbg = function (string $key) use ($img): string {
       <div class="map__consent">
         <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
         <p class="map__addr"><strong><?= e($k['street']) ?></strong><br><?= e(trim($k['postal'] . ' ' . $k['city'])) ?><?= $k['district'] !== '' ? ', ' . e($k['district']) : '' ?></p>
-        <button class="btn btn--ghost" type="button" id="map-load" data-consent-autoload>Pokaż mapę</button>
+        <button class="btn btn--ghost" type="button" id="map-load" data-consent-autoload><?= e($tx('office', 'map_button', 'Pokaż mapę')) ?></button>
         <p class="map__note">Mapę dostarcza Google. Po kliknięciu załadują się jego treści i pliki cookies. <a href="polityka-prywatnosci.php">Polityka prywatności</a></p>
       </div>
     </div>
@@ -635,9 +638,9 @@ $secbg = function (string $key) use ($img): string {
       <div class="hp" aria-hidden="true"><label>Strona www<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="check">
         <input type="checkbox" name="consent" required>
-        <span>Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość (<a href="polityka-prywatnosci.php">polityka prywatności</a>). <em>*</em></span>
+        <span><?= t(rtrim($tx('contactsec', 'consent', 'Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość.'), '. ')) ?> (<a href="polityka-prywatnosci.php">polityka prywatności</a>). <em>*</em></span>
       </label>
-      <button class="btn btn--red btn--full" type="submit">Wyślij wiadomość</button>
+      <button class="btn btn--red btn--full" type="submit"><?= e($tx('contactsec', 'submit', 'Wyślij wiadomość')) ?></button>
       <p class="form__msg" id="form-msg" role="status" aria-live="polite" data-fallback="Nie udało się wysłać. Zadzwoń: <?= e($k['phone']) ?> lub napisz: <?= e($k['email']) ?>"></p>
     </form>
   </div>
@@ -651,7 +654,7 @@ $secbg = function (string $key) use ($img): string {
 <dialog class="lightbox" id="lightbox" aria-label="Zdjęcie gabinetu">
   <button class="lightbox__close" type="button" aria-label="Zamknij">×</button>
   <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
-  <figure class="lightbox__fig"><img alt="" id="lightbox-img"><figcaption id="lightbox-cap" data-text="Zapraszam do mojego gabinetu"></figcaption></figure>
+  <figure class="lightbox__fig"><img alt="" id="lightbox-img"><figcaption id="lightbox-cap" data-text="<?= e($tx('office', 'lightbox_caption', 'Zapraszam do mojego gabinetu')) ?>"></figcaption></figure>
   <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Następne zdjęcie">›</button>
 </dialog>
 

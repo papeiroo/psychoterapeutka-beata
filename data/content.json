@@ -17,7 +17,8 @@
     "reviews": 24,
     "google_url": "https://share.google/erd7eJIrpkQoqeYQn",
     "award_label": "Złota Firma 2026",
-    "award_url": "https://www.zlotafirma.pl/company/progressio-beata-pajak-gabinet-psychoterapii-5381191"
+    "award_url": "https://www.zlotafirma.pl/company/progressio-beata-pajak-gabinet-psychoterapii-5381191",
+    "role": "psychoterapia"
   },
   "hero": {
     "eyebrow": "Psychoterapeutka · Warszawa, Wola",
@@ -36,7 +37,9 @@
         "title": "Superwizja",
         "text": "stała, certyfikowana"
       }
-    ]
+    ],
+    "photo_hint": "Poznaj mnie",
+    "cta": "Umów wizytę"
   },
   "welcome": {
     "html": ""
@@ -151,7 +154,8 @@
   "reviews": {
     "eyebrow": "Opinie pacjentów",
     "title": "Zaufali mi",
-    "text": "Opinie wystawiają pacjenci po wizycie. Wszystkie można przeczytać na moim profilu."
+    "text": "Opinie wystawiają pacjenci po wizycie. Wszystkie można przeczytać na moim profilu.",
+    "button": "Przeczytaj opinie na ZnanyLekarz.pl"
   },
   "pricing": {
     "eyebrow": "Cennik",
@@ -230,7 +234,15 @@
         "text": "na ZnanyLekarz.pl"
       }
     ],
-    "widget": ""
+    "widget": "",
+    "alt_title": "Wolisz porozmawiać?",
+    "alt_label": "Zadzwoń",
+    "cal_title": "Kalendarz wolnych terminów",
+    "cal_text": "Kalendarz dostarcza ZnanyLekarz.pl. Po kliknięciu załadują się jego treści i pliki cookies.",
+    "cal_button": "Pokaż wolne terminy",
+    "direct_button": "Umów przez ZnanyLekarz.pl",
+    "soon_text": "Kalendarz z wolnymi godzinami pojawi się tutaj po podłączeniu widżetu ZnanyLekarz.pl. Do tego czasu wizytę umówisz bezpośrednio na moim profilu.",
+    "soon_button": "Zobacz wolne terminy na ZnanyLekarz.pl"
   },
   "contract": {
     "eyebrow": "Kontrakt terapeutyczny",
@@ -318,7 +330,10 @@
     ],
     "hours_note": "Wizyty po wcześniejszym umówieniu.",
     "map_query": "Progressio Beata Pająk Gabinet Psychoterapii, Ciołka 10, Warszawa",
-    "gallery_title": "Zajrzyj do gabinetu"
+    "gallery_title": "Zajrzyj do gabinetu",
+    "route_button": "Wyznacz trasę",
+    "map_button": "Pokaż mapę",
+    "lightbox_caption": "Zapraszam do mojego gabinetu"
   },
   "contactsec": {
     "show": false,
@@ -326,7 +341,9 @@
     "title": "Umów wizytę",
     "text": "lub napisz do mnie / zadzwoń, jeśli masz pytania albo wolisz się w taki sposób zapisać na wizytę.",
     "signature": "Do usłyszenia i zobaczenia,",
-    "topics": "Konsultacja psychoterapeutyczna\nWsparcie psychologiczne w kryzysie\nPsychoterapia indywidualna\nPsychoterapia par i małżeństw\nSesja online\nInne pytanie"
+    "topics": "Konsultacja psychoterapeutyczna\nWsparcie psychologiczne w kryzysie\nPsychoterapia indywidualna\nPsychoterapia par i małżeństw\nSesja online\nInne pytanie",
+    "consent": "Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość.",
+    "submit": "Wyślij wiadomość"
   },
   "band4": {
     "quote": "Każda zmiana zaczyna się od pierwszego kroku.",

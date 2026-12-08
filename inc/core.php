@@ -107,7 +107,8 @@ function sanitize_rich(string $html): string {
             $el = $out->createElement($tag);
             if ($tag === 'a') {
                 $href = trim($n->getAttribute('href'));
-                if (!preg_match('~^(https?://|mailto:|tel:|#)~i', $href)) { $walk($n, $dst); continue; }
+                // linki zewnętrzne (https), mail, telefon, kotwice i podstrony tej strony (np. polityka-prywatnosci.php)
+                if (!preg_match('~^(https?://|mailto:|tel:|#|[a-z0-9_-]+\.(php|html)(#[a-z0-9_-]*)?$)~i', $href)) { $walk($n, $dst); continue; }
                 $el->setAttribute('href', $href);
                 if (preg_match('~^https?://~i', $href)) {
                     $el->setAttribute('target', '_blank');
