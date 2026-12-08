@@ -1155,3 +1155,6 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
   .footer__inner { grid-template-columns: 1fr 1fr; gap: 36px 48px; }
 }
 .footer__list--2 a, .footer__list a[href^="tel"], .footer__list a[href^="mailto"] { white-space: nowrap; }
+
+/* Na stronie z pływającym przyciskiem link „Do góry” w stopce jest zbędny (i był przez niego zasłonięty) */
+body:has(#to-top) .footer__bottom > a.footer__top[href="#top"] { display: none; }
