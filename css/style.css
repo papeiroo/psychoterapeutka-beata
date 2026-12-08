@@ -319,6 +319,25 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .timeline { list-style: none; margin: 36px 0; padding: 0; border-left: 1px solid var(--line); }
 .timeline li { position: relative; display: flex; padding: 0 0 22px 28px; }
 .timeline .dot { position: absolute; left: -6px; top: 8px; }
+/* Drzewko wykształcenia: pień rośnie przy przewijaniu, przy każdym punkcie wyrasta gałązka i rozkwita pąk */
+.timeline--grow { position: relative; border-left: 0; --fill: 0px; --trunk: 0px; }
+.timeline--grow::before, .timeline--grow::after { content: ""; position: absolute; left: -1px; top: 13px; width: 2px; border-radius: 2px; }
+.timeline--grow::before { height: var(--trunk); background: var(--line); }
+.timeline--grow::after { height: var(--fill); background: linear-gradient(180deg, var(--blue), var(--green) 55%, var(--red)) 0 0 / 2px var(--trunk) no-repeat; transition: height .25s linear; box-shadow: 0 0 10px rgba(122, 168, 128, .45); }
+.timeline--grow li { padding-left: 34px; }
+.timeline--grow li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 20px; height: 2px; border-radius: 2px; background: var(--leaf); transform-origin: 0 50%; transform: scaleX(0); transition: transform .5s var(--ease) .1s; }
+.timeline--grow .dot { z-index: 1; left: -6px; transform: scale(.7); background: #fff; box-shadow: inset 0 0 0 2px #d6dcd2; transition: transform .45s var(--ease), background .3s, box-shadow .3s; }
+.timeline--grow li > div { opacity: .4; transform: translateX(-8px); transition: opacity .5s var(--ease) .15s, transform .5s var(--ease) .15s; }
+.timeline--grow li.is-on::before { transform: scaleX(1); }
+.timeline--grow li.is-on .dot { transform: scale(1.15); box-shadow: 0 0 0 4px rgba(255, 255, 255, .9), 0 0 0 5px var(--line); animation: bud .8s var(--ease); }
+.timeline--grow li.is-on .dot--blue { background: var(--blue); }
+.timeline--grow li.is-on .dot--green { background: var(--green); }
+.timeline--grow li.is-on .dot--red { background: var(--red); }
+.timeline--grow li.is-on > div { opacity: 1; transform: none; }
+@keyframes bud { 0% { transform: scale(.7); } 55% { transform: scale(1.5); } 100% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) {
+  .timeline--grow li::before, .timeline--grow .dot, .timeline--grow li > div { transition: none; animation: none; }
+}
 .timeline strong { display: block; color: var(--ink); font-weight: 500; }
 .timeline small { color: var(--muted); font-size: .88rem; }
 

@@ -258,3 +258,31 @@
   });
 })();
 
+
+/* Drzewko wykształcenia w „O mnie”: pień rośnie razem z przewijaniem, punkty zapalają się po kolei */
+(() => {
+  "use strict";
+  const tl = document.querySelector(".about .timeline");
+  if (!tl) return;
+  const items = [...tl.children];
+  if (!items.length) return;
+  tl.classList.add("timeline--grow");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = tl.getBoundingClientRect();
+    const dots = items.map((li) => li.offsetTop + 13);
+    const last = dots[dots.length - 1] - 13;
+    tl.style.setProperty("--trunk", last + "px");
+    /* punkt „zapala się”, gdy minie 65% wysokości okna */
+    const reach = still ? Infinity : innerHeight * 0.65 - r.top;
+    const fill = Math.max(0, Math.min(last, reach - 13));
+    tl.style.setProperty("--fill", fill + "px");
+    items.forEach((li, i) => li.classList.toggle("is-on", reach >= dots[i]));
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  update();
+})();
