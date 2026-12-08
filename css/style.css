@@ -1030,3 +1030,12 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 .card--red::before { background: var(--green); }
 .card--red .card__meta { background: var(--red-soft); color: var(--red-deep); }
 .card--red .tags li { border-color: #e6c4be; background: var(--red-soft); color: var(--red-deep); }
+
+/* Stopka: ramka „Potrzebujesz pilnej pomocy?” bez białego tła – delikatna terakota wtopiona w zieloną stopkę */
+.footer__help {
+  background: linear-gradient(135deg, rgba(244, 228, 225, .85) 0%, rgba(244, 228, 225, .4) 100%);
+  border: 1px solid rgba(181, 103, 95, .2); border-left: 3px solid var(--red);
+  box-shadow: none;
+}
+.footer__help a.footer__big { color: var(--red-deep); font-weight: 500; text-decoration: none; }
+.footer__help a.footer__big:hover, .footer__help a.footer__big:focus-visible { text-decoration: underline; }
