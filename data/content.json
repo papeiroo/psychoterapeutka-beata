@@ -72,7 +72,7 @@
     "private": "Prywatnie jestem żoną i matką. Interesuje mnie zdrowy styl życia. Bardzo lubię wędrówki po górach oraz ogólnie kontakt z przyrodą."
   },
   "methods": {
-    "eyebrow": "Jakie metody",
+    "eyebrow": "Moje metody",
     "title": "Metody dopasowane do człowieka",
     "items": [
       {
@@ -367,8 +367,8 @@
       "custom": false
     },
     "office": {
-      "src": "img/gabinet-fotele.jpg",
-      "alt": "Gabinet psychoterapii: dwa turkusowe fotele, mały stolik, lampa i obraz z polem lawendy",
+      "src": "img/gabinet-pokoj.jpg",
+      "alt": "Gabinet psychoterapii: turkusowe fotele, czarny stolik, lampa, dużo roślin przy oknie i obraz z polem lawendy",
       "custom": false
     },
     "band2": {
@@ -407,13 +407,13 @@
       "custom": false
     },
     "gallery1": {
-      "src": "img/gabinet-fotele.jpg",
-      "alt": "Gabinet: dwa turkusowe fotele przy oknie, stolik i obraz z lawendą",
+      "src": "img/gabinet-pokoj.jpg",
+      "alt": "Gabinet psychoterapii: turkusowe fotele, czarny stolik, lampa, dużo roślin przy oknie i obraz z polem lawendy",
       "custom": false
     },
     "gallery2": {
-      "src": "img/gabinet-komoda.jpg",
-      "alt": "Gabinet: biała komoda z roślinami i lampką, nad nią obraz z morzem",
+      "src": "img/gabinet-fotel.jpg",
+      "alt": "Gabinet: turkusowy fotel z poduszką, rośliny i obraz z polem lawendy na ścianie",
       "custom": false
     }
   },

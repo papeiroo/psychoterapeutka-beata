@@ -75,7 +75,7 @@ function admin_schema(): array {
             ],
         ],
         'metody' => [
-            'label' => 'Jakie metody',
+            'label' => 'Moje metody',
             'fields' => [
                 f('methods.title', 'text', 'Nagłówek', ['max' => 80]),
                 f('methods.items', 'list', 'Metody', ['item' => 'Metoda', 'max_items' => 8, 'fields' => [
@@ -218,7 +218,7 @@ function image_slots(): array {
                        'help' => 'Szerokie, zielone zdjęcie. Przyciemniamy je na zielono, żeby tekst był czytelny.', 'default' => ['src' => 'img/Koniczyna.jpg', 'alt' => '']],
         'band3'    => ['label' => 'Tło pasa z makami', 'w' => 1920, 'h' => null, 'fy' => 'center',
                        'help' => 'Szerokie zdjęcie łąki lub kwiatów.', 'default' => ['src' => 'img/Mak.jpg', 'alt' => '']],
-        'bg_methods'  => ['label' => 'Rozmyte tło sekcji „Jakie metody”', 'w' => 1600, 'h' => null, 'fy' => 'center',
+        'bg_methods'  => ['label' => 'Rozmyte tło sekcji „Moje metody”', 'w' => 1600, 'h' => null, 'fy' => 'center',
                        'help' => 'Zdjęcie natury. Na stronie jest mocno rozmyte i rozjaśnione.', 'default' => ['src' => 'img/Las.jpg', 'alt' => '']],
         'bg_reviews'  => ['label' => 'Rozmyte tło sekcji „Opinie”', 'w' => 1600, 'h' => null, 'fy' => 'center',
                        'help' => 'Zdjęcie natury. Na stronie jest mocno rozmyte i rozjaśnione.', 'default' => ['src' => 'img/Kwiaty.jpg', 'alt' => '']],
@@ -230,10 +230,10 @@ function image_slots(): array {
                        'help' => 'Jasne, spokojne zdjęcie (np. herbata, poranek). Wyświetla się na całym tle sekcji, z jasną mgiełką pod tekstem.', 'default' => ['src' => 'img/Herbata.jpg', 'alt' => '']],
         'office'   => ['label' => 'Zdjęcie gabinetu (sekcja „Kontrakt”)', 'w' => 1280, 'h' => 960, 'fy' => 'center',
                        'help' => 'Poziome (4:3). Tu warto wgrać prawdziwe zdjęcie gabinetu.',
-                       'default' => ['src' => 'img/gabinet-fotele.jpg', 'alt' => 'Przytulny gabinet psychoterapii: dwa szare fotele przy okrągłym stoliku, biurko, regał z książkami, lampa i rośliny']],
+                       'default' => ['src' => 'img/gabinet-pokoj.jpg', 'alt' => 'Gabinet psychoterapii: turkusowe fotele, czarny stolik, lampa, dużo roślin przy oknie i obraz z polem lawendy']],
         'gallery1' => ['label' => 'Galeria gabinetu – zdjęcie 1 (sekcja „Gabinet”)', 'w' => 1600, 'h' => null, 'fy' => 'center',
-                       'help' => 'Miniatura jak plakat; po kliknięciu powiększa się.', 'default' => ['src' => 'img/gabinet-fotele.jpg', 'alt' => 'Gabinet: dwa turkusowe fotele przy oknie']],
+                       'help' => 'Miniatura jak plakat; po kliknięciu powiększa się.', 'default' => ['src' => 'img/gabinet-pokoj.jpg', 'alt' => 'Gabinet psychoterapii: turkusowe fotele, czarny stolik, lampa, dużo roślin przy oknie i obraz z polem lawendy']],
         'gallery2' => ['label' => 'Galeria gabinetu – zdjęcie 2 (sekcja „Gabinet”)', 'w' => 1600, 'h' => null, 'fy' => 'center',
-                       'help' => 'Miniatura jak plakat; po kliknięciu powiększa się.', 'default' => ['src' => 'img/gabinet-komoda.jpg', 'alt' => 'Gabinet: komoda z roślinami i lampką']],
+                       'help' => 'Miniatura jak plakat; po kliknięciu powiększa się.', 'default' => ['src' => 'img/gabinet-fotel.jpg', 'alt' => 'Gabinet: turkusowy fotel z poduszką, rośliny i obraz z polem lawendy na ścianie']],
     ];
 }

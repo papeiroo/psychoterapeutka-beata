@@ -181,7 +181,7 @@ $secbg = function (string $key) use ($img): string {
         <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-omnie" aria-label="Pokaż podmenu: O mnie"></button>
         <ul class="sub" id="sub-omnie">
           <li><a href="#o-mnie">Wykształcenie i doświadczenie</a></li>
-          <li><a href="#jak-pracuje">Jakie metody</a></li>
+          <li><a href="#jak-pracuje">Moje metody</a></li>
           <li><a href="#opinie">Opinie pacjentów</a></li>
         </ul>
       </div>
@@ -223,7 +223,7 @@ $secbg = function (string $key) use ($img): string {
   <nav class="secbar" aria-label="Sekcje strony">
     <div class="secbar__inner" id="secbar">
       <a href="#o-mnie">O mnie</a>
-      <a href="#jak-pracuje">Jakie metody</a>
+      <a href="#jak-pracuje">Moje metody</a>
       <a href="#zakres-pomocy">Zakres pomocy</a>
       <?php if ($reviews > 0): ?><a href="#opinie">Opinie</a><?php endif; ?>
       <a href="#cennik">Cennik</a>
@@ -359,7 +359,7 @@ $secbg = function (string $key) use ($img): string {
     </div>
     <div class="cards">
       <?php foreach ($helpItems as $i => $it): $tags = array_filter(array_map('trim', explode(',', $it['tags'] ?? ''))); ?>
-      <article id="<?= e($it['id']) ?>" class="card card--green reveal">
+      <article id="<?= e($it['id']) ?>" class="card card--red reveal">
         <h3><?= e($it['title']) ?></h3>
         <?php if ($it['meta'] !== ''): ?><p class="card__meta"><?= e($it['meta']) ?></p><?php endif; ?>
         <p><?= t($it['text']) ?></p>
@@ -688,7 +688,7 @@ $secbg = function (string $key) use ($img): string {
       <h2 class="footer__h">Na stronie</h2>
       <ul class="footer__list footer__list--2">
         <li><a href="#o-mnie">O mnie</a></li>
-        <li><a href="#jak-pracuje">Jakie metody</a></li>
+        <li><a href="#jak-pracuje">Moje metody</a></li>
         <li><a href="#zakres-pomocy">Zakres pomocy</a></li>
         <li><a href="#opinie">Opinie</a></li>
         <li><a href="#cennik">Cennik</a></li>
