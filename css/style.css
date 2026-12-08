@@ -1152,7 +1152,8 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 
 /* Stopka na komputerze zawsze w 4 kolumnach (jak na dużym ekranie); przy węższym oknie tylko mniejsze odstępy i czcionka */
 @media (max-width: 1180px) and (min-width: 921px) {
-  .footer__inner { grid-template-columns: auto auto auto minmax(200px, 240px); justify-content: space-between; gap: 28px; }
+  .footer__inner { grid-template-columns: auto auto auto minmax(180px, 240px); justify-content: space-between; gap: 24px; }
+  .footer__rating, .footer__zl { white-space: nowrap; }
   .footer { font-size: .85rem; }
   .footer__list--2 { gap: 8px 16px; }
   .footer__help { padding: 14px 16px; }
