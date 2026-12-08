@@ -368,11 +368,17 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 
 /* Metody */
 .methods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+/* Metody: karty z matowego szkła – prześwituje przez nie rozmyta zieleń tła */
 .method {
-  background: var(--white); border-radius: var(--radius); padding: 34px 28px;
-  border: 1px solid var(--line); transition: transform .4s var(--ease), box-shadow .4s;
+  position: relative; border-radius: var(--radius); padding: 34px 28px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34));
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 24px 50px -34px rgba(36, 66, 44, .55), inset 0 1px 0 rgba(255, 255, 255, .85);
+  transition: transform .4s var(--ease), box-shadow .4s, background .4s;
 }
-.method:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.method:hover { transform: translateY(-6px); background: linear-gradient(155deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .45)); box-shadow: 0 30px 60px -32px rgba(36, 66, 44, .6), inset 0 1px 0 #fff; }
+.method p { color: #3f4d55; }
 .method p { font-size: .95rem; margin: 0; }
 .method__icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 17px; margin-bottom: 22px;
   background: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(240, 245, 237, .9));
@@ -386,14 +392,14 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .growth__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 26px; position: relative; }
 .growth__list::before { content: ""; position: absolute; top: 52px; left: 12.5%; right: 12.5%; border-top: 2px dashed var(--leaf); opacity: .8; }
 .growth__step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.growth__icon { display: grid; place-items: end center; width: 104px; height: 104px; border-radius: 50%; background: var(--white); border: 2px solid var(--leaf); box-shadow: 0 14px 30px -20px rgba(44, 90, 56, .5); margin-bottom: 12px; padding-bottom: 14px; }
+.growth__icon { display: grid; place-items: end center; width: 104px; height: 104px; border-radius: 50%; background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 2px solid rgba(143, 191, 140, .8); box-shadow: 0 14px 30px -20px rgba(44, 90, 56, .5); margin-bottom: 12px; padding-bottom: 14px; }
 .growth__icon svg { fill: none; stroke: var(--green-deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .growth__icon svg use { fill: none; }
 .growth__step--seed .growth__icon svg { width: 46px; height: 46px; }
 .growth__step--sprout .growth__icon svg { width: 56px; height: 56px; }
 .growth__step--plant .growth__icon svg { width: 66px; height: 66px; }
 .growth__step--tree .growth__icon svg { width: 74px; height: 74px; }
-.growth__step--tree .growth__icon { background: var(--green-soft); }
+.growth__step--tree .growth__icon { background: rgba(226, 239, 220, .7); }
 .growth__step strong { font-family: var(--f-display); font-weight: 500; font-size: 1.1rem; color: var(--ink); }
 .growth__step > span:last-child { font-size: .95rem; max-width: 24ch; }
 @media (max-width: 920px) {
