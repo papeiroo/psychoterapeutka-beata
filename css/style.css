@@ -1039,3 +1039,9 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 }
 .footer__help a.footer__big { color: var(--red-deep); font-weight: 500; text-decoration: none; }
 .footer__help a.footer__big:hover, .footer__help a.footer__big:focus-visible { text-decoration: underline; }
+
+/* Gabinet: „Wyznacz trasę” w wierszu z adresem, po prawej */
+.info li div { min-width: 0; }
+.info__route { margin-left: auto; flex: none; padding: 10px 20px; font-size: .9rem; white-space: nowrap; }
+.office__text .hours { margin-bottom: 0; }
+@media (max-width: 640px) { .info__route { padding: 9px 14px; font-size: .82rem; } }

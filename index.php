@@ -540,6 +540,7 @@ $secbg = function (string $key) use ($img): string {
         <li>
           <span class="info__icon info__icon--soft" aria-hidden="true"><svg viewBox="0 0 24 24"><?= $officeIcons[$i % 3] ?></svg></span>
           <div><strong><?= e($it['title']) ?></strong><span><?= e($it['text']) ?></span></div>
+          <?php if ($i === 0): ?><a class="btn btn--ghost info__route" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($c['office']['map_query'])) ?>" target="_blank" rel="noopener">Wyznacz trasę</a><?php endif; ?>
         </li>
         <?php endforeach; ?>
       </ul>
@@ -556,7 +557,6 @@ $secbg = function (string $key) use ($img): string {
         <?php if (trim($c['office']['hours_note'] ?? '') !== ''): ?><p class="hours__note"><?= t($c['office']['hours_note']) ?></p><?php endif; ?>
       </div>
       <?php endif; ?>
-      <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($c['office']['map_query'])) ?>" target="_blank" rel="noopener">Wyznacz trasę</a>
     </div>
     <div class="office__side">
     <!-- Mapa Google ładuje się dopiero po kliknięciu (RODO: bez zgody nic nie trafia do Google) -->
