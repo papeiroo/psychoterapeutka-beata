@@ -576,7 +576,7 @@ $secbg = function (string $key) use ($img): string {
 <?php endif; ?>
 
 <!-- ============ PAS Z ŁĄKĄ O ŚWICIE (przed stopką) ============ -->
-<?= $band('band4', 'dawn', 'radial-gradient(ellipse 70% 80% at 50% 50%, rgba(22, 30, 26, .55), rgba(22, 30, 26, .2))', true) ?>
+<?= $band('band4', 'dawn', 'radial-gradient(ellipse 70% 80% at 50% 50%, rgba(18, 24, 18, .5), rgba(18, 24, 18, .12))', true) ?>
 
 </main>
 
