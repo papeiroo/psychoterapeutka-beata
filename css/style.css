@@ -917,3 +917,18 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 .footer__brand { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .footer__brand p { max-width: 24ch; }
 .footer__brand .footer__zl { display: inline-block; }
+
+/* Cennik: uporządkowany pasek płatności – opis po lewej, konto po prawej, wszystko w jednej linii */
+.pricing--one .payment { align-items: center; }
+.pricing--one .payment__info { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.pricing--one .payment__info h3 { margin: 0; }
+.pricing--one .payment__info p { color: #e3eee1; }
+.pricing--one .payment__acc { align-items: stretch; text-align: left; }
+.pricing--one .payment__owner { margin: 0 0 6px; color: #d4e4d2; font-weight: 400; font-size: .82rem; letter-spacing: .02em; }
+.pricing--one .iban { width: auto; padding: 11px 16px; gap: 14px; }
+.pricing--one .iban__msg:empty { display: none; }
+@media (max-width: 640px) {
+  .pricing--one .iban { width: 100%; padding: 11px 12px; gap: 8px; font-size: .86rem; letter-spacing: .01em; white-space: nowrap; }
+  .pricing--one .payment__info { display: block; }
+  .pricing--one .payment__info h3 { margin-bottom: 4px; }
+}
