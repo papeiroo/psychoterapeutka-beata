@@ -609,6 +609,7 @@ $secbg = function (string $key) use ($img): string {
         <span class="stars" aria-hidden="true">★★★★★</span> <?= e($k['rating']) ?> · <?= $reviews ?> <?= $reviewsWord ?>
       </a>
       <?php endif; ?>
+      <a class="footer__zl" href="<?= e($zl) ?>" target="_blank" rel="noopener">Profil na ZnanyLekarz.pl <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="footer__col">
@@ -617,7 +618,6 @@ $secbg = function (string $key) use ($img): string {
         <li><a href="<?= e($tel) ?>"><?= e($k['phone']) ?></a></li>
         <li><a href="mailto:<?= e($k['email']) ?>"><?= e($k['email']) ?></a></li>
         <li><?= e($k['street']) ?><br><?= e(trim($k['postal'] . ' ' . $k['city'])) ?><?= $k['district'] !== '' ? ', ' . e($k['district']) : '' ?></li>
-        <li><a href="<?= e($zl) ?>" target="_blank" rel="noopener">Profil na ZnanyLekarz.pl</a></li>
       </ul>
     </div>
 
