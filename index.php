@@ -46,9 +46,9 @@ $anchor = function (string $prefix, string $title) use (&$ids): string {
 $helpItems = array_map(fn($it) => $it + ['id' => $anchor('pomoc', $it['title'])], $c['help']['items']);
 $priceGroups = array_map(fn($g) => $g + ['id' => $anchor('cennik', $g['title'])], $c['pricing']['groups']);
 $contractItems = array_map(fn($it) => $it + ['id' => $anchor('kontrakt', $it['title'])], $c['contract']['items']);
-// Wszystkie punkty jako zwykłe kafelki w dwóch kolumnach (lewa dostaje o jeden więcej przy nieparzystej liczbie)
+// Wszystkie punkty jako zwykłe kafelki w dwóch kolumnach (przy nieparzystej liczbie prawa dostaje o jeden więcej)
 $contractWide = null;
-$half = (int)ceil(count($contractItems) / 2);
+$half = intdiv(count($contractItems), 2);
 $contractCols = [array_slice($contractItems, 0, $half), array_slice($contractItems, $half)];
 
 $prices = [];
