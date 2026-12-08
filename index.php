@@ -256,7 +256,7 @@ $secbg = function (string $key) use ($img): string {
     </div>
 
     <div class="hero__text reveal">
-      <p class="eyebrow"><?= e($c['hero']['eyebrow']) ?></p>
+      <p class="eyebrow eyebrow--red"><?= e($c['hero']['eyebrow']) ?></p>
       <h1><?= e($k['name']) ?></h1>
       <p class="lead"><?= t($c['hero']['lead']) ?></p>
       <div class="hero__cta">
@@ -293,7 +293,7 @@ $secbg = function (string $key) use ($img): string {
 <section class="section" id="o-mnie">
   <div class="container about">
     <div class="about__head reveal">
-      <p class="eyebrow eyebrow--green"><?= e($c['about']['eyebrow']) ?></p>
+      <p class="eyebrow eyebrow--red"><?= e($c['about']['eyebrow']) ?></p>
       <h2 class="one-line"><?= t($c['about']['title']) ?></h2>
       <div class="about__media">
         <figure class="about__img">
@@ -320,7 +320,7 @@ $secbg = function (string $key) use ($img): string {
   <?= $secbg('bg_methods') ?>
   <div class="container">
     <div class="section__head reveal">
-      <p class="eyebrow"><?= e($c['methods']['eyebrow']) ?></p>
+      <p class="eyebrow eyebrow--red"><?= e($c['methods']['eyebrow']) ?></p>
       <h2><?= t($c['methods']['title']) ?></h2>
     </div>
     <div class="methods">
@@ -353,7 +353,7 @@ $secbg = function (string $key) use ($img): string {
 <section class="section" id="zakres-pomocy">
   <div class="container">
     <div class="section__head reveal">
-      <p class="eyebrow eyebrow--green"><?= e($c['help']['eyebrow']) ?></p>
+      <p class="eyebrow eyebrow--red"><?= e($c['help']['eyebrow']) ?></p>
       <h2><?= t($c['help']['title']) ?></h2>
       <?php if ($c['help']['intro'] !== ''): ?><p class="muted"><?= t($c['help']['intro']) ?></p><?php endif; ?>
     </div>
