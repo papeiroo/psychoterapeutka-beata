@@ -1188,3 +1188,10 @@ body:has(#to-top) .footer__bottom > a.footer__top[href="#top"] { display: none; 
 }
 .accordion summary:hover::after { background-color: var(--forest-mid); }
 .accordion details[open] summary::after { background-color: var(--green-deep); }
+
+/* Stopka: ramka „Potrzebujesz pilnej pomocy?” w ciepłym żółtym – jak kwiaty jaskrów na zdjęciu nad stopką */
+.footer__help {
+  background: linear-gradient(135deg, rgba(250, 236, 196, .9) 0%, rgba(250, 236, 196, .45) 100%);
+  border: 1px solid rgba(214, 167, 58, .3); border-left: 3px solid #d6a73a;
+}
+.footer__help .footer__h { color: #8a6414; }
