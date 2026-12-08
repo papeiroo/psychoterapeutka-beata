@@ -501,7 +501,7 @@ $secbg = function (string $key) use ($img): string {
   <div class="container contract">
     <div class="contract__top">
       <div class="contract__intro reveal">
-        <p class="eyebrow"><?= e($c['contract']['eyebrow']) ?></p>
+        <p class="eyebrow eyebrow--red"><?= e($c['contract']['eyebrow']) ?></p>
         <h2><?= e($c['contract']['title']) ?></h2>
         <p><?= t($c['contract']['intro']) ?></p>
         <?php if ($c['contract']['note'] !== ''): ?><p class="muted"><?= t($c['contract']['note']) ?></p><?php endif; ?>
@@ -537,7 +537,7 @@ $secbg = function (string $key) use ($img): string {
 <section class="section" id="gabinet">
   <div class="container office">
     <div class="office__text reveal">
-      <p class="eyebrow eyebrow--green"><?= e($c['office']['eyebrow']) ?></p>
+      <p class="eyebrow eyebrow--red"><?= e($c['office']['eyebrow']) ?></p>
       <h2><?= t($c['office']['title']) ?></h2>
       <ul class="info">
         <?php foreach ($c['office']['items'] as $i => $it): ?>
