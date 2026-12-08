@@ -680,7 +680,7 @@ $secbg = function (string $key) use ($img): string {
       <ul class="footer__list">
         <li><a href="<?= e($tel) ?>"><?= e($k['phone']) ?></a></li>
         <li><a href="mailto:<?= e($k['email']) ?>"><?= e($k['email']) ?></a></li>
-        <li><?= e($k['street']) ?><br><?= e(trim($k['postal'] . ' ' . $k['city'])) ?><?= $k['district'] !== '' ? ', ' . e($k['district']) : '' ?></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($c['office']['map_query'])) ?>" target="_blank" rel="noopener" aria-label="Adres gabinetu – otwórz w Mapach Google (nowa karta)"><?= e($k['street']) ?><br><?= e(trim($k['postal'] . ' ' . $k['city'])) ?><?= $k['district'] !== '' ? ', ' . e($k['district']) : '' ?></a></li>
       </ul>
     </div>
 
