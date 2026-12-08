@@ -844,3 +844,20 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
   .pricing--one .price-group + .price-group { border-left: 0; border-top: 1px solid #ebede7; }
   .pricing--one .payment { padding: 24px 22px; }
 }
+
+/* 1. Pasek postępu czytania pod menu */
+.readbar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; z-index: 2; }
+.readbar span { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--leaf), var(--green), var(--green-deep)); box-shadow: 0 0 8px rgba(122, 168, 128, .5); border-radius: 0 3px 3px 0; }
+@media (max-width: 920px) { .readbar { bottom: 0; } }
+
+/* 2. Opinie: gwiazdki zapalają się po kolei */
+.stars--big .star { display: inline-block; transition: color .4s, transform .5s cubic-bezier(.34, 1.6, .5, 1), text-shadow .4s; }
+.stars--anim .star { color: #e3dccd; transform: scale(.6); }
+.stars--anim .star.is-on { color: #d9a441; transform: scale(1); text-shadow: 0 0 12px rgba(217, 164, 65, .45); }
+.reviews__num { font-variant-numeric: tabular-nums; }
+
+/* 3. Cytaty na pasach: słowa wyłaniają się przy przewijaniu */
+.band__quote .w { transition: opacity .35s ease, filter .35s ease; }
+.band__quote--anim .w { opacity: .22; filter: blur(1.5px); }
+.band__quote--anim .w.is-on { opacity: 1; filter: none; }

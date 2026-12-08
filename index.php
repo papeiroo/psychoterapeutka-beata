@@ -190,6 +190,7 @@ $secbg = function (string $key) use ($img): string {
       <span></span><span></span><span></span>
     </button>
   </div>
+  <div class="readbar" aria-hidden="true"><span id="readbar"></span></div>
   <!-- Pasek sekcji: widoczny na węższych ekranach (tablet, telefon), zawsze pod logo -->
   <nav class="secbar" aria-label="Sekcje strony">
     <div class="secbar__inner" id="secbar">

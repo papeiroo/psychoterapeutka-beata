@@ -370,3 +370,79 @@
   addEventListener("resize", update);
   update();
 })();
+
+/* 1. Pasek postępu czytania pod menu */
+(() => {
+  "use strict";
+  const bar = document.getElementById("readbar");
+  if (!bar) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
+
+/* 2. Opinie: ocena odlicza się od 0,0 i gwiazdki zapalają się po kolei, gdy sekcja wjedzie na ekran */
+(() => {
+  "use strict";
+  const sec = document.getElementById("opinie");
+  if (!sec || !("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const num = sec.querySelector(".reviews__num");
+  const stars = sec.querySelector(".stars--big");
+  if (!num || !stars) return;
+  const target = parseFloat(num.textContent.replace(",", ".")) || 0;
+  const dec = (num.textContent.split(/[.,]/)[1] || "").length || 1;
+  stars.innerHTML = [...stars.textContent.trim()].map((c) => `<span class="star">${c === "★" ? "★" : c}</span>`).join("");
+  stars.classList.add("stars--anim");
+  const starEls = [...stars.querySelectorAll(".star")];
+  num.textContent = (0).toFixed(dec).replace(".", ",");
+  const io = new IntersectionObserver((ents) => {
+    if (!ents.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), dur = 1400;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      num.textContent = (target * e).toFixed(dec).replace(".", ",");
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    starEls.forEach((s, i) => setTimeout(() => s.classList.add("is-on"), 250 + i * 220));
+  }, { threshold: 0.45 });
+  io.observe(sec);
+})();
+
+/* 3. Cytaty na pasach ze zdjęciami: słowa wyłaniają się w miarę przewijania */
+(() => {
+  "use strict";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const quotes = [...document.querySelectorAll(".band__quote")];
+  if (!quotes.length) return;
+  const sets = quotes.map((q) => {
+    q.setAttribute("aria-label", q.textContent.trim());
+    const words = q.textContent.trim().split(/ +/);
+    q.innerHTML = words.map((w) => `<span class="w" aria-hidden="true">${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join(" ");
+    q.classList.add("band__quote--anim");
+    return { q, ws: [...q.querySelectorAll(".w")] };
+  });
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = innerHeight;
+    sets.forEach(({ q, ws }) => {
+      const r = q.getBoundingClientRect();
+      /* od wejścia cytatu na dół ekranu do chwili, gdy jest nieco nad środkiem */
+      const p = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.5)));
+      const lit = Math.round(p * ws.length);
+      ws.forEach((w, i) => w.classList.toggle("is-on", i < lit));
+    });
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
