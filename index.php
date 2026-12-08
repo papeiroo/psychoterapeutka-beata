@@ -84,7 +84,6 @@ $band = function (string $key, string $mod, string $grad, bool $fixed) use ($c, 
     return '<section class="band band--' . $mod . ($fixed ? ' band--fixed' : '') . '" style="' . $style . '">'
          . '<div class="container narrow reveal"><p class="band__quote">' . t($b['quote']) . '</p>' . $btn . '</div></section>';
 };
-$sprig = fn(string $cls) => '<svg class="sprig ' . $cls . '" viewBox="0 0 120 160" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>';
 $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 ?><!DOCTYPE html>
 <html lang="pl">
@@ -115,14 +114,6 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="sprig" viewBox="0 0 120 160">
-      <path class="sprig__stem" d="M60 158 C58 120 62 80 54 40 C50 22 44 12 38 4"/>
-      <path class="sprig__leaf sprig__leaf--a" d="M58 130 C38 128 22 114 16 96 C34 98 52 108 58 130Z"/>
-      <path class="sprig__leaf sprig__leaf--b" d="M61 112 C80 106 94 90 98 72 C80 76 64 90 61 112Z"/>
-      <path class="sprig__leaf sprig__leaf--a" d="M57 86 C40 82 28 68 25 52 C41 56 54 68 57 86Z"/>
-      <path class="sprig__leaf sprig__leaf--b" d="M56 62 C72 56 82 42 84 27 C68 32 57 45 56 62Z"/>
-      <path class="sprig__leaf sprig__leaf--a" d="M46 30 C34 26 27 16 26 4 C38 8 45 17 46 30Z"/>
-    </symbol>
     <symbol id="p-seed" viewBox="0 0 64 64"><path d="M8 50h48"/><path d="M14 56h36" opacity=".5"/><ellipse cx="32" cy="42" rx="9" ry="6.5"/><path d="M30 38c2-2 5-2 7 0" opacity=".6"/></symbol>
     <symbol id="p-sprout" viewBox="0 0 64 64"><path d="M8 50h48"/><path d="M14 56h36" opacity=".5"/><path d="M32 50V30"/><path d="M32 36c-2-8-9-12-16-11 1 8 8 12 16 11z"/><path d="M32 32c2-8 9-12 16-11-1 8-8 12-16 11z"/></symbol>
     <symbol id="p-plant" viewBox="0 0 64 64"><path d="M8 54h48"/><path d="M32 54V14"/><path d="M32 44c-3-7-10-10-17-8 2 7 9 10 17 8z"/><path d="M32 36c3-7 10-10 17-8-2 7-9 10-17 8z"/><path d="M32 26c-3-6-8-9-14-7 2 6 8 9 14 7z"/><path d="M32 18c2-5 6-8 11-7-1 5-6 8-11 7z"/></symbol>
@@ -216,7 +207,6 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 
   <div class="container hero__inner">
     <div class="hero__photo reveal">
-      <?= $sprig('sprig--hero-l') ?><?= $sprig('sprig--hero-r') ?>
       <div class="ring" aria-hidden="true"></div>
       <div class="avatar<?= !empty($img['portrait']['custom']) ? ' avatar--custom' : '' ?>">
         <?= picture($img['portrait']['src'], $img['portrait']['alt'], !empty($img['portrait']['custom']) ? 'width="900" height="900" fetchpriority="high"' : 'width="693" height="1024" fetchpriority="high"') ?>
@@ -262,7 +252,6 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 <section class="section" id="o-mnie">
   <div class="container about">
     <div class="about__head reveal">
-      <?= $sprig('sprig--about') ?>
       <p class="eyebrow eyebrow--green"><?= e($c['about']['eyebrow']) ?></p>
       <h2 class="one-line"><?= t($c['about']['title']) ?></h2>
       <div class="about__media">
@@ -361,9 +350,8 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 <?php endif; ?>
 
 <!-- ============ CENNIK ============ -->
-<section class="section section--sprig" id="cennik">
+<section class="section" id="cennik">
   <div class="container">
-    <?= $sprig('sprig--corner') ?>
     <div class="section__head reveal">
       <p class="eyebrow eyebrow--red"><?= e($c['pricing']['eyebrow']) ?></p>
       <h2><?= t($c['pricing']['title']) ?></h2>
@@ -484,9 +472,8 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 </section>
 
 <!-- ============ GABINET ============ -->
-<section class="section section--sprig" id="gabinet">
+<section class="section" id="gabinet">
   <div class="container office">
-    <?= $sprig('sprig--corner sprig--flip') ?>
     <div class="office__text reveal">
       <p class="eyebrow eyebrow--green"><?= e($c['office']['eyebrow']) ?></p>
       <h2><?= t($c['office']['title']) ?></h2>
@@ -577,7 +564,6 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 
 <!-- ============ STOPKA ============ -->
 <footer class="footer">
-  <div class="treeline" aria-hidden="true"><?= (string)@file_get_contents(__DIR__ . '/inc/treeline.svg') ?></div>
   <div class="container footer__inner">
     <div class="footer__brand">
       <a href="#top" class="footer__logo" aria-label="<?= e($k['name']) ?> – do góry strony">
