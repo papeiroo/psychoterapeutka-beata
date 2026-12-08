@@ -90,8 +90,27 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 }
 .btn svg { width: 18px; height: 18px; }
 .btn:hover { transform: translateY(-2px); }
-.btn--red { background: var(--red); color: #fff; box-shadow: 0 12px 28px -14px var(--red); }
-.btn--red:hover { background: var(--red-deep); }
+/* „Umów wizytę”: błyszczący gradient, przesuwający się połysk i delikatna pulsująca poświata */
+.btn--red {
+  position: relative; overflow: hidden; isolation: isolate; color: #fff;
+  background: linear-gradient(120deg, #d0877c 0%, var(--red) 35%, #a3554d 65%, #c97b70 100%);
+  background-size: 220% 100%; background-position: 0% 50%;
+  box-shadow: 0 12px 28px -14px var(--red), inset 0 1px 0 rgba(255, 255, 255, .35);
+  animation: cta-flow 6s ease-in-out infinite, cta-glow 3.2s ease-in-out infinite;
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+.btn--red::after {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -60%; width: 45%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, .55) 50%, transparent 100%);
+  transform: skewX(-20deg); animation: cta-shine 3.8s ease-in-out infinite; pointer-events: none;
+}
+.btn--red:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -14px var(--red), 0 0 0 4px rgba(181, 103, 95, .15), inset 0 1px 0 rgba(255, 255, 255, .4); animation-duration: 3s, 3.2s; }
+.btn--red:active { transform: translateY(1px); }
+@keyframes cta-flow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes cta-shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+@keyframes cta-glow { 0%, 100% { box-shadow: 0 12px 28px -14px var(--red), 0 0 0 0 rgba(181, 103, 95, 0), inset 0 1px 0 rgba(255, 255, 255, .35); }
+  50% { box-shadow: 0 14px 30px -12px var(--red), 0 0 0 6px rgba(181, 103, 95, .12), inset 0 1px 0 rgba(255, 255, 255, .35); } }
+@media (prefers-reduced-motion: reduce) { .btn--red, .btn--red::after { animation: none; } .btn--red::after { display: none; } }
 .btn--ghost { border-color: var(--blue); color: var(--blue-deep); background: transparent; }
 .btn--ghost:hover { background: var(--blue-soft); }
 .btn--light { background: rgba(255,255,255,.92); color: var(--ink); }
