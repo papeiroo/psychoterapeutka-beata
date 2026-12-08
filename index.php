@@ -714,6 +714,7 @@ $secbg = function (string $key) use ($img): string {
   </div>
 </footer>
 
+<a href="#top" class="to-top" id="to-top" aria-label="Wróć na górę strony" title="Do góry"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
 <script src="js/main.js?v=<?= (int)@filemtime(__DIR__ . '/js/main.js') ?>" defer></script>
 <?php require __DIR__ . '/inc/cookie-banner.php'; ?>
 </body>

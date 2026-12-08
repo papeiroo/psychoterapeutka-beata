@@ -9,8 +9,8 @@
   const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const save = (v) => { try { localStorage.setItem(KEY, v); } catch (e) { /* tryb prywatny – wybór tylko na tę wizytę */ } };
   const autoload = () => document.querySelectorAll("[data-consent-autoload]").forEach((b) => { if (b.isConnected) b.click(); });
-  const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add("is-open")); };
-  const hide = () => { box.classList.remove("is-open"); setTimeout(() => { box.hidden = true; }, 300); };
+  const show = () => { box.hidden = false; document.documentElement.classList.add("cookies-open"); requestAnimationFrame(() => box.classList.add("is-open")); };
+  const hide = () => { box.classList.remove("is-open"); document.documentElement.classList.remove("cookies-open"); setTimeout(() => { box.hidden = true; }, 300); };
 
   box.addEventListener("click", (e) => {
     const b = e.target.closest("[data-cookies]");

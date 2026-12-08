@@ -1134,3 +1134,18 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 .footer__legal { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
 .footer__legal button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .footer__legal a, .footer__legal button { color: inherit; }
+
+/* Pływający zielony przycisk „Do góry” */
+.to-top { position: fixed; z-index: 80; right: 24px; bottom: 24px; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; text-decoration: none;
+  background: linear-gradient(150deg, var(--leaf) 0%, var(--green) 45%, var(--green-deep) 100%);
+  box-shadow: 0 14px 30px -12px rgba(44, 74, 52, .65), inset 0 1px 0 rgba(255, 255, 255, .35);
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.9);
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s, box-shadow .3s; }
+.to-top.is-on { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -12px rgba(44, 74, 52, .75), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.to-top:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; }
+.to-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cookies-open .to-top { opacity: 0; visibility: hidden; }
+@media (max-width: 640px) { .to-top { right: 16px; bottom: 16px; width: 46px; height: 46px; } }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: opacity .2s, visibility .2s; } }

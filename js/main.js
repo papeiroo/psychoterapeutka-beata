@@ -588,3 +588,24 @@
   addEventListener("resize", update);
   update();
 })();
+
+
+/* ===== Pływający przycisk „Do góry” (pojawia się po przewinięciu) ===== */
+(() => {
+  "use strict";
+  const b = document.getElementById("to-top");
+  if (!b) return;
+  let on = false;
+  const check = () => {
+    const show = scrollY > innerHeight * 0.8;
+    if (show !== on) { on = show; b.classList.toggle("is-on", show); }
+  };
+  addEventListener("scroll", check, { passive: true });
+  check();
+  b.addEventListener("click", (e) => {
+    e.preventDefault();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    document.querySelector(".brand")?.focus({ preventScroll: true });
+  });
+})();
