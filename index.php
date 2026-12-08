@@ -450,7 +450,6 @@ $secbg = function (string $key) use ($img): string {
       <div class="booking__alt">
         <p class="booking__alt-title">Wolisz porozmawiać?</p>
         <a class="booking__alt-link" href="<?= e($tel) ?>"><span class="info__icon info__icon--soft" aria-hidden="true"><?= $phoneSvg ?></span><span><small>Zadzwoń</small><?= e($k['phone']) ?></span></a>
-        <a class="booking__alt-link" href="<?= !empty($c['contactsec']['show']) ? '#kontakt' : 'mailto:' . e($k['email']) ?>"><span class="info__icon info__icon--soft" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/></svg></span><span><small>Napisz</small><?= e($k['email']) ?></span></a>
       </div>
     </div>
 
