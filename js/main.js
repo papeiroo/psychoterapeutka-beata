@@ -482,7 +482,7 @@
     if (img) {
       const r = img.parentElement.getBoundingClientRect();
       const p = clamp((vh - r.top) / (vh + r.height));
-      img.style.setProperty("--zs", (1.18 - 0.16 * p).toFixed(3));
+      img.style.setProperty("--zs", (1.24 - 0.12 * p).toFixed(3));
       img.style.setProperty("--zy", ((0.5 - p) * 24).toFixed(1) + "px");
     }
     /* 7. cennik: obrót 3D i wjazd z dołu, potem wysuwa się pasek płatności */

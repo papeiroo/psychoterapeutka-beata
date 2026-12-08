@@ -893,7 +893,7 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
   .fx .cards .card { position: sticky; top: calc(var(--header-h) + 14px + var(--i, 0) * 12px); box-shadow: 0 -10px 30px -18px rgba(44, 58, 67, .35); }
 }
 /* 5. Kontrakt: zdjęcie gabinetu z głębią (przybliżenie i przesunięcie ustawia skrypt) */
-.fx .contract__img img { transform: scale(var(--zs, 1.18)) translateY(var(--zy, 0px)); transition: transform .15s linear; will-change: transform; }
+.fx .contract__img img { transform: scale(var(--zs, 1.24)) translateY(var(--zy, 0px)); transition: transform .15s linear; will-change: transform; }
 .fx .accordion details { opacity: 0; transform: translateY(26px); transition: opacity .6s var(--ease), transform .6s var(--ease), box-shadow .3s; }
 .fx .accordion details.is-in { opacity: 1; transform: none; }
 /* 6. Gabinet: pinezka spada na miejsce i pulsuje */
