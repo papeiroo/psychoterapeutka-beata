@@ -1063,3 +1063,21 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
   .about__img picture, .about__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .about__body .quote { margin-bottom: 0; }
 }
+
+/* Menu górne: rozwijane listy w stylu szklanych kafelków z „Moje metody” (bez białego tła) */
+@media (min-width: 921px) {
+  /* rozmycie nagłówka przeniesione na warstwę pod spodem – inaczej rozmycie listy nie działa (zagnieżdżony backdrop-filter) */
+  .header.is-scrolled { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .header::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s;
+    background: rgba(250, 248, 244, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .header.is-scrolled::before { opacity: 1; }
+  .sub {
+    padding: 12px; border-radius: var(--radius);
+    background: linear-gradient(155deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34));
+    -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+    border: 1px solid rgba(255, 255, 255, .7);
+    box-shadow: 0 24px 50px -34px rgba(36, 66, 44, .55), inset 0 1px 0 rgba(255, 255, 255, .85);
+  }
+  .nav .sub a { border-radius: 12px; color: #3f4d55; transition: background .25s, color .25s, transform .25s var(--ease); }
+  .nav .sub a:hover, .nav .sub a:focus-visible { background: rgba(255, 255, 255, .7); color: var(--green-deep); transform: translateX(3px); box-shadow: inset 0 1px 0 #fff; }
+}
