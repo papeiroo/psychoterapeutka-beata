@@ -283,7 +283,10 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .welcome__text p:last-child { margin-bottom: 0; }
 
 /* ---------- sekcje ---------- */
-.section { padding: 110px 0; }
+.section { --pad: 110px; padding: var(--pad) 0; }
+/* Przejście z menu: nadtytuł sekcji ląduje tuż pod nagłówkiem (bez pustego odstępu sekcji) */
+.section[id] { --land: 20px; scroll-margin-top: calc(var(--land) - var(--pad)); }
+[id].card, [id].price-group, .payment[id], details[id] { scroll-margin-top: 24px; }
 .section--tint { position: relative; background: var(--bg-tint); }
 /* falujące brzegi zielonych sekcji: łagodne wzgórza zamiast prostej krawędzi */
 .section--tint::before, .section--tint::after {
@@ -588,7 +591,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  .section { padding: 80px 0; }
+  .section { --pad: 80px; }
+  .section[id] { --land: 28px; }
   .cards, .methods, .pricing, .form__grid { grid-template-columns: 1fr; }
   .card, .price-group, .payment, .form { padding: 30px 24px; }
   .hero__facts { grid-template-columns: 1fr; }
