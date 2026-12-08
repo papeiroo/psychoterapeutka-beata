@@ -490,6 +490,15 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .info__icon--blue { background: var(--blue-soft); color: var(--blue-deep); }
 .info__icon--green { background: var(--green-soft); color: var(--green-deep); }
 .info__icon--red { background: var(--red-soft); color: var(--red-deep); }
+/* Gabinet: spokojne, nowoczesne ikony – cienka linia w jednym kolorze, jasny kafelek ze szklistym połyskiem */
+.info__icon--soft {
+  width: 50px; height: 50px; border-radius: 16px; color: var(--green-deep);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(240, 245, 237, .9));
+  border: 1px solid #e1e8dc; box-shadow: 0 10px 22px -16px rgba(44, 74, 52, .45), inset 0 1px 0 #fff;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), color .3s;
+}
+.info__icon--soft svg { width: 23px; height: 23px; stroke-width: 1.4; }
+.info li:hover .info__icon--soft { transform: translateY(-2px); color: var(--green); box-shadow: 0 14px 26px -16px rgba(44, 74, 52, .55), inset 0 1px 0 #fff; }
 .office__map { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4/3; background: var(--blue-soft); }
 .office__map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(.55) sepia(.12); }
 

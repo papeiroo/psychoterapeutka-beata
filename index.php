@@ -28,9 +28,12 @@ $methodIcons = [
     '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',
 ];
 $officeIcons = [
-    '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
-    '<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M6 11h12"/>',
-    '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    /* pinezka lokalizacji */
+    '<path d="M12 21.25c-.4 0-7.25-5.9-7.25-11.25a7.25 7.25 0 0 1 14.5 0c0 5.35-6.85 11.25-7.25 11.25z"/><circle cx="12" cy="10" r="2.6"/>',
+    /* metro: przód wagonu */
+    '<rect x="5.5" y="3" width="13" height="14" rx="4"/><path d="M5.5 10.5h13"/><path d="M9.5 6h5"/><circle cx="9" cy="13.75" r=".9"/><circle cx="15" cy="13.75" r=".9"/><path d="M8.5 21l1.6-4M15.5 21l-1.6-4"/>',
+    /* sesja online: kamera wideo */
+    '<rect x="3" y="6.5" width="12.5" height="11" rx="3"/><path d="M15.5 10.5l4.6-2.7a.6.6 0 0 1 .9.5v7.4a.6.6 0 0 1-.9.5l-4.6-2.7z"/>',
 ];
 $phoneSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
 
@@ -495,7 +498,7 @@ $secbg = function (string $key) use ($img): string {
       <ul class="info">
         <?php foreach ($c['office']['items'] as $i => $it): ?>
         <li>
-          <span class="info__icon info__icon--<?= $colors3[$i % 3] ?>" aria-hidden="true"><svg viewBox="0 0 24 24"><?= $officeIcons[$i % 3] ?></svg></span>
+          <span class="info__icon info__icon--soft" aria-hidden="true"><svg viewBox="0 0 24 24"><?= $officeIcons[$i % 3] ?></svg></span>
           <div><strong><?= e($it['title']) ?></strong><span><?= e($it['text']) ?></span></div>
         </li>
         <?php endforeach; ?>
