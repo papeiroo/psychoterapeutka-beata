@@ -1103,3 +1103,7 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
   .accordion__col details:not([open]) > summary { flex: 1 1 auto; display: flex; align-items: center; }
   .accordion__col details[open] > p { flex: 1 1 auto; }
 }
+
+/* Hero na pełną wysokość ekranu: zdjęcie z drzewami pojawia się dopiero po przewinięciu */
+.hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
+.hero > .container { width: min(1160px, 100% - 48px); }
