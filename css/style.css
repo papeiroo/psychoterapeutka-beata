@@ -304,7 +304,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .sec-photo__img { position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(18px) saturate(1.05); transform: scale(1.06); }
 .sec-photo::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, var(--bg) 0%, rgba(250, 248, 244, .66) 16%, rgba(250, 248, 244, .6) 50%, rgba(250, 248, 244, .66) 84%, var(--bg) 100%); }
-.reviews .sec-photo::after, #kontrakt .sec-photo::after { background: linear-gradient(180deg, var(--bg) 0%, rgba(250, 248, 244, .74) 18%, rgba(250, 248, 244, .7) 50%, rgba(250, 248, 244, .74) 82%, var(--bg) 100%); }
+.reviews .sec-photo::after { background: linear-gradient(180deg, var(--bg) 0%, rgba(250, 248, 244, .74) 18%, rgba(250, 248, 244, .7) 50%, rgba(250, 248, 244, .74) 82%, var(--bg) 100%); }
 
 .section__head { text-align: center; max-width: 640px; margin: 0 auto 60px; }
 .section__head .eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }
