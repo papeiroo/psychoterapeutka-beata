@@ -656,3 +656,20 @@ window.ppSet = (el, name, val) => { if (el["_pp" + name] !== val) { el["_pp" + n
     document.querySelector(".brand")?.focus({ preventScroll: true });
   });
 })();
+
+/* Logo w stopce zachowuje się jak logo w nagłówku: ta sama budowa, rysowanie kółek (gdy stopka wjedzie na ekran) i efekt po najechaniu */
+(() => {
+  "use strict";
+  const src = document.querySelector(".header .brand");
+  const dst = document.querySelector(".footer__logo");
+  if (!src || !dst || window.self !== window.top) return; /* w trybie edycji (ramka) zostaje oryginał */
+  dst.innerHTML = src.innerHTML;
+  dst.classList.add("brand", "brand--footer");
+  if (!("IntersectionObserver" in window)) { dst.classList.add("is-in"); return; }
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    dst.classList.add("is-in");
+  }, { threshold: 0.6 });
+  io.observe(dst);
+})();

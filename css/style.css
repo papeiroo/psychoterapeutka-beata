@@ -161,7 +161,12 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   .header.is-scrolled .brand__name { font-size: 1.15rem; }
   .header.is-scrolled .brand__role { max-height: 0; opacity: 0; letter-spacing: .4em; }
 }
-.footer__logo .mark__lens { opacity: .25; }
+.footer__logo:not(.brand) .mark__lens { opacity: .25; }
+/* Logo w stopce = kopia logo z nagłówka (js/main.js): to samo rysowanie kółek i ten sam efekt po najechaniu;
+   kółka rysują się dopiero, gdy stopka pojawi się na ekranie */
+.brand--footer { margin-bottom: 14px; text-align: left; }
+.brand--footer .brand__mark .mark__a, .brand--footer .brand__mark .mark__b, .brand--footer .brand__mark .mark__lens { animation-play-state: paused; }
+.brand--footer.is-in .brand__mark .mark__a, .brand--footer.is-in .brand__mark .mark__b, .brand--footer.is-in .brand__mark .mark__lens { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) {
   .brand__mark .mark__a, .brand__mark .mark__b, .brand__mark .mark__lens { animation: none; }
   .brand__mark circle, .mark__lens { transition: none; }
