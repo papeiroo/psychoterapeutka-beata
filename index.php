@@ -446,13 +446,15 @@ $secbg = function (string $key) use ($img): string {
       <p class="eyebrow eyebrow--red"><?= e($c['booking']['eyebrow']) ?></p>
       <h2 id="umow-h"><?= e($c['booking']['title']) ?></h2>
       <p><?= t($c['booking']['text']) ?></p>
-      <ol class="steps">
-        <?php foreach ($c['booking']['steps'] as $s): ?><li><strong><?= e($s['title']) ?></strong><span><?= e($s['text']) ?></span></li>
-        <?php endforeach; ?>
-      </ol>
-      <div class="booking__alt">
-        <p class="booking__alt-title"><?= e($tx('booking', 'alt_title', 'Wolisz porozmawiać?')) ?></p>
-        <a class="booking__alt-link" href="<?= e($tel) ?>"><span class="info__icon info__icon--soft" aria-hidden="true"><?= $phoneSvg ?></span><span><small><?= e($tx('booking', 'alt_label', 'Zadzwoń')) ?></small><?= e($k['phone']) ?></span></a>
+      <div class="booking__row">
+        <ol class="steps">
+          <?php foreach ($c['booking']['steps'] as $s): ?><li><strong><?= e($s['title']) ?></strong><span><?= e($s['text']) ?></span></li>
+          <?php endforeach; ?>
+        </ol>
+        <div class="booking__alt">
+          <p class="booking__alt-title"><?= e($tx('booking', 'alt_title', 'Wolisz porozmawiać?')) ?></p>
+          <a class="booking__alt-link" href="<?= e($tel) ?>"><span class="info__icon info__icon--soft" aria-hidden="true"><?= $phoneSvg ?></span><span><small><?= e($tx('booking', 'alt_label', 'Zadzwoń')) ?></small><?= e($k['phone']) ?></span></a>
+        </div>
       </div>
     </div>
 

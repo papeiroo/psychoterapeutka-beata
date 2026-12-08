@@ -1169,3 +1169,8 @@ body:has(#to-top) .footer__bottom > a.footer__top[href="#top"] { display: none; 
 
 /* „Wolisz porozmawiać?”: kafelek tylko z telefonem – dopasowany do treści, bez pustego pola */
 .booking__alt { display: inline-grid; grid-template-columns: auto; width: auto; max-width: 100%; }
+
+/* Umów wizytę: kafelek „Wolisz porozmawiać?” obok kroków 1–2–3 (w pustym miejscu po prawej) */
+.booking__row { display: flex; align-items: center; gap: 20px 36px; flex-wrap: wrap; margin: 26px 0 0; }
+.booking__row .steps { margin: 0; flex: 0 1 auto; }
+.booking__row .booking__alt { margin-top: 0; flex: 0 0 auto; }
