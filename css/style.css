@@ -1045,3 +1045,7 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 .info__route { margin-left: auto; flex: none; padding: 10px 20px; font-size: .9rem; white-space: nowrap; }
 .office__text .hours { margin-bottom: 0; }
 @media (max-width: 640px) { .info__route { padding: 9px 14px; font-size: .82rem; } }
+
+/* O mnie: „Prywatnie…” pod osią wykształcenia, cytat na końcu tekstu */
+.about__media .private { margin: 24px 0 0; }
+.about__body .quote:last-child { margin-bottom: 0; }
