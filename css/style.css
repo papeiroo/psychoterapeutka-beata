@@ -1081,3 +1081,16 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
   .nav .sub a { border-radius: 12px; color: #3f4d55; transition: background .25s, color .25s, transform .25s var(--ease); }
   .nav .sub a:hover, .nav .sub a:focus-visible { background: rgba(255, 255, 255, .7); color: var(--green-deep); transform: translateX(3px); box-shadow: inset 0 1px 0 #fff; }
 }
+
+/* Nagłówek przy pomniejszonym oknie: medal tuż przy logo, pozycje menu w jednej linii */
+@media (min-width: 921px) {
+  .nav a:not(.btn), .nav .btn { white-space: nowrap; }
+  .award { margin-left: -10px; }
+}
+@media (min-width: 921px) and (max-width: 1180px) {
+  .header__inner { gap: 16px; }
+  .award { margin-left: -6px; }
+  .nav { gap: 16px; }
+  .nav a:not(.btn) { font-size: .9rem; }
+  .nav .btn { padding: 12px 20px; font-size: .9rem; }
+}
