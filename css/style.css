@@ -1027,9 +1027,9 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 
 /* W czym mogę pomóc: kafelki w kolorze przycisku „Umów wizytę” (terakota) */
 .card--red { border-color: #ecd3ce; }
-.card--red::before { background: var(--green); }
-.card--red .card__meta { background: var(--red-soft); color: var(--red-deep); }
-.card--red .tags li { border-color: #e6c4be; background: var(--red-soft); color: var(--red-deep); }
+.card--red::before { background: linear-gradient(120deg, #d0877c 0%, var(--red) 50%, #a3554d 100%); }
+.card--red .card__meta { background: var(--green-soft); color: var(--green-deep); }
+.card--red .tags li { border-color: #c9dfc3; background: var(--green-soft); color: var(--green-deep); }
 
 /* Stopka: ramka „Potrzebujesz pilnej pomocy?” bez białego tła – delikatna terakota wtopiona w zieloną stopkę */
 .footer__help {
