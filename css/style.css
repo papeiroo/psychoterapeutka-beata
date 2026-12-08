@@ -1150,11 +1150,18 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 @media (max-width: 640px) { .to-top { right: 16px; bottom: 16px; width: 46px; height: 46px; } }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: opacity .2s, visibility .2s; } }
 
-/* Stopka przy węższym oknie: 2 kolumny zamiast ściśniętych 4, linki menu w jednej linii */
-@media (max-width: 1180px) and (min-width: 641px) {
-  .footer__inner { grid-template-columns: 1fr 1fr; gap: 36px 48px; }
+/* Stopka na komputerze zawsze w 4 kolumnach (jak na dużym ekranie); przy węższym oknie tylko mniejsze odstępy i czcionka */
+@media (max-width: 1180px) and (min-width: 921px) {
+  .footer__inner { grid-template-columns: auto auto auto minmax(200px, 240px); justify-content: space-between; gap: 28px; }
+  .footer { font-size: .85rem; }
+  .footer__list--2 { gap: 8px 16px; }
+  .footer__help { padding: 14px 16px; }
 }
 .footer__list--2 a, .footer__list a[href^="tel"], .footer__list a[href^="mailto"] { white-space: nowrap; }
 
 /* Na stronie z pływającym przyciskiem link „Do góry” w stopce jest zbędny (i był przez niego zasłonięty) */
 body:has(#to-top) .footer__bottom > a.footer__top[href="#top"] { display: none; }
+
+/* Stopka: podpis wykonawcy strony */
+.footer__credit { color: var(--green-deep); font-weight: 500; text-decoration: none; }
+.footer__credit:hover, .footer__credit:focus-visible { text-decoration: underline; text-underline-offset: 3px; }

@@ -40,7 +40,7 @@ $v = fn(string $f) => (int)@filemtime(__DIR__ . '/' . $f);
 </main>
 <footer class="footer">
   <div class="container footer__bottom footer__bottom--solo">
-    <p>© <?= date('Y') ?> <?= e($k['name']) ?> · <?= e($k['business']) ?></p>
+    <p>© <?= date('Y') ?> <?= e($k['name']) ?> · <?= e($k['business']) ?> · Zrealizował <a class="footer__credit" href="https://www.patryklab.pl" target="_blank" rel="noopener">PatrykLab</a></p>
     <p class="footer__legal"><a class="footer__top" href="polityka-prywatnosci.php">Polityka prywatności</a><a class="footer__top" href="regulamin.php">Regulamin</a><button type="button" class="footer__top" data-cookies-open>Ustawienia cookies</button></p>
     <a href="#top" class="footer__top">Do góry <span aria-hidden="true">↑</span></a>
   </div>
