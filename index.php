@@ -310,7 +310,7 @@ $secbg = function (string $key) use ($img): string {
       <?= $c['about']['html'] ?>
       <?= $c['about']['html2'] ?>
       <?php if ($c['about']['private'] !== ''): ?><p class="private"><?= t($c['about']['private']) ?></p><?php endif; ?>
-      <?php if ($c['about']['quote'] !== ''): ?><blockquote class="quote"><?= t($c['about']['quote']) ?></blockquote><p class="quote__sign">Beata Pająk</p><?php endif; ?>
+      <?php if ($c['about']['quote'] !== ''): ?><blockquote class="quote"><?= t($c['about']['quote']) ?></blockquote><?php endif; ?>
     </div>
   </div>
 </section>
