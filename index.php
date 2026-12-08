@@ -260,7 +260,7 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
           <?= picture($img['about']['src'], $img['about']['alt'], 'loading="lazy" decoding="async"') ?>
         </figure>
         <ul class="timeline">
-          <?php foreach ($c['about']['timeline'] as $i => $it): ?><li><span class="dot dot--<?= $colors3[$i % 3] ?>"></span><div><strong><?= e($it['title']) ?></strong><small><?= e($it['text']) ?></small></div></li>
+          <?php foreach ($c['about']['timeline'] as $i => $it): ?><li><span class="dot dot--<?= $colors3[$i % 3] ?>"></span><svg class="tl-leaf tl-leaf--<?= $colors3[$i % 3] ?><?= $i % 2 ? ' tl-leaf--alt' : '' ?>" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="tl-leaf__blade" d="M3 29C3 17 10 6 29 3C28 18 19 28 3 29Z"/><path class="tl-leaf__fill" d="M3 29C3 17 10 6 29 3C28 18 19 28 3 29Z"/><path class="tl-leaf__rib" d="M3 29C11 21 18 13 25 7"/></svg><div><strong><?= e($it['title']) ?></strong><small><?= e($it['text']) ?></small></div></li>
           <?php endforeach; ?>
         </ul>
       </div>

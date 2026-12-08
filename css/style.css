@@ -323,20 +323,26 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .timeline--grow { position: relative; border-left: 0; --fill: 0px; --trunk: 0px; }
 .timeline--grow::before, .timeline--grow::after { content: ""; position: absolute; left: -1px; top: 13px; width: 2px; border-radius: 2px; }
 .timeline--grow::before { height: var(--trunk); background: var(--line); }
-.timeline--grow::after { height: var(--fill); background: linear-gradient(180deg, var(--blue), var(--green) 55%, var(--red)) 0 0 / 2px var(--trunk) no-repeat; transition: height .25s linear; box-shadow: 0 0 10px rgba(122, 168, 128, .45); }
-.timeline--grow li { padding-left: 34px; }
-.timeline--grow li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 20px; height: 2px; border-radius: 2px; background: var(--leaf); transform-origin: 0 50%; transform: scaleX(0); transition: transform .5s var(--ease) .1s; }
-.timeline--grow .dot { z-index: 1; left: -6px; transform: scale(.7); background: #fff; box-shadow: inset 0 0 0 2px #d6dcd2; transition: transform .45s var(--ease), background .3s, box-shadow .3s; }
+.timeline--grow::after { height: var(--fill); background: linear-gradient(180deg, var(--leaf), var(--green) 50%, var(--green-deep)) 0 0 / 2px var(--trunk) no-repeat; transition: height .25s linear; box-shadow: 0 0 10px rgba(122, 168, 128, .45); }
+.timeline--grow li { padding-left: 40px; }
+.timeline .tl-leaf { display: none; }
+/* liść zamiast kropki: pąk → rozwinięty liść w kolorze punktu */
+.timeline--grow .dot { display: none; }
+.timeline--grow .tl-leaf { display: block; position: absolute; left: 0; top: -9px; width: 30px; height: 30px; overflow: visible; z-index: 1;
+  transform-origin: 2px 28px; transform: scale(.28) rotate(-35deg); transition: transform .7s cubic-bezier(.34, 1.4, .5, 1); }
+.timeline--grow .tl-leaf--alt { transform: scale(.28) rotate(-35deg); }
+.tl-leaf__blade { fill: #eef2ea; stroke: #b9c9b4; stroke-width: 1.2; }
+.tl-leaf__fill { fill: var(--green); stroke: none; transform-box: view-box; transform-origin: 3px 29px; transform: scale(0); transition: transform .9s var(--ease) .25s; }
+.tl-leaf__rib { fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 1.3; stroke-linecap: round; opacity: 0; transition: opacity .4s .9s; }
 .timeline--grow li > div { opacity: .4; transform: translateX(-8px); transition: opacity .5s var(--ease) .15s, transform .5s var(--ease) .15s; }
-.timeline--grow li.is-on::before { transform: scaleX(1); }
-.timeline--grow li.is-on .dot { transform: scale(1.15); box-shadow: 0 0 0 4px rgba(255, 255, 255, .9), 0 0 0 5px var(--line); animation: bud .8s var(--ease); }
-.timeline--grow li.is-on .dot--blue { background: var(--blue); }
-.timeline--grow li.is-on .dot--green { background: var(--green); }
-.timeline--grow li.is-on .dot--red { background: var(--red); }
+.timeline--grow li.is-on .tl-leaf { transform: scale(1) rotate(0deg); }
+.timeline--grow li.is-on .tl-leaf--alt { transform: scale(.92) rotate(-8deg); }
+.timeline--grow li.is-on .tl-leaf__rib { opacity: 1; }
+.timeline--grow li.is-on .tl-leaf__fill { transform: scale(1); }
+.timeline--grow li.is-on .tl-leaf__blade { stroke: var(--green); }
 .timeline--grow li.is-on > div { opacity: 1; transform: none; }
-@keyframes bud { 0% { transform: scale(.7); } 55% { transform: scale(1.5); } 100% { transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) {
-  .timeline--grow li::before, .timeline--grow .dot, .timeline--grow li > div { transition: none; animation: none; }
+  .timeline--grow .tl-leaf, .timeline--grow .tl-leaf__fill, .timeline--grow li > div { transition: none; }
 }
 .timeline strong { display: block; color: var(--ink); font-weight: 500; }
 .timeline small { color: var(--muted); font-size: .88rem; }
