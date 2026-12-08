@@ -232,6 +232,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 /* O mnie */
 .about { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: start; }
 .about__head { position: static; }
+/* pierwszy akapit „O mnie” zaczyna się na wysokości nagłówka „Ciepło, życzliwość…” (nadtytuł 30px + 14px odstępu, środek linii nagłówka) */
+@media (min-width: 921px) { .about__body { padding-top: calc(44px + (1.2 * clamp(1.8rem, 3vw, 2.5rem) - 1.75 * 17px) / 2); } }
 .about__media .timeline { margin: 40px 0 0; }
 .about__img { margin: 36px 0 0; border-radius: 200px 200px var(--radius) var(--radius); overflow: hidden; aspect-ratio: 4/5; box-shadow: var(--shadow); }
 .about__img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.75); }
