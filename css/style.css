@@ -574,7 +574,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .form button[disabled] { opacity: .6; cursor: wait; }
 
 /* Stopka */
-.footer { position: relative; background: linear-gradient(180deg, #f1f4ee 0%, #e6eee2 100%); color: var(--text); padding: 80px 0 28px; font-size: .93rem; line-height: 1.7; border-top: 1px solid #dbe5d5; }
+.footer { position: relative; background: linear-gradient(180deg, #f1f4ee 0%, #e6eee2 100%); color: var(--text); padding: 48px 0 14px; font-size: .93rem; line-height: 1.7; border-top: 1px solid #dbe5d5; }
 .footer__inner { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.05fr; gap: 48px; align-items: start; }
 .footer p { margin: 0 0 12px; }
 .footer a { color: var(--ink); text-decoration: none; transition: color .2s; }
@@ -597,7 +597,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .footer__help p:last-child { margin-bottom: 0; }
 .footer__help .footer__big { display: inline-block; margin-top: 2px; line-height: 1.2; font-size: 1.2rem; }
 .footer__big { font-family: var(--f-display); font-size: 1.3rem; color: var(--ink) !important; font-weight: 500; }
-.footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #d3ddcd; margin-top: 56px; padding-top: 24px; font-size: .83rem; color: var(--muted); }
+.footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #d3ddcd; margin-top: 30px; padding-top: 12px; font-size: .83rem; color: var(--muted); }
 .footer__bottom p { margin: 0; }
 .footer__top { color: var(--text) !important; }
 
@@ -711,7 +711,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .stars--big { font-size: 1.6rem; }
 .reviews .btn { margin-top: 10px; }
 @media (max-width: 640px) { .rating { border-radius: 18px; } .reviews__score { flex-direction: column; gap: 6px; text-align: center; } }
-@media (max-width: 640px) { .footer__inner { grid-template-columns: 1fr; gap: 34px; } .footer { padding-top: 56px; } }
+@media (max-width: 640px) { .footer__inner { grid-template-columns: 1fr; gap: 28px; } .footer { padding-top: 40px; } }
 
 /* ---------- umów wizytę (ZnanyLekarz) ---------- */
 .booking__inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 70px); align-items: center; }
