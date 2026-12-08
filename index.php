@@ -555,6 +555,18 @@ $secbg = function (string $key) use ($img): string {
         <?php if (trim($c['office']['hours_note'] ?? '') !== ''): ?><p class="hours__note"><?= t($c['office']['hours_note']) ?></p><?php endif; ?>
       </div>
       <?php endif; ?>
+      <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($c['office']['map_query'])) ?>" target="_blank" rel="noopener">Wyznacz trasę</a>
+    </div>
+    <div class="office__side">
+    <!-- Mapa Google ładuje się dopiero po kliknięciu (RODO: bez zgody nic nie trafia do Google) -->
+    <div class="office__map reveal" id="map" data-src="https://maps.google.com/maps?q=<?= e(rawurlencode($c['office']['map_query'])) ?>&amp;z=15&amp;output=embed" data-title="Mapa – <?= e($c['office']['map_query']) ?>">
+      <div class="map__consent">
+        <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <p class="map__addr"><strong><?= e($k['street']) ?></strong><br><?= e(trim($k['postal'] . ' ' . $k['city'])) ?><?= $k['district'] !== '' ? ', ' . e($k['district']) : '' ?></p>
+        <button class="btn btn--ghost" type="button" id="map-load">Pokaż mapę</button>
+        <p class="map__note">Mapę dostarcza Google. Po kliknięciu załadują się jego treści i pliki cookies. <a href="polityka-prywatnosci.php">Polityka prywatności</a></p>
+      </div>
+    </div>
       <?php $gal = array_values(array_filter([$img['gallery1'] ?? null, $img['gallery2'] ?? null], fn($g) => $g && !empty($g['src']))); if ($gal): ?>
       <div class="gallery">
         <p class="gallery__title"><?= e($c['office']['gallery_title'] ?? 'Zajrzyj do gabinetu') ?></p>
@@ -567,16 +579,6 @@ $secbg = function (string $key) use ($img): string {
         </div>
       </div>
       <?php endif; ?>
-      <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($c['office']['map_query'])) ?>" target="_blank" rel="noopener">Wyznacz trasę</a>
-    </div>
-    <!-- Mapa Google ładuje się dopiero po kliknięciu (RODO: bez zgody nic nie trafia do Google) -->
-    <div class="office__map reveal" id="map" data-src="https://maps.google.com/maps?q=<?= e(rawurlencode($c['office']['map_query'])) ?>&amp;z=15&amp;output=embed" data-title="Mapa – <?= e($c['office']['map_query']) ?>">
-      <div class="map__consent">
-        <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-        <p class="map__addr"><strong><?= e($k['street']) ?></strong><br><?= e(trim($k['postal'] . ' ' . $k['city'])) ?><?= $k['district'] !== '' ? ', ' . e($k['district']) : '' ?></p>
-        <button class="btn btn--ghost" type="button" id="map-load">Pokaż mapę</button>
-        <p class="map__note">Mapę dostarcza Google. Po kliknięciu załadują się jego treści i pliki cookies. <a href="polityka-prywatnosci.php">Polityka prywatności</a></p>
-      </div>
     </div>
   </div>
 </section>

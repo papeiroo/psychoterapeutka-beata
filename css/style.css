@@ -536,7 +536,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .accordion details p { padding: 0 26px 22px; margin: 0; font-size: .97rem; }
 
 /* Gabinet */
-.office { display: grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items: center; }
+.office { display: grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items: start; }
 .info { list-style: none; padding: 0; margin: 28px 0 34px; display: grid; gap: 18px; }
 .info li { display: flex; gap: 16px; align-items: center; }
 .info li div { display: flex; flex-direction: column; line-height: 1.4; }
@@ -1005,3 +1005,10 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 @media (max-width: 1100px) and (min-width: 921px) { .award__text { display: none; } .award { padding: 4px; } }
 @media (max-width: 920px) { .award { margin-left: 4px; padding: 3px; } .award__text { display: none; } .award__medal { width: 34px; height: 34px; } }
 @media (prefers-reduced-motion: reduce) { .award::after { animation: none; display: none; } }
+
+/* Gabinet: mapa wyrównana do góry z treścią po lewej, pod nią zdjęcia gabinetu */
+.office__side { display: grid; gap: 34px; }
+@media (min-width: 921px) { .office__side { padding-top: 6px; } }
+.office__side .gallery { margin: 0; }
+.office__side .gallery__row { justify-content: center; gap: 34px; }
+.office__side .gallery__title { text-align: center; }
