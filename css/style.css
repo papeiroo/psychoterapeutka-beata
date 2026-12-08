@@ -986,3 +986,22 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 .lightbox__close:hover, .lightbox__nav:hover { background: rgba(255, 255, 255, .28); }
 @media (max-width: 640px) { .lightbox__nav { top: auto; bottom: 22px; margin: 0; } .lightbox__nav--prev { left: calc(50% - 64px); } .lightbox__nav--next { right: calc(50% - 64px); } }
 @media (prefers-reduced-motion: reduce) { .lightbox[open], .lightbox__fig img { animation: none; } .poster { transition: none; } }
+
+/* Wyróżnienie „Złota Firma” obok logo: złota odznaka z połyskiem, link do strony konkursu */
+.award { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; margin-left: 6px; padding: 5px 12px 5px 6px; border-radius: 999px; text-decoration: none;
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg, #fff8e1, #f6e3a6 45%, #e9c96a 100%); border: 1px solid #e2c675;
+  box-shadow: 0 8px 18px -12px rgba(150, 110, 20, .6), inset 0 1px 0 rgba(255, 255, 255, .8); transition: transform .3s var(--ease), box-shadow .3s; }
+.award::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -70%; width: 50%; background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .8), transparent);
+  transform: skewX(-20deg); animation: award-shine 5s ease-in-out infinite; }
+@keyframes award-shine { 0%, 70% { left: -70%; } 90%, 100% { left: 130%; } }
+.award:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -12px rgba(150, 110, 20, .7), inset 0 1px 0 #fff; }
+.award__medal { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(145deg, #f9df8f, #c99a2e); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+.award__medal svg { width: 20px; height: 20px; fill: none; stroke: #6b4b0b; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.award__star { fill: #fff5cf; }
+.award__text { display: flex; flex-direction: column; line-height: 1.05; font-size: .82rem; font-weight: 700; color: #6b4b0b; white-space: nowrap; }
+.award__text small { font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8a6a1e; }
+.header.is-scrolled .award { transform: scale(.92); }
+@media (max-width: 1100px) and (min-width: 921px) { .award__text { display: none; } .award { padding: 4px; } }
+@media (max-width: 920px) { .award { margin-left: 4px; padding: 3px; } .award__text { display: none; } .award__medal { width: 34px; height: 34px; } }
+@media (prefers-reduced-motion: reduce) { .award::after { animation: none; display: none; } }

@@ -108,6 +108,7 @@ foreach ($hours as $h) {
     if ($ds) $ldHours[] = ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array_map(fn($d) => $ldDays[$d], $ds), 'opens' => str_pad(trim($h['from']), 5, '0', STR_PAD_LEFT), 'closes' => str_pad(trim($h['to']), 5, '0', STR_PAD_LEFT)];
 }
 if ($ldHours) $ld['openingHoursSpecification'] = $ldHours;
+if (trim($k['award_label'] ?? '') !== '') $ld['award'] = 'Laureat konkursu ' . $k['award_label'];
 /** Rozmyte zdjęcie natury w tle sekcji (miejsce z panelu). */
 $secbg = function (string $key) use ($img): string {
     $src = $img[$key]['src'] ?? ''; if ($src === '') return '';
@@ -166,6 +167,12 @@ $secbg = function (string $key) use ($img): string {
         <span class="brand__role">psychoterapia</span>
       </span>
     </a>
+    <?php if (trim($k['award_label'] ?? '') !== '' && trim($k['award_url'] ?? '') !== ''): ?>
+    <a class="award" href="<?= e($k['award_url']) ?>" target="_blank" rel="noopener" title="Laureat konkursu <?= e($k['award_label']) ?> – zobacz wyróżnienie">
+      <span class="award__medal" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="award__ribbon" d="M8 2.5l2.4 6.2M16 2.5l-2.4 6.2"/><circle cx="12" cy="14.5" r="6.5"/><path class="award__star" d="M12 10.6l1.15 2.35 2.6.38-1.88 1.83.44 2.58L12 16.52l-2.31 1.22.44-2.58-1.88-1.83 2.6-.38z"/></svg></span>
+      <span class="award__text"><small>Laureat</small><?= e($k['award_label']) ?></span>
+    </a>
+    <?php endif; ?>
 
     <nav class="nav" id="nav" aria-label="Menu główne">
       <div class="nav__item">

@@ -26,6 +26,8 @@ function admin_schema(): array {
                 f('contact.postal', 'text', 'Kod pocztowy', ['max' => 10]),
                 f('contact.city', 'text', 'Miasto', ['max' => 60]),
                 f('contact.district', 'text', 'Dzielnica', ['max' => 60]),
+                f('contact.award_label', 'text', 'Wyróżnienie przy logo (np. Złota Firma 2026)', ['max' => 40, 'help' => 'Puste = bez odznaki przy logo.']),
+                f('contact.award_url', 'text', 'Link do strony wyróżnienia', ['max' => 300]),
                 f('contact.google_url', 'text', 'Link do wizytówki Google', ['max' => 300, 'help' => 'Np. https://share.google/… – pomaga Google powiązać stronę z wizytówką.']),
                 f('office.gallery_title', 'text', 'Nagłówek galerii zdjęć gabinetu', ['max' => 60]),
                 f('office.map_query', 'text', 'Adres dla mapy Google', ['max' => 120, 'help' => 'Np. Ciołka 10, Warszawa']),
