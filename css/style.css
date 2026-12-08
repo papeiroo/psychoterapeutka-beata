@@ -785,3 +785,24 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 .booking__alt-link:hover { color: var(--green-deep); }
 .booking__alt-link:hover .info__icon--soft { transform: translateY(-2px); color: var(--green); }
 @media (max-width: 640px) { .booking__alt { grid-template-columns: 1fr; } }
+
+/* Cennik jako jedna karta: dwie listy cen obok siebie, płatność jako zielony pasek na dole */
+.pricing--one { display: block; background: var(--white); border: 1px solid #e3e6df; border-radius: 26px; overflow: hidden;
+  box-shadow: 0 30px 60px -40px rgba(44, 58, 67, .45); max-width: 1000px; margin: 0 auto; }
+.pricing__lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.pricing--one .price-group { border: 0; border-radius: 0; background: none; padding: 38px 42px 30px; }
+.pricing--one .price-group + .price-group { border-left: 1px solid #ebede7; }
+.pricing--one .payment { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px;
+  border-radius: 0; padding: 26px 42px; background: linear-gradient(120deg, var(--green-deep), #4a7a57); }
+.pricing--one .payment h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.pricing--one .payment p { margin: 0; }
+.pricing--one .payment__info { flex: 1 1 300px; }
+.pricing--one .payment__acc { flex: 0 1 auto; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.pricing--one .payment__owner { margin-bottom: 6px; font-size: .88rem; }
+.pricing--one .iban__msg { margin-top: 4px; }
+@media (max-width: 920px) { .pricing--one .payment__acc { align-items: flex-start; text-align: left; } }
+@media (max-width: 640px) {
+  .pricing--one .price-group { padding: 28px 22px 22px; }
+  .pricing--one .price-group + .price-group { border-left: 0; border-top: 1px solid #ebede7; }
+  .pricing--one .payment { padding: 24px 22px; }
+}

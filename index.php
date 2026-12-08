@@ -370,9 +370,10 @@ $secbg = function (string $key) use ($img): string {
       <p class="eyebrow eyebrow--red"><?= e($c['pricing']['eyebrow']) ?></p>
       <h2><?= t($c['pricing']['title']) ?></h2>
     </div>
-    <div class="pricing">
+    <div class="pricing pricing--one reveal">
+      <div class="pricing__lists">
       <?php foreach ($priceGroups as $gi => $g): ?>
-      <div id="<?= e($g['id']) ?>" class="price-group reveal">
+      <div id="<?= e($g['id']) ?>" class="price-group">
         <h3><span class="dot dot--<?= $colors3[$gi % 3] ?>"></span><?= e($g['title']) ?></h3>
         <dl class="price-list">
           <?php foreach ($g['items'] as $it): ?><div><dt><?= e($it['name']) ?><?php if ($it['note'] !== ''): ?> <small><?= e($it['note']) ?></small><?php endif; ?></dt><dd><?= e($it['price']) ?></dd></div>
@@ -380,16 +381,21 @@ $secbg = function (string $key) use ($img): string {
         </dl>
       </div>
       <?php endforeach; ?>
-      <aside id="cennik-platnosc" class="payment reveal">
-        <h3><?= e($c['pricing']['payment_title']) ?></h3>
-        <p><?= t($c['pricing']['payment_text']) ?></p>
+      </div>
+      <aside id="cennik-platnosc" class="payment">
+        <div class="payment__info">
+          <h3><?= e($c['pricing']['payment_title']) ?></h3>
+          <p><?= t($c['pricing']['payment_text']) ?></p>
+        </div>
         <?php if ($ibanDigits !== ''): ?>
+        <div class="payment__acc">
         <p class="payment__owner"><?= e($c['pricing']['iban_owner']) ?></p>
         <button class="iban" type="button" data-copy="<?= e($ibanDigits) ?>" title="Kliknij, aby skopiować">
           <span><?= e($c['pricing']['iban']) ?></span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
         </button>
         <p class="iban__msg" aria-live="polite"></p>
+        </div>
         <?php endif; ?>
       </aside>
     </div>

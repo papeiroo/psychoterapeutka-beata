@@ -22,7 +22,7 @@
   <link rel="preload" href="fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/roboto-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=1796733237">
+  <link rel="stylesheet" href="css/style.css?v=1796733481">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"Progressio Beata Pająk Gabinet Psychoterapii","url":"http://psychoterapia-pajak.pl/","image":"http://psychoterapia-pajak.pl/img/ja-693x1024.jpg","telephone":"+48503360215","email":"pajak.beata1@onet.pl","address":{"@type":"PostalAddress","streetAddress":"ul. Ciołka 10 lok. 221","postalCode":"01-401","addressLocality":"Warszawa","addressCountry":"PL"},"sameAs":["https://www.znanylekarz.pl/beata-pajak/psychoterapeuta-terapeuta-psycholog/warszawa"],"priceRange":"240–370 zł","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":24,"bestRating":5}}</script>
 </head>
 <body>
@@ -292,8 +292,9 @@
       <p class="eyebrow eyebrow--red">Cennik</p>
       <h2>Przejrzyste zasady</h2>
     </div>
-    <div class="pricing">
-            <div id="cennik-spotkania-indywidualne" class="price-group reveal">
+    <div class="pricing pricing--one reveal">
+      <div class="pricing__lists">
+            <div id="cennik-spotkania-indywidualne" class="price-group">
         <h3><span class="dot dot--blue"></span>Spotkania indywidualne</h3>
         <dl class="price-list">
           <div><dt>Konsultacja psychoterapeutyczna <small>50 minut</small></dt><dd>240 zł</dd></div>
@@ -302,7 +303,7 @@
           <div><dt>Psychoterapia indywidualna online</dt><dd>240 zł</dd></div>
                   </dl>
       </div>
-            <div id="cennik-pary-i-malzenstwa" class="price-group reveal">
+            <div id="cennik-pary-i-malzenstwa" class="price-group">
         <h3><span class="dot dot--green"></span>Pary i małżeństwa</h3>
         <dl class="price-list">
           <div><dt>Psychoterapia par i małżeństw <small>50 minut</small></dt><dd>280 zł</dd></div>
@@ -310,15 +311,20 @@
           <div><dt>Psychoterapia par i małżeństw online <small>50 minut</small></dt><dd>280 zł</dd></div>
                   </dl>
       </div>
-            <aside id="cennik-platnosc" class="payment reveal">
-        <h3>Płatność</h3>
-        <p>Gotówką po sesji, BLIKIEM na numer telefonu lub przelewem przed sesją na numer konta:</p>
-                <p class="payment__owner">Progressio Beata Pająk Gabinet Psychoterapii</p>
+            </div>
+      <aside id="cennik-platnosc" class="payment">
+        <div class="payment__info">
+          <h3>Płatność</h3>
+          <p>Gotówką po sesji, BLIKIEM na numer telefonu lub przelewem przed sesją na numer konta:</p>
+        </div>
+                <div class="payment__acc">
+        <p class="payment__owner">Progressio Beata Pająk Gabinet Psychoterapii</p>
         <button class="iban" type="button" data-copy="35114020040000360279958026" title="Kliknij, aby skopiować">
           <span>35 1140 2004 0000 3602 7995 8026</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
         </button>
         <p class="iban__msg" aria-live="polite"></p>
+        </div>
               </aside>
     </div>
   </div>
