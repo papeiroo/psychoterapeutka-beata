@@ -878,8 +878,8 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 
 /* 3. Cytaty na pasach: słowa wyłaniają się przy przewijaniu */
 .band__quote .w { transition: opacity .35s ease, filter .35s ease; }
-.band__quote--anim .w { opacity: .22; filter: blur(1.5px); }
-.band__quote--anim .w.is-on { opacity: 1; filter: none; }
+.band__quote--anim .w { opacity: .22; }
+.band__quote--anim .w.is-on { opacity: 1; }
 
 /* ===== Efekty przy przewijaniu (4–7); klasa .fx dodawana przez main.js, wyłączone przy ograniczonym ruchu ===== */
 /* 4. Zakres pomocy: karty wsuwają się kaskadowo */
