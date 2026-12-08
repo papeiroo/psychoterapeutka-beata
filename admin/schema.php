@@ -211,7 +211,7 @@ function image_slots(): array {
         'bg_reviews'  => ['label' => 'Rozmyte tło sekcji „Opinie”', 'w' => 1600, 'h' => null, 'fy' => 'center',
                        'help' => 'Zdjęcie natury. Na stronie jest mocno rozmyte i rozjaśnione.', 'default' => ['src' => 'img/Kwiaty.jpg', 'alt' => '']],
         'bg_contract' => ['label' => 'Rozmyte tło sekcji „Kontrakt”', 'w' => 1600, 'h' => null, 'fy' => 'center',
-                       'help' => 'Zdjęcie natury. Na stronie jest mocno rozmyte i rozjaśnione.', 'default' => ['src' => 'img/Koniczyna.jpg', 'alt' => '']],
+                       'help' => 'Zdjęcie natury. Na stronie jest mocno rozmyte i rozjaśnione.', 'default' => ['src' => 'img/Kwiaty.jpg', 'alt' => '']],
         'band4'    => ['label' => 'Tło pasa przed stopką (łąka z kwiatami)', 'w' => 1920, 'h' => null, 'fy' => 'center',
                        'help' => 'Szerokie zdjęcie krajobrazu, najlepiej o świcie lub zachodzie.', 'default' => ['src' => 'img/Laka.jpg', 'alt' => '']],
         'booking'  => ['label' => 'Zdjęcie w sekcji „Umów wizytę”', 'w' => 1400, 'h' => null, 'fy' => 'center',
