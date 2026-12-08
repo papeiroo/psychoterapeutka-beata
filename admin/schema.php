@@ -214,7 +214,7 @@ function image_slots(): array {
         'band4'    => ['label' => 'Tło pasa przed stopką (łąka z kwiatami)', 'w' => 1920, 'h' => null, 'fy' => 'center',
                        'help' => 'Szerokie zdjęcie krajobrazu, najlepiej o świcie lub zachodzie.', 'default' => ['src' => 'img/Laka.jpg', 'alt' => '']],
         'booking'  => ['label' => 'Zdjęcie w sekcji „Umów wizytę”', 'w' => 1400, 'h' => null, 'fy' => 'center',
-                       'help' => 'Jasne, spokojne zdjęcie (np. herbata, poranek). Wyświetla się za kalendarzem, z miękkim przejściem w tło.', 'default' => ['src' => 'img/Herbata.jpg', 'alt' => '']],
+                       'help' => 'Jasne, spokojne zdjęcie (np. herbata, poranek). Wyświetla się na całym tle sekcji, z jasną mgiełką pod tekstem.', 'default' => ['src' => 'img/Herbata.jpg', 'alt' => '']],
         'office'   => ['label' => 'Zdjęcie gabinetu (sekcja „Kontrakt”)', 'w' => 1280, 'h' => 960, 'fy' => 'center',
                        'help' => 'Poziome (4:3). Tu warto wgrać prawdziwe zdjęcie gabinetu.',
                        'default' => ['src' => 'img/gabinet.jpg', 'alt' => 'Przytulny gabinet psychoterapii: dwa szare fotele przy okrągłym stoliku, biurko, regał z książkami, lampa i rośliny']],

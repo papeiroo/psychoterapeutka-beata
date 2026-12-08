@@ -397,7 +397,8 @@ $secbg = function (string $key) use ($img): string {
 <?= $band('band3', 'poppy', 'radial-gradient(ellipse 70% 75% at 50% 50%, rgba(22, 30, 26, .58), rgba(22, 30, 26, .18))', true) ?>
 
 <!-- ============ UMÓW WIZYTĘ (ZnanyLekarz) ============ -->
-<section class="section booking" id="umow-wizyte" aria-labelledby="umow-h">
+<section class="section booking section--photo booking--photo" id="umow-wizyte" aria-labelledby="umow-h">
+  <?= $secbg('booking') ?>
   <div class="container booking__inner">
     <div class="booking__text reveal">
       <p class="eyebrow eyebrow--red"><?= e($c['booking']['eyebrow']) ?></p>
@@ -411,7 +412,6 @@ $secbg = function (string $key) use ($img): string {
     </div>
 
     <div class="booking__side reveal">
-      <?php if (!empty($img['booking']['src'])): ?><figure class="booking__pic" aria-hidden="true"><?= picture($img['booking']['src'], '', 'loading="lazy" decoding="async"') ?></figure><?php endif; ?>
     <div class="booking__card">
       <div class="zl" id="zl-widget" data-profile="<?= e($zl) ?>">
         <?php if (trim($c['booking']['widget']) !== ''): ?>
