@@ -71,8 +71,9 @@ $ld = [
     'telephone' => preg_replace('/^tel:/', '', $tel),
     'email' => $k['email'],
     'address' => ['@type' => 'PostalAddress', 'streetAddress' => $k['street'], 'postalCode' => $k['postal'], 'addressLocality' => $k['city'], 'addressCountry' => 'PL'],
-    'sameAs' => [$zl],
+    'sameAs' => array_values(array_filter([$zl, $k['google_url'] ?? ''])),
 ];
+$ld['hasMap'] = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($c['office']['map_query']);
 if ($prices) $ld['priceRange'] = min($prices) . '–' . max($prices) . ' zł';
 if ($reviews > 0) $ld['aggregateRating'] = ['@type' => 'AggregateRating', 'ratingValue' => str_replace(',', '.', $k['rating']), 'reviewCount' => $reviews, 'bestRating' => 5];
 
@@ -88,6 +89,25 @@ $band = function (string $key, string $mod, string $grad, bool $fixed) use ($c, 
          . '<div class="container narrow reveal"><p class="band__quote">' . t($b['quote']) . '</p>' . $btn . '</div></section>';
 };
 $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
+/** Godziny przyjęć: „Poniedziałek – wtorek” → numery dni (1 = pon … 7 = niedz.). */
+$dayIdx = function (string $txt): array {
+    $names = ['pon' => 1, 'wt' => 2, 'śr' => 3, 'sr' => 3, 'czw' => 4, 'pi' => 5, 'pt' => 5, 'sob' => 6, 'nie' => 7, 'nd' => 7];
+    $find = function (string $w) use ($names) { $w = mb_strtolower(trim($w)); foreach ($names as $k => $v) if (str_starts_with($w, $k)) return $v; return 0; };
+    $parts = preg_split('/\s*[–—-]\s*/u', $txt);
+    $a = $find($parts[0] ?? ''); $b = isset($parts[1]) ? $find($parts[1]) : $a;
+    if (!$a || !$b) return [];
+    return $a <= $b ? range($a, $b) : array_merge(range($a, 7), range(1, $b));
+};
+$hours = array_values(array_filter($c['office']['hours'] ?? [], fn($h) => trim($h['days'] ?? '') !== '' && trim($h['from'] ?? '') !== '' && trim($h['to'] ?? '') !== ''));
+$hoursJs = [];
+$ldDays = [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'];
+$ldHours = [];
+foreach ($hours as $h) {
+    $ds = $dayIdx($h['days']);
+    foreach ($ds as $d) $hoursJs[$d] = [trim($h['from']), trim($h['to'])];
+    if ($ds) $ldHours[] = ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array_map(fn($d) => $ldDays[$d], $ds), 'opens' => str_pad(trim($h['from']), 5, '0', STR_PAD_LEFT), 'closes' => str_pad(trim($h['to']), 5, '0', STR_PAD_LEFT)];
+}
+if ($ldHours) $ld['openingHoursSpecification'] = $ldHours;
 /** Rozmyte zdjęcie natury w tle sekcji (miejsce z panelu). */
 $secbg = function (string $key) use ($img): string {
     $src = $img[$key]['src'] ?? ''; if ($src === '') return '';
@@ -515,6 +535,19 @@ $secbg = function (string $key) use ($img): string {
         </li>
         <?php endforeach; ?>
       </ul>
+      <?php if ($hours): ?>
+      <div class="hours" id="godziny" data-hours='<?= e(json_encode($hoursJs)) ?>'>
+        <div class="hours__head">
+          <h3><?= e($c['office']['hours_title'] ?? 'Godziny przyjęć') ?></h3>
+          <span class="hours__now" id="hours-now" hidden></span>
+        </div>
+        <ul class="hours__list">
+          <?php foreach ($hours as $h): ?><li data-days="<?= e(implode(',', $dayIdx($h['days']))) ?>"><span><?= e($h['days']) ?></span><span><?= e(trim($h['from'])) ?>–<?= e(trim($h['to'])) ?></span></li>
+          <?php endforeach; ?>
+        </ul>
+        <?php if (trim($c['office']['hours_note'] ?? '') !== ''): ?><p class="hours__note"><?= t($c['office']['hours_note']) ?></p><?php endif; ?>
+      </div>
+      <?php endif; ?>
       <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=<?= e(rawurlencode($c['office']['map_query'])) ?>" target="_blank" rel="noopener">Wyznacz trasę</a>
     </div>
     <!-- Mapa Google ładuje się dopiero po kliknięciu (RODO: bez zgody nic nie trafia do Google) -->

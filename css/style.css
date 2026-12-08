@@ -932,3 +932,21 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
   .pricing--one .payment__info { display: block; }
   .pricing--one .payment__info h3 { margin-bottom: 4px; }
 }
+
+/* Gabinet: godziny przyjęć z wizytówki Google + znacznik „teraz otwarte” */
+.hours { margin: 6px 0 30px; padding: 20px 22px; max-width: 440px; border-radius: var(--radius);
+  background: rgba(255, 255, 255, .7); border: 1px solid #e1e8dc; box-shadow: 0 16px 34px -26px rgba(44, 74, 52, .4); }
+.hours__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.hours__head h3 { margin: 0; font-size: 1.08rem; font-weight: 500; }
+.hours__now { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+.hours__now::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.hours__now--open { background: #e6f6e8; color: #276b37; }
+.hours__now--open::before { animation: online-pulse 1.6s ease-out infinite; background: #34b854; }
+.hours__now--closed { background: #f3efe9; color: var(--muted); }
+.hours__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.hours__list li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 10px; border-radius: 10px; font-size: .95rem; color: var(--text); }
+.hours__list li span:last-child { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 500; white-space: nowrap; }
+.hours__list li.is-today { background: var(--green-soft); color: var(--green-deep); }
+.hours__list li.is-today span:first-child::after { content: " · dziś"; font-size: .82rem; }
+.hours__note { margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
+@media (max-width: 640px) { .hours__list li.is-today span:first-child::after { content: none; } .hours { padding: 18px 16px; } }

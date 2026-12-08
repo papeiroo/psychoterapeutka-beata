@@ -503,3 +503,42 @@
   addEventListener("resize", update);
   update();
 })();
+
+/* Gabinet: znacznik „teraz otwarte / zamknięte” liczony według czasu w Warszawie */
+(() => {
+  "use strict";
+  const box = document.getElementById("godziny");
+  const pill = document.getElementById("hours-now");
+  if (!box || !pill) return;
+  let hours = {};
+  try { hours = JSON.parse(box.dataset.hours || "{}"); } catch (e) { return; }
+  const names = ["", "pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "niedz."];
+  const toMin = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + (m || 0); };
+  const now = () => {
+    const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    const g = (t) => (p.find((x) => x.type === t) || {}).value;
+    const wd = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[g("weekday")];
+    return { d: wd, m: toMin(`${g("hour")}:${g("minute")}`) };
+  };
+  const render = () => {
+    const { d, m } = now();
+    box.querySelectorAll(".hours__list li").forEach((li) => li.classList.toggle("is-today", li.dataset.days.split(",").includes(String(d))));
+    const today = hours[d];
+    if (today && m >= toMin(today[0]) && m < toMin(today[1])) {
+      pill.textContent = `Teraz otwarte · do ${today[1]}`;
+      pill.className = "hours__now hours__now--open";
+    } else {
+      let label = "";
+      for (let i = 0; i < 8 && !label; i++) {
+        const dd = ((d - 1 + i) % 7) + 1, h = hours[dd];
+        if (!h || (i === 0 && m >= toMin(h[0]))) continue;
+        label = i === 0 ? `dziś ${h[0]}` : i === 1 ? `jutro ${h[0]}` : `${names[dd]} ${h[0]}`;
+      }
+      pill.textContent = label ? `Zamknięte · otwarcie ${label}` : "Zamknięte";
+      pill.className = "hours__now hours__now--closed";
+    }
+    pill.hidden = false;
+  };
+  render();
+  setInterval(render, 60000);
+})();

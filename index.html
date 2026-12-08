@@ -22,8 +22,8 @@
   <link rel="preload" href="fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/roboto-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=1796736929">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"Progressio Beata Pająk Gabinet Psychoterapii","url":"http://psychoterapia-pajak.pl/","image":"http://psychoterapia-pajak.pl/img/ja-693x1024.jpg","telephone":"+48503360215","email":"pajak.beata1@onet.pl","address":{"@type":"PostalAddress","streetAddress":"ul. Ciołka 10 lok. 221","postalCode":"01-401","addressLocality":"Warszawa","addressCountry":"PL"},"sameAs":["https://www.znanylekarz.pl/beata-pajak/psychoterapeuta-terapeuta-psycholog/warszawa"],"priceRange":"240–370 zł","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":24,"bestRating":5}}</script>
+  <link rel="stylesheet" href="css/style.css?v=1796737161">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"Progressio Beata Pająk Gabinet Psychoterapii","url":"http://psychoterapia-pajak.pl/","image":"http://psychoterapia-pajak.pl/img/ja-693x1024.jpg","telephone":"+48503360215","email":"pajak.beata1@onet.pl","address":{"@type":"PostalAddress","streetAddress":"ul. Ciołka 10 lok. 221","postalCode":"01-402","addressLocality":"Warszawa","addressCountry":"PL"},"sameAs":["https://www.znanylekarz.pl/beata-pajak/psychoterapeuta-terapeuta-psycholog/warszawa","https://share.google/erd7eJIrpkQoqeYQn"],"hasMap":"https://www.google.com/maps/search/?api=1&query=Progressio%20Beata%20Paj%C4%85k%20Gabinet%20Psychoterapii%2C%20Cio%C5%82ka%2010%2C%20Warszawa","priceRange":"240–370 zł","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":24,"bestRating":5},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday"],"opens":"14:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday"],"opens":"15:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday"],"opens":"09:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"09:00","closes":"15:00"}]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -442,13 +442,25 @@
           <div><strong>Sesje online</strong><span>dostępne również za pośrednictwem Skype&#039;a</span></div>
         </li>
               </ul>
-      <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Cio%C5%82ka%2010%2C%20Warszawa" target="_blank" rel="noopener">Wyznacz trasę</a>
+            <div class="hours" id="godziny" data-hours='{&quot;1&quot;:[&quot;14:00&quot;,&quot;21:00&quot;],&quot;2&quot;:[&quot;14:00&quot;,&quot;21:00&quot;],&quot;3&quot;:[&quot;15:00&quot;,&quot;21:00&quot;],&quot;4&quot;:[&quot;9:00&quot;,&quot;14:00&quot;],&quot;5&quot;:[&quot;9:00&quot;,&quot;15:00&quot;]}'>
+        <div class="hours__head">
+          <h3>Godziny przyjęć</h3>
+          <span class="hours__now" id="hours-now" hidden></span>
+        </div>
+        <ul class="hours__list">
+          <li data-days="1,2"><span>Poniedziałek – wtorek</span><span>14:00–21:00</span></li>
+          <li data-days="3"><span>Środa</span><span>15:00–21:00</span></li>
+          <li data-days="4"><span>Czwartek</span><span>9:00–14:00</span></li>
+          <li data-days="5"><span>Piątek</span><span>9:00–15:00</span></li>
+                  </ul>
+        <p class="hours__note">Wizyty po wcześniejszym umówieniu.</p>      </div>
+            <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Progressio%20Beata%20Paj%C4%85k%20Gabinet%20Psychoterapii%2C%20Cio%C5%82ka%2010%2C%20Warszawa" target="_blank" rel="noopener">Wyznacz trasę</a>
     </div>
     <!-- Mapa Google ładuje się dopiero po kliknięciu (RODO: bez zgody nic nie trafia do Google) -->
-    <div class="office__map reveal" id="map" data-src="https://maps.google.com/maps?q=Cio%C5%82ka%2010%2C%20Warszawa&amp;z=15&amp;output=embed" data-title="Mapa – Ciołka 10, Warszawa">
+    <div class="office__map reveal" id="map" data-src="https://maps.google.com/maps?q=Progressio%20Beata%20Paj%C4%85k%20Gabinet%20Psychoterapii%2C%20Cio%C5%82ka%2010%2C%20Warszawa&amp;z=15&amp;output=embed" data-title="Mapa – Progressio Beata Pająk Gabinet Psychoterapii, Ciołka 10, Warszawa">
       <div class="map__consent">
         <span class="zl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-        <p class="map__addr"><strong>ul. Ciołka 10 lok. 221</strong><br>01-401 Warszawa, Wola</p>
+        <p class="map__addr"><strong>ul. Ciołka 10 lok. 221</strong><br>01-402 Warszawa, Wola</p>
         <button class="btn btn--ghost" type="button" id="map-load">Pokaż mapę</button>
         <p class="map__note">Mapę dostarcza Google. Po kliknięciu załadują się jego treści i pliki cookies. <a href="polityka-prywatnosci.html">Polityka prywatności</a></p>
       </div>
@@ -481,7 +493,7 @@
       <ul class="footer__list">
         <li><a href="tel:+48503360215">503 360 215</a></li>
         <li><a href="mailto:pajak.beata1@onet.pl">pajak.beata1@onet.pl</a></li>
-        <li>ul. Ciołka 10 lok. 221<br>01-401 Warszawa, Wola</li>
+        <li>ul. Ciołka 10 lok. 221<br>01-402 Warszawa, Wola</li>
       </ul>
     </div>
 
@@ -512,6 +524,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=1796735984" defer></script>
+<script src="js/main.js?v=1796737126" defer></script>
 </body>
 </html>

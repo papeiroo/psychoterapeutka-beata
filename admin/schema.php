@@ -26,6 +26,7 @@ function admin_schema(): array {
                 f('contact.postal', 'text', 'Kod pocztowy', ['max' => 10]),
                 f('contact.city', 'text', 'Miasto', ['max' => 60]),
                 f('contact.district', 'text', 'Dzielnica', ['max' => 60]),
+                f('contact.google_url', 'text', 'Link do wizytówki Google', ['max' => 300, 'help' => 'Np. https://share.google/… – pomaga Google powiązać stronę z wizytówką.']),
                 f('office.map_query', 'text', 'Adres dla mapy Google', ['max' => 120, 'help' => 'Np. Ciołka 10, Warszawa']),
                 f('pricing.iban_owner', 'text', 'Odbiorca przelewu', ['max' => 120]),
                 f('pricing.iban', 'iban', 'Numer konta', ['help' => '26 cyfr, spacje są dozwolone']),
@@ -161,6 +162,14 @@ function admin_schema(): array {
                     f('title', 'text', 'Nagłówek', ['max' => 60]),
                     f('text', 'text', 'Opis', ['max' => 100]),
                 ]]),
+                f('office.hours_title', 'text', 'Nagłówek godzin przyjęć', ['max' => 60]),
+                f('office.hours', 'list', 'Godziny przyjęć', ['item' => 'Dzień', 'max_items' => 7, 'help' => 'Dni wpisz słownie, np. „Poniedziałek – wtorek” albo „Środa”. Godziny w formacie 9:00. Pusta lista = sekcja godzin ukryta.', 'fields' => [
+                    f('days', 'text', 'Dzień lub zakres dni', ['max' => 40]),
+                    f('from', 'text', 'Od (np. 9:00)', ['max' => 5]),
+                    f('to', 'text', 'Do (np. 15:00)', ['max' => 5]),
+                ]]),
+                f('office.hours_note', 'text', 'Dopisek pod godzinami', ['max' => 120]),
+                f('office.map_query', 'text', 'Adres dla mapy i trasy', ['max' => 160, 'help' => 'Najlepiej nazwa gabinetu z Google i adres.']),
             ],
         ],
         'prywatnosc' => [
