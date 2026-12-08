@@ -566,3 +566,25 @@
   dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
   dlg.addEventListener("close", () => { if (opener) opener.focus(); });
 })();
+
+/* Umów wizytę: kroki 1–2–3 zapalają się po kolei w miarę przewijania */
+(() => {
+  "use strict";
+  const ol = document.querySelector(".booking .steps");
+  if (!ol || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const items = [...ol.children];
+  if (!items.length) return;
+  ol.classList.add("steps--scroll");
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = ol.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (innerHeight * 0.82 - r.top) / (innerHeight * 0.4)));
+    ol.style.setProperty("--sp", p.toFixed(3));
+    const n = items.length;
+    items.forEach((li, i) => li.classList.toggle("is-on", p > 0 && p >= (n === 1 ? 0 : i / (n - 1)) - 0.001));
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();

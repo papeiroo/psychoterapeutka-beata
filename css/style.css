@@ -1012,3 +1012,15 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 .office__side .gallery { margin: 0; }
 .office__side .gallery__row { justify-content: center; gap: 34px; }
 .office__side .gallery__title { text-align: center; }
+
+/* Umów wizytę: kroki 1–2–3 pojawiają się po kolei przy przewijaniu, łączy je rosnąca linia */
+.steps { position: relative; }
+.steps--scroll::after { content: ""; position: absolute; left: 19px; top: 28px; width: 2px; border-radius: 2px; z-index: 0;
+  height: calc((100% - 56px) * var(--sp, 0)); background: linear-gradient(180deg, var(--leaf), var(--green-deep)); transition: height .2s linear; }
+.steps--scroll li { position: relative; z-index: 1; }
+.steps--scroll li::before { transition: background .5s var(--ease), color .5s, transform .5s cubic-bezier(.34, 1.5, .5, 1), box-shadow .5s; }
+.steps--scroll li strong, .steps--scroll li span { transition: opacity .55s var(--ease), transform .55s var(--ease); }
+.steps--scroll li:not(.is-on)::before { transform: scale(.8); opacity: .6; }
+.steps--scroll li:not(.is-on) strong, .steps--scroll li:not(.is-on) span { opacity: 0; transform: translateX(-14px); }
+.steps--scroll li.is-on::before { background: linear-gradient(150deg, #8fbf8c, var(--green-deep)); color: #fff; border-color: rgba(255, 255, 255, .8);
+  box-shadow: 0 12px 24px -12px rgba(44, 90, 56, .7), 0 0 0 5px rgba(143, 191, 140, .18); }
