@@ -328,7 +328,7 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 </section>
 
 <!-- ============ PAS Z KONICZYNĄ ============ -->
-<?= $band('band2', 'clover', 'linear-gradient(rgba(30, 66, 40, .6), rgba(46, 92, 58, .52))', false) ?>
+<?= $band('band2', 'clover', 'linear-gradient(rgba(30, 66, 40, .6), rgba(46, 92, 58, .52))', true) ?>
 
 <!-- ============ OPINIE ============ -->
 <?php if ($reviews > 0): ?>
@@ -383,7 +383,7 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 </section>
 
 <!-- ============ PAS Z MAKAMI ============ -->
-<?= $band('band3', 'poppy', 'linear-gradient(90deg, rgba(40, 70, 48, .38), rgba(40, 70, 48, .64) 28%, rgba(40, 70, 48, .64) 72%, rgba(40, 70, 48, .38))', false) ?>
+<?= $band('band3', 'poppy', 'linear-gradient(90deg, rgba(40, 70, 48, .38), rgba(40, 70, 48, .64) 28%, rgba(40, 70, 48, .64) 72%, rgba(40, 70, 48, .38))', true) ?>
 
 <!-- ============ UMÓW WIZYTĘ (ZnanyLekarz) ============ -->
 <section class="section booking" id="umow-wizyte" aria-labelledby="umow-h">
