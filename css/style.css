@@ -1149,3 +1149,9 @@ picture { display: contents; } /* <picture> nie zmienia układu: img zachowuje s
 .cookies-open .to-top { opacity: 0; visibility: hidden; }
 @media (max-width: 640px) { .to-top { right: 16px; bottom: 16px; width: 46px; height: 46px; } }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: opacity .2s, visibility .2s; } }
+
+/* Stopka przy węższym oknie: 2 kolumny zamiast ściśniętych 4, linki menu w jednej linii */
+@media (max-width: 1180px) and (min-width: 641px) {
+  .footer__inner { grid-template-columns: 1fr 1fr; gap: 36px 48px; }
+}
+.footer__list--2 a, .footer__list a[href^="tel"], .footer__list a[href^="mailto"] { white-space: nowrap; }
