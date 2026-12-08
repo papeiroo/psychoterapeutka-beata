@@ -1,3 +1,32 @@
+/* Pomocnik wydajności: efekt przewijania liczy się tylko, gdy jego element jest blisko ekranu.
+   Zwraca { on }; przy wejściu i wyjściu z obszaru woła onChange (ostatnie przeliczenie = poprawny stan końcowy). */
+window.ppNear = (els, onChange) => {
+  const st = { on: true };
+  if (!("IntersectionObserver" in window)) return st;
+  st.on = false;
+  const vis = new Set();
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)));
+    const was = st.on;
+    st.on = vis.size > 0;
+    if (was !== st.on && onChange) onChange(true);
+  }, { rootMargin: "60% 0px" });
+  els.filter(Boolean).forEach((el) => io.observe(el));
+  return st;
+};
+/* zapis zmiennej CSS tylko przy zmianie wartości (mniej przeliczeń stylu) */
+/* klasa is-scrolling na <html> w trakcie przewijania (pauzuje zapętlone animacje) */
+(() => {
+  const root = document.documentElement;
+  let t = 0;
+  addEventListener("scroll", () => {
+    if (!t) root.classList.add("is-scrolling");
+    clearTimeout(t);
+    t = setTimeout(() => { root.classList.remove("is-scrolling"); t = 0; }, 160);
+  }, { passive: true });
+})();
+window.ppSet = (el, name, val) => { if (el["_pp" + name] !== val) { el["_pp" + name] = val; el.style.setProperty(name, val); } };
+
 (() => {
   "use strict";
   window.ppReady = true;
@@ -304,8 +333,10 @@
     total = last - top;
   };
   let ticking = false;
-  const update = () => {
+  let near;
+  const update = (force) => {
     ticking = false;
+    if (near && !near.on && force !== true) return;
     const r = tl.getBoundingClientRect();
     const reach = still ? Infinity : innerHeight * 0.65 - r.top;
     const prog = Math.max(0, Math.min(1, (reach - nodes[0]) / total));
@@ -315,9 +346,10 @@
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", () => { build(); onScroll(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { build(); update(); });
-  build(); update();
+  addEventListener("resize", () => { build(); update(true); });
+  near = window.ppNear([tl], update);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { build(); update(true); });
+  build(); update(true);
 })();
 
 /* Hero: rozmyte kwiaty w tle przesuwają się wolniej niż strona (głębia, paralaksa); portret zostaje na miejscu */
@@ -347,12 +379,14 @@
   if (!list || !steps.length) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; /* bez ruchu: wszystko widoczne od razu */
   g.classList.add("growth--scroll");
-  let ticking = false;
-  const update = () => {
+  const mqV = matchMedia("(max-width: 920px)");
+  let ticking = false, near, lastP = -1;
+  const update = (force) => {
     ticking = false;
+    if (near && !near.on && force !== true) return;
     const r = list.getBoundingClientRect();
     const vh = innerHeight;
-    const vertical = matchMedia("(max-width: 920px)").matches;
+    const vertical = mqV.matches;
     let p;
     if (vertical) {
       /* pionowo: linia rośnie, gdy lista przesuwa się przez środek ekranu */
@@ -361,14 +395,17 @@
       /* poziomo: od momentu, gdy ścieżka wjeżdża na ekran, do chwili, gdy jest w górnej części */
       p = (vh * 0.88 - r.top) / (vh * 0.5);
     }
-    p = Math.max(0, Math.min(1, p));
-    list.style.setProperty("--gp", p.toFixed(3));
+    p = Math.round(Math.max(0, Math.min(1, p)) * 400) / 400;
+    if (p === lastP) return;
+    lastP = p;
+    list.style.setProperty("--gp", String(p));
     const n = steps.length;
     steps.forEach((s, i) => s.classList.toggle("is-on", p >= (n === 1 ? 0 : i / (n - 1)) - 0.001 && p > 0));
   };
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener("resize", update);
-  update();
+  near = window.ppNear([list], update);
+  addEventListener("scroll", () => { if (!ticking && near.on) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", () => update(true));
+  update(true);
 })();
 
 /* 1. Pasek postępu czytania pod menu */
@@ -431,20 +468,24 @@
     return { q, ws: [...q.querySelectorAll(".w")] };
   });
   let ticking = false;
-  const update = () => {
+  const update = (force) => {
     ticking = false;
     const vh = innerHeight;
-    sets.forEach(({ q, ws }) => {
+    sets.forEach(({ q, ws, near }) => {
+      if (near && !near.on && force !== true) return;
       const r = q.getBoundingClientRect();
       /* od wejścia cytatu na dół ekranu do chwili, gdy jest nieco nad środkiem */
       const p = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.5)));
       const lit = Math.round(p * ws.length);
+      if (lit === sets.lit?.get(q)) return;
+      (sets.lit ||= new Map()).set(q, lit);
       ws.forEach((w, i) => w.classList.toggle("is-on", i < lit));
     });
   };
+  sets.forEach((o) => { o.near = window.ppNear([o.q], update); });
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener("resize", update);
-  update();
+  addEventListener("resize", () => update(true));
+  update(true);
 })();
 
 /* ===== Efekty przy przewijaniu 4–7 ===== */
@@ -474,34 +515,38 @@
   const img = document.querySelector(".contract__img img");
   const price = document.querySelector(".pricing--one");
   const pay = price && price.querySelector(".payment");
+  const nImg = window.ppNear([img && img.parentElement]);
+  const nPrice = window.ppNear([price]);
+  const S = window.ppSet;
   let ticking = false;
-  const update = () => {
+  const update = (force) => {
     ticking = false;
     const vh = innerHeight;
+    const all = force === true;
     /* 5. zdjęcie gabinetu: od przybliżonego (1,18) do pełnego kadru, z lekkim przesunięciem */
-    if (img) {
+    if (img && (all || nImg.on)) {
       const r = img.parentElement.getBoundingClientRect();
       const p = clamp((vh - r.top) / (vh + r.height));
-      img.style.setProperty("--zs", (1.24 - 0.12 * p).toFixed(3));
-      img.style.setProperty("--zy", ((0.5 - p) * 8).toFixed(2) + "%");
+      S(img, "--zs", (1.24 - 0.12 * p).toFixed(3));
+      S(img, "--zy", ((0.5 - p) * 8).toFixed(2) + "%");
     }
     /* 7. cennik: obrót 3D i wjazd z dołu, potem wysuwa się pasek płatności */
-    if (price) {
+    if (price && (all || nPrice.on)) {
       const r = price.getBoundingClientRect();
       const p = clamp((vh - r.top) / (vh * 0.6));
-      price.style.setProperty("--rx", (14 * (1 - p)).toFixed(2) + "deg");
-      price.style.setProperty("--ty", (60 * (1 - p)).toFixed(1) + "px");
-      price.style.setProperty("--sc", (0.94 + 0.06 * p).toFixed(3));
+      S(price, "--rx", (14 * (1 - p)).toFixed(2) + "deg");
+      S(price, "--ty", (60 * (1 - p)).toFixed(1) + "px");
+      S(price, "--sc", (0.94 + 0.06 * p).toFixed(3));
       if (pay) {
         const q = clamp((p - 0.6) / 0.4);
-        pay.style.setProperty("--py2", (100 * (1 - q)).toFixed(1) + "%");
-        pay.style.setProperty("--po", q.toFixed(2));
+        S(pay, "--py2", (100 * (1 - q)).toFixed(1) + "%");
+        S(pay, "--po", q.toFixed(2));
       }
     }
   };
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener("resize", update);
-  update();
+  addEventListener("scroll", () => { if (!ticking && (nImg.on || nPrice.on)) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", () => update(true));
+  update(true);
 })();
 
 /* Gabinet: znacznik „teraz otwarte / zamknięte” liczony według czasu w Warszawie */
@@ -575,18 +620,20 @@
   const items = [...ol.children];
   if (!items.length) return;
   ol.classList.add("steps--scroll");
-  let ticking = false;
-  const update = () => {
+  let ticking = false, near;
+  const update = (force) => {
     ticking = false;
+    if (near && !near.on && force !== true) return;
     const r = ol.getBoundingClientRect();
     const p = Math.max(0, Math.min(1, (innerHeight * 0.82 - r.top) / (innerHeight * 0.4)));
-    ol.style.setProperty("--sp", p.toFixed(3));
+    window.ppSet(ol, "--sp", p.toFixed(3));
     const n = items.length;
     items.forEach((li, i) => li.classList.toggle("is-on", p > 0 && p >= (n === 1 ? 0 : i / (n - 1)) - 0.001));
   };
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener("resize", update);
-  update();
+  near = window.ppNear([ol], update);
+  addEventListener("scroll", () => { if (!ticking && near.on) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", () => update(true));
+  update(true);
 })();
 
 
