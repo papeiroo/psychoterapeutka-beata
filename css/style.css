@@ -210,12 +210,12 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 }
 /* zdjęcie wgrane w panelu: już wykadrowane do kwadratu */
 .avatar--custom img { object-position: center; transform: none; }
-/* zdjęcie natury w kole za portretem, z miękko wygaszonymi brzegami */
-.halo {
-  position: absolute; inset: -7%; border-radius: 50%; background-size: cover; background-position: center;
-  -webkit-mask: radial-gradient(closest-side, #000 72%, rgba(0,0,0,.55) 86%, transparent 100%);
-          mask: radial-gradient(closest-side, #000 72%, rgba(0,0,0,.55) 86%, transparent 100%);
-  filter: saturate(.9) brightness(1.04);
+/* rozmyte zdjęcie natury na całym tle górnej części strony; jasna mgiełka dla czytelności tekstu */
+.hero__photo-bg { position: absolute; inset: -30px; background-size: cover; background-position: center; filter: blur(10px) saturate(.95); transform: scale(1.04); }
+.hero__photo-bg + .hero__bg { background: linear-gradient(100deg, rgba(250, 248, 244, .38) 0%, rgba(250, 248, 244, .62) 42%, rgba(250, 248, 244, .86) 62%, rgba(250, 248, 244, .9) 100%), linear-gradient(180deg, rgba(250, 248, 244, 0) 75%, var(--bg) 100%); }
+.hero__photo-bg + .hero__bg .blob { display: none; }
+@media (max-width: 920px) {
+  .hero__photo-bg + .hero__bg { background: linear-gradient(180deg, rgba(250, 248, 244, .3) 0%, rgba(250, 248, 244, .55) 35%, rgba(250, 248, 244, .88) 55%, var(--bg) 100%); }
 }
 .ring {
   position: absolute; inset: 0; border-radius: 50%;

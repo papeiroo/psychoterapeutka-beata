@@ -199,6 +199,7 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 
 <!-- ============ HERO ============ -->
 <section class="hero">
+  <?php if (!empty($img['halo']['src'])): $haloW = webp_of($img['halo']['src']); ?><div class="hero__photo-bg" aria-hidden="true" style="background-image: url('<?= e($img['halo']['src']) ?>');<?php if ($haloW): ?> background-image: image-set(url('<?= e($haloW) ?>') type('image/webp'), url('<?= e($img['halo']['src']) ?>') type('image/jpeg'));<?php endif; ?>"></div><?php endif; ?>
   <div class="hero__bg" aria-hidden="true">
     <span class="blob blob--blue"></span>
     <span class="blob blob--green"></span>
@@ -207,7 +208,6 @@ $pathIcons = ['seed', 'sprout', 'plant', 'tree'];
 
   <div class="container hero__inner">
     <div class="hero__photo reveal">
-      <?php if (!empty($img['halo']['src'])): $haloW = webp_of($img['halo']['src']); ?><div class="halo" aria-hidden="true" style="background-image: url('<?= e($img['halo']['src']) ?>');<?php if ($haloW): ?> background-image: image-set(url('<?= e($haloW) ?>') type('image/webp'), url('<?= e($img['halo']['src']) ?>') type('image/jpeg'));<?php endif; ?>"></div><?php endif; ?>
       <div class="ring" aria-hidden="true"></div>
       <div class="avatar<?= !empty($img['portrait']['custom']) ? ' avatar--custom' : '' ?>">
         <?= picture($img['portrait']['src'], $img['portrait']['alt'], !empty($img['portrait']['custom']) ? 'width="900" height="900" fetchpriority="high"' : 'width="693" height="1024" fetchpriority="high"') ?>
